@@ -1,6 +1,6 @@
 // Gynaecology service pages: general gynaecology, PCOS/PCOD, fertility & IUI, laparoscopic surgery.
 import { icon, makeServicePage } from '../lib.mjs';
-import { site, online } from '../site.mjs';
+import { site, online, reviews } from '../site.mjs';
 
 const P = site.phone.display;
 const card = (ic, title, text, link) =>
@@ -63,6 +63,8 @@ ${card('sprout', 'Adolescent health', 'Gentle guidance for teenagers on periods,
     ['When should a girl first visit a gynaecologist?', 'There is no fixed age. A visit is a good idea if periods have not started by 15, are very painful or heavy, or if you or your parents have concerns. A gynaecologist can also advise on HPV vaccination.'],
     ['Is my consultation private?', 'Yes. Your consultation and medical information are kept private and secure.'],
     ['Do you treat fibroids and ovarian cysts?', 'Yes. Many can be treated with medicines or simply monitored, and when surgery is needed, keyhole (laparoscopic) surgery is often possible. Dr. Jayanthi Prabakaran will advise what is best for you. <a href="/fibroids-ovarian-cyst-treatment-erode/">Read more about fibroids and ovarian cysts</a>.'],
+    ['Who is the best or top gynaecologist in Erode?', `Choosing a doctor is a personal decision, so please read patients’ reviews and meet the doctor before you decide. At Abishek Hospital, Erode Fort, you can consult Dr. Jayanthi Prabakaran, Consultant Obstetrician & Gynaecologist and Academic Topper from Coimbatore Medical College, who has over 40,000 safe deliveries to her name. The hospital is rated ${reviews.rating} on Google from ${reviews.count} reviews, and emergency care is open 24 hours a day. <a href="${reviews.view}" target="_blank" rel="noopener">Read the reviews on Google</a>.`],
+    ['Who is the best lady doctor, or ladies specialist doctor, in Erode?', `Dr. Jayanthi Prabakaran is the lady doctor and gynaecologist at Abishek Hospital, Erode Fort. Many women prefer to be seen by a lady doctor, and her consultations are private and respectful, with everything explained in plain language. You can book on WhatsApp or by phone at ${P}, or walk in during clinic hours (${site.hours.opd}).`],
   ],
   related: ['fibroids-ovarian-cyst-treatment-erode', 'pcos-treatment-erode', 'laparoscopic-surgery-erode', 'online-consultation'],
 });
@@ -130,6 +132,7 @@ const pcos = makeServicePage({
     ['Will I need medicines for life?', 'Not always. Some women do well with lifestyle changes alone, while others need medicines for certain periods, such as when they want to conceive. Your plan is reviewed regularly.'],
     ['What tests are done for PCOS?', 'Usually a pelvic ultrasound and blood tests for hormones, thyroid, blood sugar and cholesterol. Your doctor decides which tests you need.'],
     ['What is the difference between PCOD and PCOS?', 'The two names are often used for the same problem in everyday talk, while doctors use the term PCOS. What matters is a proper check-up to see how it affects you, and treatment for your symptoms and goals.'],
+    ['Where can I get PCOS treatment in Erode?', `Abishek Hospital at Erode Fort offers diagnosis and treatment for PCOS and PCOD, including thyroid and other hormonal care, with Dr. Jayanthi Prabakaran. You can book on WhatsApp or by phone at ${P}, or walk in during clinic hours (${site.hours.opd}).`],
   ],
   related: ['gynecologist-erode', 'infertility-treatment-erode', 'high-risk-pregnancy-erode', 'online-consultation'],
 });
