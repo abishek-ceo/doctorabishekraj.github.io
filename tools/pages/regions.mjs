@@ -204,7 +204,7 @@ export const tamilPage = {
   path: '/ta/',
   lang: 'ta',
   alternates: [['en-IN', '/'], ['ta-IN', '/ta/']],
-  title: 'மகப்பேறு மருத்துவமனை ஈரோடு | அபிஷேக்',
+  title: 'சிறந்த மகப்பேறு மருத்துவமனை ஈரோடு | அபிஷேக்',
   description: `ஈரோடு கோட்டை அபிஷேக் மருத்துவமனை: டாக்டர் ஜெயந்தி பிரபாகரன் தலைமையில் சுகப்பிரசவம், வலியில்லா பிரசவம், பிசிஓஎஸ், குழந்தையின்மை சிகிச்சை. அவசர சிகிச்சை 24 மணி நேரம்.`,
   schemaType: 'WebPage',
   withDoctor: true,
@@ -213,7 +213,7 @@ export const tamilPage = {
   render: () => `
 <section class="page-hero"><div class="wrap">${crumbs([['Home', '/'], ['தமிழ்']])}
 <span class="eyebrow">${icon('languages')} <span lang="ta">தமிழில்</span></span>
-<h1 lang="ta">ஈரோடு <em>மகளிர் &amp; மகப்பேறு</em> மருத்துவமனை</h1>
+<h1 lang="ta">ஈரோடு <em>சிறந்த மகளிர் &amp; மகப்பேறு</em> மருத்துவமனை</h1>
 <p class="lead" lang="ta">ஈரோடு கோட்டையில் உள்ள அபிஷேக் மருத்துவமனை, டாக்டர் ஜெயந்தி பிரபாகரன் தலைமையில் இயங்கும் மகளிர் நலம் மற்றும் மகப்பேறு மருத்துவமனை. கர்ப்பகால பராமரிப்பு, சுகப்பிரசவம், வலியில்லா பிரசவம், பிசிஓஎஸ், குழந்தையின்மை சிகிச்சை மற்றும் லேப்ராஸ்கோபி அறுவை சிகிச்சை இங்கு கிடைக்கின்றன. 24 மணி நேர அவசர சிகிச்சை உண்டு.</p>
 <div class="btn-row">${online.enabled ? `<a class="btn btn-primary" href="/ta/${online.slug}/" lang="ta">${icon('video')} ஆன்லைன் ஆலோசனை</a>${btnWA(taWa, 'வாட்ஸ்அப்பில் முன்பதிவு')}` : btnWA(taWa, 'வாட்ஸ்அப்பில் முன்பதிவு', 'btn btn-primary')}${btnCall(`அழைக்க ${P}`, 'btn btn-outline')}</div>
 </div></section>

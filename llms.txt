@@ -53,7 +53,7 @@
 - [Gobichettipalayam](https://abishekhospital.com/womens-hospital-tamil-nadu/gobichettipalayam/): about 37 km from Erode Fort, about 1 hour by road
 
 ## Tamil pages
-- [மகப்பேறு மருத்துவமனை ஈரோடு | அபிஷேக்](https://abishekhospital.com/ta/)
+- [சிறந்த மகப்பேறு மருத்துவமனை ஈரோடு | அபிஷேக்](https://abishekhospital.com/ta/)
 - [வெள்ளைப்படுதல்: காரணங்கள் | அபிஷேக்](https://abishekhospital.com/ta/white-discharge/)
 - [ஒழுங்கற்ற மாதவிடாய்: காரணங்கள் | அபிஷேக்](https://abishekhospital.com/ta/irregular-periods/)
 - [கர்ப்பத்தின் ஆரம்ப அறிகுறிகள் | அபிஷேக்](https://abishekhospital.com/ta/early-pregnancy-symptoms/)
@@ -62,16 +62,16 @@
 - [பிரசவத்திற்குப் பிந்தைய பராமரிப்பு | அபிஷேக்](https://abishekhospital.com/ta/care-after-delivery/)
 - [கர்ப்பகால ஸ்கேன்கள்: எப்போது, ஏன்? | அபிஷேக்](https://abishekhospital.com/ta/pregnancy-scans/)
 - [பிரசவ வலி: அறிகுறிகள், சமாளிக்கும் வழிகள் | அபிஷேக்](https://abishekhospital.com/ta/labour-pain/)
-- [பிரசவ மருத்துவமனை ஈரோடு | அபிஷேக்](https://abishekhospital.com/ta/maternity-hospital-erode/)
-- [வலியில்லா பிரசவம் ஈரோடு | அபிஷேக்](https://abishekhospital.com/ta/normal-painless-delivery-erode/)
-- [ஆபத்துள்ள கர்ப்பம் ஈரோடு | அபிஷேக்](https://abishekhospital.com/ta/high-risk-pregnancy-erode/)
-- [மகளிர் நல மருத்துவர் ஈரோடு | அபிஷேக்](https://abishekhospital.com/ta/gynecologist-erode/)
-- [பிசிஓஎஸ் சிகிச்சை ஈரோடு | அபிஷேக்](https://abishekhospital.com/ta/pcos-treatment-erode/)
-- [குழந்தையின்மை சிகிச்சை ஈரோடு | அபிஷேக்](https://abishekhospital.com/ta/infertility-treatment-erode/)
-- [லேப்ராஸ்கோபி சிகிச்சை ஈரோடு | அபிஷேக்](https://abishekhospital.com/ta/laparoscopic-surgery-erode/)
-- [சிசேரியன் பிரசவம் ஈரோடு | அபிஷேக்](https://abishekhospital.com/ta/caesarean-delivery-erode/)
-- [கர்ப்பப்பைக் கட்டி & நீர்க்கட்டி சிகிச்சை ஈரோடு | அபிஷேக்](https://abishekhospital.com/ta/fibroids-ovarian-cyst-treatment-erode/)
-- [பிரசவத்திற்குப் பிந்தைய பராமரிப்பு ஈரோடு | அபிஷேக்](https://abishekhospital.com/ta/postnatal-care-erode/)
+- [சிறந்த பிரசவ மருத்துவமனை ஈரோடு | அபிஷேக்](https://abishekhospital.com/ta/maternity-hospital-erode/)
+- [சிறந்த வலியில்லா பிரசவம் ஈரோடு | அபிஷேக்](https://abishekhospital.com/ta/normal-painless-delivery-erode/)
+- [ஆபத்துள்ள கர்ப்பத்திற்கு சிறந்த பராமரிப்பு ஈரோடு | அபிஷேக்](https://abishekhospital.com/ta/high-risk-pregnancy-erode/)
+- [சிறந்த மகளிர் நல மருத்துவர் ஈரோடு | அபிஷேக்](https://abishekhospital.com/ta/gynecologist-erode/)
+- [சிறந்த பிசிஓஎஸ் சிகிச்சை ஈரோடு | அபிஷேக்](https://abishekhospital.com/ta/pcos-treatment-erode/)
+- [சிறந்த குழந்தையின்மை சிகிச்சை ஈரோடு | அபிஷேக்](https://abishekhospital.com/ta/infertility-treatment-erode/)
+- [சிறந்த லேப்ராஸ்கோபி சிகிச்சை ஈரோடு | அபிஷேக்](https://abishekhospital.com/ta/laparoscopic-surgery-erode/)
+- [சிறந்த சிசேரியன் பிரசவம் ஈரோடு | அபிஷேக்](https://abishekhospital.com/ta/caesarean-delivery-erode/)
+- [சிறந்த கர்ப்பப்பைக் கட்டி & நீர்க்கட்டி சிகிச்சை ஈரோடு | அபிஷேக்](https://abishekhospital.com/ta/fibroids-ovarian-cyst-treatment-erode/)
+- [சிறந்த பிரசவத்திற்குப் பிந்தைய பராமரிப்பு ஈரோடு | அபிஷேக்](https://abishekhospital.com/ta/postnatal-care-erode/)
 
 ## Optional
 - [Full text version of this summary, with all FAQs](https://abishekhospital.com/llms-full.txt)
