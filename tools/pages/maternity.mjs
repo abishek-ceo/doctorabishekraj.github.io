@@ -83,10 +83,10 @@ const maternity = makeServicePage({
 
 const delivery = makeServicePage({
   slug: 'normal-painless-delivery-erode',
-  title: 'Normal & Painless (Epidural) Delivery, Erode | Abishek Hospital',
+  title: 'Best Normal & Painless Delivery in Erode | Abishek Hospital',
   description: `Normal delivery and painless (epidural) labour at Abishek Hospital, Erode. Over 2,500 epidural deliveries. By Dr. Jayanthi Prabakaran. Call ${P}.`,
   eyebrow: 'Normal & painless delivery',
-  h1: 'Normal &amp; Painless Delivery in <em>Erode</em>',
+  h1: 'Best Normal &amp; Painless Delivery in <em>Erode</em>',
   tamil: 'சுகப்பிரசவம் · வலியில்லா பிரசவம் (எபிடியூரல்)',
   lead: 'When it is safe for you and your baby, a normal delivery is usually the preferred way to give birth, and labour pain no longer has to be endured. Over 2,500 deliveries with epidural (painless) pain relief have been completed under Dr. Jayanthi Prabakaran’s care.',
   waText: 'Hello Abishek Hospital, I would like to ask about normal / painless (epidural) delivery.',
@@ -136,10 +136,10 @@ const delivery = makeServicePage({
 
 const highRisk = makeServicePage({
   slug: 'high-risk-pregnancy-erode',
-  title: 'High-Risk Pregnancy Care in Erode | Abishek Hospital',
+  title: 'Best High-Risk Pregnancy Care in Erode | Abishek Hospital',
   description: 'High-risk pregnancy care at Abishek Hospital, Erode Fort: gestational diabetes, high blood pressure, twins, previous C-section, with 24/7 monitoring.',
   eyebrow: 'High-risk pregnancy',
-  h1: 'High-Risk Pregnancy Hospital in <em>Erode</em>',
+  h1: 'Best High-Risk Pregnancy Hospital in <em>Erode</em>',
   tamil: 'அதிக ஆபத்துள்ள கர்ப்பகால சிகிச்சை',
   lead: 'A high-risk pregnancy needs closer watching, not more worry. Dr. Jayanthi Prabakaran, a high-risk pregnancy specialist, provides planned, carefully monitored care, with 24/7 monitoring, so you and your baby are looked after at every step.',
   waText: 'Hello Abishek Hospital, I would like to book a high-risk pregnancy consultation.',
