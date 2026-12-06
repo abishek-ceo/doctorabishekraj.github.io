@@ -69,10 +69,10 @@ ${card('sprout', 'Adolescent health', 'Gentle guidance for teenagers on periods,
 
 const pcos = makeServicePage({
   slug: 'pcos-treatment-erode',
-  title: 'PCOS / PCOD Treatment in Erode | Abishek Hospital',
+  title: 'Best PCOS / PCOD Treatment in Erode | Abishek Hospital',
   description: 'PCOS and PCOD treatment in Erode for irregular periods, acne, excess hair, weight gain and fertility. Expert hormonal care at Abishek Hospital, Erode Fort.',
   eyebrow: 'PCOS / PCOD & hormonal care',
-  h1: 'PCOS &amp; PCOD Treatment in <em>Erode</em>',
+  h1: 'Best PCOS &amp; PCOD Treatment in <em>Erode</em>',
   tamil: 'பி.சி.ஓ.எஸ் / சினைப்பை நீர்க்கட்டி சிகிச்சை',
   lead: 'Irregular periods, stubborn acne, unwanted hair, weight gain or difficulty conceiving can all be signs of PCOS. It is common, it is manageable, and you do not have to face it alone. Dr. Jayanthi Prabakaran provides expert diagnosis and management of PCOS, thyroid and other hormonal conditions.',
   waText: 'Hello Abishek Hospital, I would like to book a consultation for PCOS / irregular periods.',
@@ -136,10 +136,10 @@ const pcos = makeServicePage({
 
 const fertility = makeServicePage({
   slug: 'infertility-treatment-erode',
-  title: 'Infertility & IUI Treatment in Erode | Abishek Hospital',
+  title: 'Best Infertility & IUI Treatment in Erode | Abishek Hospital',
   description: 'Infertility evaluation and IUI treatment in Erode, with over 500 conceptions through IUI. Fertility care by Dr. Jayanthi Prabakaran, Abishek Hospital.',
   eyebrow: 'Fertility & IUI',
-  h1: 'Infertility Treatment &amp; IUI in <em>Erode</em>',
+  h1: 'Best Infertility Treatment &amp; IUI in <em>Erode</em>',
   tamil: 'குழந்தையின்மை சிகிச்சை · கருத்தரிப்பு ஆலோசனை · ஐ.யூ.ஐ',
   lead: 'Not conceiving after trying for a year is common, and in many couples the cause can be found and treated. Dr. Jayanthi Prabakaran offers compassionate fertility evaluation and IUI treatment at Abishek Hospital, with over 500 conceptions through IUI.',
   waText: 'Hello Abishek Hospital, I would like to book a fertility / IUI consultation.',
@@ -188,10 +188,10 @@ const fertility = makeServicePage({
 
 const laparoscopy = makeServicePage({
   slug: 'laparoscopic-surgery-erode',
-  title: 'Laparoscopic (Keyhole) Surgery in Erode | Abishek Hospital',
+  title: 'Best Laparoscopic (Keyhole) Surgery, Erode | Abishek Hospital',
   description: 'Laparoscopic (keyhole) surgery for fibroids, ovarian cysts, endometriosis and more at Abishek Hospital, Erode. Over 7,000 laparoscopic surgeries.',
   eyebrow: 'Laparoscopic surgery',
-  h1: 'Laparoscopic Gynaecological Surgery in <em>Erode</em>',
+  h1: 'Best Laparoscopic Gynaecological Surgery in <em>Erode</em>',
   tamil: 'லேப்ராஸ்கோபி அறுவை சிகிச்சை · சிறிய துளை அறுவை சிகிச்சை',
   lead: 'Gynaecological surgery through a few tiny cuts, with less pain, a shorter hospital stay and a quicker return to normal life. Dr. Jayanthi Prabakaran has performed over 7,000 laparoscopic gynaecological surgeries.',
   waText: 'Hello Abishek Hospital, I would like to book a consultation about laparoscopic (keyhole) surgery.',
