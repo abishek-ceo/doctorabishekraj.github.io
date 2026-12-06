@@ -8,10 +8,10 @@ const card = (ic, title, text, link) =>
 
 const gynae = makeServicePage({
   slug: 'gynecologist-erode',
-  title: 'Gynecologist in Erode | Lady Doctor | Abishek Hospital',
+  title: 'Best Gynecologist in Erode | Lady Doctor | Abishek Hospital',
   description: 'Lady gynecologist in Erode for irregular or painful periods, fibroids, ovarian cysts, discharge, menopause and family planning. Abishek Hospital, Erode.',
   eyebrow: 'Gynaecology & women’s health',
-  h1: 'Gynecologist in <em>Erode</em>',
+  h1: 'Best Gynecologist in <em>Erode</em>',
   tamil: 'மகளிர் மருத்துவம் · மாதவிடாய் பிரச்சனைகள் · கர்ப்பப்பை சிகிச்சை',
   lead: 'Looking for a lady doctor in Erode? Dr. Jayanthi Prabakaran offers private, respectful care for women of every age, from adolescence to menopause, using modern, minimally invasive techniques wherever possible.',
   waText: 'Hello Abishek Hospital, I would like to book a gynaecology consultation.',

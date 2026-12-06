@@ -1,55 +1,214 @@
 {
- "/": {},
- "/404.html": {},
- "/caesarean-delivery-erode/": {},
- "/contact/": {},
- "/dr-jayanthi-prabakaran/": {},
- "/faq/": {},
- "/fibroids-ovarian-cyst-treatment-erode/": {},
- "/gallery/": {},
- "/gynecologist-erode/": {},
- "/high-risk-pregnancy-erode/": {},
- "/infertility-treatment-erode/": {},
- "/laparoscopic-surgery-erode/": {},
- "/maternity-hospital-erode/": {},
- "/normal-painless-delivery-erode/": {},
- "/pcos-treatment-erode/": {},
- "/postnatal-care-erode/": {},
- "/pregnancy-due-date-calculator/": {},
- "/privacy-policy.html": {},
- "/ta/": {},
- "/ta/caesarean-delivery-erode/": {},
- "/ta/care-after-delivery/": {},
- "/ta/early-pregnancy-symptoms/": {},
- "/ta/fibroids-ovarian-cyst-treatment-erode/": {},
- "/ta/food-and-care-in-early-pregnancy/": {},
- "/ta/gynecologist-erode/": {},
- "/ta/high-risk-pregnancy-erode/": {},
- "/ta/infertility-treatment-erode/": {},
- "/ta/irregular-periods/": {},
- "/ta/labour-pain/": {},
- "/ta/laparoscopic-surgery-erode/": {},
- "/ta/maternity-hospital-erode/": {},
- "/ta/normal-delivery-vs-caesarean/": {},
- "/ta/normal-painless-delivery-erode/": {},
- "/ta/pcos-treatment-erode/": {},
- "/ta/postnatal-care-erode/": {},
- "/ta/pregnancy-scans/": {},
- "/ta/white-discharge/": {},
- "/videos/": {},
- "/visit-reminder/": {},
- "/women-health-guides/": {},
- "/women-health-guides/care-after-delivery/": {},
- "/women-health-guides/early-pregnancy-symptoms/": {},
- "/women-health-guides/food-and-care-in-early-pregnancy/": {},
- "/women-health-guides/irregular-periods/": {},
- "/women-health-guides/normal-delivery-vs-caesarean/": {},
- "/women-health-guides/white-discharge/": {},
- "/womens-hospital-tamil-nadu/": {},
- "/womens-hospital-tamil-nadu/coimbatore/": {},
- "/womens-hospital-tamil-nadu/gobichettipalayam/": {},
- "/womens-hospital-tamil-nadu/karur/": {},
- "/womens-hospital-tamil-nadu/namakkal/": {},
- "/womens-hospital-tamil-nadu/salem/": {},
- "/womens-hospital-tamil-nadu/tiruppur/": {}
+ "/": {
+  "h": "b8d663c9",
+  "d": "2026-11-25"
+ },
+ "/404.html": {
+  "h": "b4ea5771",
+  "d": "2026-11-25"
+ },
+ "/caesarean-delivery-erode/": {
+  "h": "62a6cf26",
+  "d": "2026-11-25"
+ },
+ "/contact/": {
+  "h": "fb5e3217",
+  "d": "2026-11-25"
+ },
+ "/dr-jayanthi-prabakaran/": {
+  "h": "c877ec63",
+  "d": "2026-11-25"
+ },
+ "/faq/": {
+  "h": "57b7e1f4",
+  "d": "2026-11-25"
+ },
+ "/fibroids-ovarian-cyst-treatment-erode/": {
+  "h": "ebfbc690",
+  "d": "2026-11-25"
+ },
+ "/gallery/": {
+  "h": "318a77dd",
+  "d": "2026-11-25"
+ },
+ "/gynecologist-erode/": {
+  "h": "93b8bf59",
+  "d": "2026-12-06"
+ },
+ "/high-risk-pregnancy-erode/": {
+  "h": "1045616a",
+  "d": "2026-11-25"
+ },
+ "/infertility-treatment-erode/": {
+  "h": "58c97041",
+  "d": "2026-11-25"
+ },
+ "/laparoscopic-surgery-erode/": {
+  "h": "13b75e52",
+  "d": "2026-11-25"
+ },
+ "/maternity-hospital-erode/": {
+  "h": "73d17501",
+  "d": "2026-12-06"
+ },
+ "/normal-painless-delivery-erode/": {
+  "h": "308ca98d",
+  "d": "2026-11-25"
+ },
+ "/pcos-treatment-erode/": {
+  "h": "1c1227c1",
+  "d": "2026-11-25"
+ },
+ "/postnatal-care-erode/": {
+  "h": "01313339",
+  "d": "2026-11-25"
+ },
+ "/pregnancy-due-date-calculator/": {
+  "h": "e11e61f9",
+  "d": "2026-11-25"
+ },
+ "/privacy-policy.html": {
+  "h": "a64944c4",
+  "d": "2026-11-25"
+ },
+ "/ta/": {
+  "h": "24889604",
+  "d": "2026-11-25"
+ },
+ "/ta/caesarean-delivery-erode/": {
+  "h": "03aa8aad",
+  "d": "2026-11-25"
+ },
+ "/ta/care-after-delivery/": {
+  "h": "fb6bd929",
+  "d": "2026-11-25"
+ },
+ "/ta/early-pregnancy-symptoms/": {
+  "h": "36ac9319",
+  "d": "2026-11-25"
+ },
+ "/ta/fibroids-ovarian-cyst-treatment-erode/": {
+  "h": "7b7d21bc",
+  "d": "2026-11-25"
+ },
+ "/ta/food-and-care-in-early-pregnancy/": {
+  "h": "2ebf6eb3",
+  "d": "2026-11-25"
+ },
+ "/ta/gynecologist-erode/": {
+  "h": "fe3e83fb",
+  "d": "2026-11-25"
+ },
+ "/ta/high-risk-pregnancy-erode/": {
+  "h": "46ff04a8",
+  "d": "2026-11-25"
+ },
+ "/ta/infertility-treatment-erode/": {
+  "h": "d581b759",
+  "d": "2026-11-25"
+ },
+ "/ta/irregular-periods/": {
+  "h": "3dc08ebc",
+  "d": "2026-11-25"
+ },
+ "/ta/labour-pain/": {
+  "h": "bd30c594",
+  "d": "2026-11-25"
+ },
+ "/ta/laparoscopic-surgery-erode/": {
+  "h": "81c05603",
+  "d": "2026-11-25"
+ },
+ "/ta/maternity-hospital-erode/": {
+  "h": "ef436330",
+  "d": "2026-11-25"
+ },
+ "/ta/normal-delivery-vs-caesarean/": {
+  "h": "d0c2ff8e",
+  "d": "2026-11-25"
+ },
+ "/ta/normal-painless-delivery-erode/": {
+  "h": "56456af0",
+  "d": "2026-11-25"
+ },
+ "/ta/pcos-treatment-erode/": {
+  "h": "fef80757",
+  "d": "2026-11-25"
+ },
+ "/ta/postnatal-care-erode/": {
+  "h": "2f4e1aaf",
+  "d": "2026-11-25"
+ },
+ "/ta/pregnancy-scans/": {
+  "h": "285a4f37",
+  "d": "2026-11-25"
+ },
+ "/ta/white-discharge/": {
+  "h": "3aba440f",
+  "d": "2026-11-25"
+ },
+ "/videos/": {
+  "h": "64d3671d",
+  "d": "2026-11-25"
+ },
+ "/visit-reminder/": {
+  "h": "d038975f",
+  "d": "2026-11-25"
+ },
+ "/women-health-guides/": {
+  "h": "9505f059",
+  "d": "2026-11-25"
+ },
+ "/women-health-guides/care-after-delivery/": {
+  "h": "eef68996",
+  "d": "2026-11-25"
+ },
+ "/women-health-guides/early-pregnancy-symptoms/": {
+  "h": "5d84db41",
+  "d": "2026-11-25"
+ },
+ "/women-health-guides/food-and-care-in-early-pregnancy/": {
+  "h": "fd5229c5",
+  "d": "2026-11-25"
+ },
+ "/women-health-guides/irregular-periods/": {
+  "h": "065d53e9",
+  "d": "2026-11-25"
+ },
+ "/women-health-guides/normal-delivery-vs-caesarean/": {
+  "h": "f6d06a38",
+  "d": "2026-11-25"
+ },
+ "/women-health-guides/white-discharge/": {
+  "h": "53f2a611",
+  "d": "2026-11-25"
+ },
+ "/womens-hospital-tamil-nadu/": {
+  "h": "c2802560",
+  "d": "2026-11-25"
+ },
+ "/womens-hospital-tamil-nadu/coimbatore/": {
+  "h": "52dee04e",
+  "d": "2026-11-25"
+ },
+ "/womens-hospital-tamil-nadu/gobichettipalayam/": {
+  "h": "0a6e687a",
+  "d": "2026-11-25"
+ },
+ "/womens-hospital-tamil-nadu/karur/": {
+  "h": "9ab2b536",
+  "d": "2026-11-25"
+ },
+ "/womens-hospital-tamil-nadu/namakkal/": {
+  "h": "6a48b402",
+  "d": "2026-11-25"
+ },
+ "/womens-hospital-tamil-nadu/salem/": {
+  "h": "7f44a70f",
+  "d": "2026-11-25"
+ },
+ "/womens-hospital-tamil-nadu/tiruppur/": {
+  "h": "34412c87",
+  "d": "2026-11-25"
+ }
 }
