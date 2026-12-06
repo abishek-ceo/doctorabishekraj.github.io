@@ -1,6 +1,6 @@
 // Pregnancy-related service pages: maternity, normal & painless delivery, high-risk pregnancy.
 import { icon, makeServicePage, videoCard } from '../lib.mjs';
-import { site } from '../site.mjs';
+import { site, reviews } from '../site.mjs';
 
 const P = site.phone.display;
 const warnSigns = `<div class="callout warn"><h3>Call ${P} or come to the hospital straight away if you have:</h3><ul>
@@ -77,6 +77,9 @@ const maternity = makeServicePage({
     ['Do you offer painless delivery?', 'Yes. Epidural (painless) labour is available, and over 2,500 deliveries with epidural pain relief have been completed. <a href="/normal-painless-delivery-erode/">Learn more about painless delivery</a>.'],
     ['What should I bring to my first visit?', 'Your previous medical and scan reports, a list of medicines you take, the date of your last period, and records from earlier pregnancies. If you have diabetes, thyroid disease or high blood pressure, bring those reports too.'],
     ['How much does delivery cost?', `The cost depends on the type of delivery and any extra care you need. We explain expected costs clearly before treatment, with no hidden fees. Call or WhatsApp ${P} to discuss your situation.`],
+    ['Which is the top maternity hospital in Erode?', `Every family has different needs, so we suggest you visit, ask questions and read the reviews before you decide. Abishek Hospital at Erode Fort is a gynaecology and maternity hospital led by Dr. Jayanthi Prabakaran, with over 40,000 safe deliveries, epidural (painless) labour, caesarean and high-risk pregnancy care, and emergency care 24 hours a day. It is rated ${reviews.rating} on Google from ${reviews.count} reviews. <a href="${reviews.view}" target="_blank" rel="noopener">Read the reviews on Google</a>.`],
+    ['Which is the best delivery hospital in Erode?', 'The best choice is a hospital where you feel safe and well informed. At Abishek Hospital you can have a normal delivery, a painless (epidural) delivery or a caesarean delivery, depending on what is safest for you and your baby, with Dr. Jayanthi Prabakaran leading your care and emergency help available 24/7. <a href="/normal-painless-delivery-erode/">See normal and painless delivery</a> or <a href="/caesarean-delivery-erode/">caesarean delivery</a>.'],
+    ['Which is the best pregnancy hospital in Erode?', 'Look for a hospital that supports you at every stage. We care for you from your first antenatal visit, through delivery, to postnatal care for you and your baby, and we look after high-risk pregnancies too. Emergency care is open 24 hours a day. <a href="/high-risk-pregnancy-erode/">See high-risk pregnancy care</a> or <a href="/postnatal-care-erode/">postnatal care</a>.'],
   ],
   related: ['normal-painless-delivery-erode', 'caesarean-delivery-erode', 'postnatal-care-erode', 'high-risk-pregnancy-erode'],
 });
@@ -130,6 +133,7 @@ const delivery = makeServicePage({
     ['Can I have a normal delivery after a caesarean?', 'Sometimes, yes. It depends on the reason for your earlier caesarean, your scar and your current pregnancy. Dr. Jayanthi Prabakaran will assess you and explain whether it is a safe option for you.'],
     ['Do I have to decide about the epidural in advance?', 'No, you can ask for it during labour. But it helps to discuss it in the last trimester, so you know what to expect and any checks can be done in time.'],
     ['How much does a normal delivery cost in Erode?', `The cost depends on the type of delivery, the room you choose and any extra care needed. We explain costs upfront, with no hidden fees. Call or WhatsApp ${P} for details.`],
+    ['Which is the best normal delivery hospital in Erode?', 'Choose a hospital where the doctor explains your options clearly and emergency help is always close by. At Abishek Hospital, Dr. Jayanthi Prabakaran has over 40,000 safe deliveries to her name, and over 2,500 deliveries have been completed with epidural (painless) pain relief. Emergency care is open 24 hours a day. <a href="/maternity-hospital-erode/">See our full pregnancy and maternity care</a>.'],
   ],
   related: ['maternity-hospital-erode', 'caesarean-delivery-erode', 'high-risk-pregnancy-erode', 'postnatal-care-erode'],
 });
