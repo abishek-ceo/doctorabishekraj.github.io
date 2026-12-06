@@ -86,7 +86,7 @@ for (const page of pages) {
   if (page.description.length > 165) warn.push(`description ${page.description.length} chars`);
   report.push(`${outFile(page.path).padEnd(52)} ${(Buffer.byteLength(html) / 1024).toFixed(1).padStart(6)} KB  ${warn.length ? '! ' + warn.join(', ') : ''}`);
 }
-write(LASTMOD_FILE, JSON.stringify(newLastmod, Object.keys(newLastmod).sort(), 1) + '\n');
+write(LASTMOD_FILE, JSON.stringify(Object.fromEntries(Object.keys(newLastmod).sort().map((k) => [k, newLastmod[k]])), null, 1) + '\n');
 if (!ctx.hasGallery && exists('gallery/index.html')) fs.rmSync(path.join(ROOT, 'gallery'), { recursive: true });
 for (const d of online.enabled ? [] : ['terms-and-refunds', online.slug, `ta/${online.slug}`]) if (exists(`${d}/index.html`)) fs.rmSync(path.join(ROOT, d), { recursive: true });   // the terms page belongs to the online consultation (see ONLINE_ENABLED in site.mjs)
 

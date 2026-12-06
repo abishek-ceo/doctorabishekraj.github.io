@@ -14,10 +14,10 @@ const warnSigns = `<div class="callout warn"><h3>Call ${P} or come to the hospit
 
 const maternity = makeServicePage({
   slug: 'maternity-hospital-erode',
-  title: 'Maternity Hospital in Erode | Delivery & Care | Abishek Hospital',
+  title: 'Best Maternity Hospital in Erode | Abishek Hospital',
   description: `Pregnancy care and delivery at Abishek Hospital, Erode: antenatal checkups, normal and painless delivery, postnatal care, 24/7 emergency. Call ${P}.`,
   eyebrow: 'Pregnancy & delivery',
-  h1: 'Maternity Hospital in <em>Erode</em>',
+  h1: 'Best Maternity Hospital in <em>Erode</em>',
   tamil: 'ஈரோடு மகப்பேறு மருத்துவமனை · கர்ப்பகால பராமரிப்பு · பிரசவம்',
   lead: 'From your first antenatal visit to the day you take your baby home, Abishek Hospital at Erode Fort provides complete pregnancy, delivery and postnatal care, led by Dr. Jayanthi Prabakaran, with over 40,000 safe deliveries to her name.',
   waText: 'Hello Abishek Hospital, I would like to book a pregnancy / maternity care appointment.',
