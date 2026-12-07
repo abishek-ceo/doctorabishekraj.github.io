@@ -291,6 +291,7 @@ export const doctor = {
 <span class="eyebrow">${icon('award')} Meet your doctor</span>
 <h1>Dr. Jayanthi <em>Prabakaran</em></h1>
 <span class="tamil-line" lang="ta">டாக்டர் ஜெயந்தி பிரபாகரன் — மகப்பேறு மற்றும் மகளிர் நோய் மருத்துவ நிபுணர்</span>
+<p><b>MBBS, Obstetrics &amp; Gynaecology</b></p>
 <p class="lead">${site.doctor.role} at ${site.name}, Erode Fort. Academic Topper from ${site.doctor.college}, with over 40,000 safe deliveries.</p>
 ${site.doctor.reg ? `<p class="note" style="margin:-.4rem 0 1rem">${site.doctor.reg.body} (${site.doctor.reg.short}) registration no. <b>${site.doctor.reg.no}</b></p>` : ''}
 <div class="btn-row">${btnWA('Hello Abishek Hospital, I would like to book an appointment with Dr. Jayanthi Prabakaran.')}${btnCall(undefined, 'btn btn-outline')}</div></div>
@@ -299,7 +300,7 @@ ${site.doctor.reg ? `<p class="note" style="margin:-.4rem 0 1rem">${site.doctor.
 
 <section class="section" id="about"><div class="wrap"><div class="prose">
 <h2>About ${D}</h2>
-<p>${D} is an Academic Topper from ${site.doctor.college}, one of Tamil Nadu’s well-known medical institutions. Her academic strength and years of dedicated clinical practice have made her a trusted obstetrician and gynaecologist for families in Erode and beyond.</p>
+<p>${D} completed her MBBS and studies in Obstetrics and Gynaecology at ${site.doctor.college}, one of Tamil Nadu’s well-known medical institutions, where she was an Academic Topper. Her academic strength and years of dedicated clinical practice have made her a trusted obstetrician and gynaecologist for families in Erode and beyond.</p>
 <p>With over 40,000 safe deliveries, more than 7,000 laparoscopic surgeries and over 500 conceptions through IUI, she has made expert women’s healthcare accessible in Erode. She also shares free health education videos in Tamil every day on YouTube (${social[0].handle}), so that every woman can learn from trusted medical knowledge.</p>
 </div></div></section>
 
