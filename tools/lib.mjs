@@ -41,6 +41,8 @@ export const icon = (name, cls = '') => {
 
 export const U = site.url;
 export const wa = (text) => `https://wa.me/${site.phone.wa}?text=${encodeURIComponent(text)}`;
+// WhatsApp is off the phone bottom bar for now (owner's request, Dec 2026). Set to true to bring it back.
+const barWhatsApp = false;
 export const tel = `tel:${site.phone.tel}`;
 export const slugUrl = (slug) => `/${slug}/`;
 export const doctorUrl = slugUrl(site.doctor.slug);
@@ -290,8 +292,8 @@ ${socialList('on-dark')}</div>
 <p>Social media by <a href="https://v4d.in" target="_blank" rel="noopener">V4D · v4d.in</a></p>
 </div></div></footer>
 ${page.focus ? '' : `<nav class="mbar" aria-label="Quick contact">
-<a class="m-call" href="${tel}">${icon('phone')}Call</a>
-<a class="m-wa" href="${wa('Hello Abishek Hospital, I would like to book an appointment.')}" target="_blank" rel="noopener">${icon('whatsapp')}WhatsApp</a>
+<a class="m-call" href="${tel}">${icon('phone')}Call</a>${barWhatsApp ? `
+<a class="m-wa" href="${wa('Hello Abishek Hospital, I would like to book an appointment.')}" target="_blank" rel="noopener">${icon('whatsapp')}WhatsApp</a>` : ''}
 <a class="m-dir" href="${site.maps.directions}" target="_blank" rel="noopener">${icon('navigation')}Directions</a>
 </nav>
 `}`;
