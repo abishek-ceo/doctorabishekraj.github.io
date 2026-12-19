@@ -35,6 +35,16 @@
   }
  },
  {
+  "id": "operation-theatre",
+  "width": 2000,
+  "height": 1500,
+  "files": {
+   "480": "operation-theatre-480.webp",
+   "960": "operation-theatre-960.webp",
+   "1600": "operation-theatre-1600.webp"
+  }
+ },
+ {
   "id": "patient-room-doorway",
   "width": 330,
   "height": 440,
@@ -48,6 +58,26 @@
   "height": 440,
   "files": {
    "330": "patient-room-330.webp"
+  }
+ },
+ {
+  "id": "staircase-landing",
+  "width": 1500,
+  "height": 2000,
+  "files": {
+   "480": "staircase-landing-480.webp",
+   "960": "staircase-landing-960.webp",
+   "1500": "staircase-landing-1500.webp"
+  }
+ },
+ {
+  "id": "two-bed-ward",
+  "width": 2000,
+  "height": 1500,
+  "files": {
+   "480": "two-bed-ward-480.webp",
+   "960": "two-bed-ward-960.webp",
+   "1600": "two-bed-ward-1600.webp"
   }
  }
 ]
