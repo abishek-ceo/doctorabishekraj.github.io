@@ -327,7 +327,7 @@ export function servicePage(s) {
 <p class="lead">${s.lead}</p>
 ${s.heroHtml !== undefined ? s.heroHtml : `<div class="btn-row">${btnWA(s.waText)}${btnCall(undefined, 'btn btn-outline')}</div>`}
 ${s.toc === false ? '' : `<ul class="toc" aria-label="On this page">${toc}</ul>`}</div>
-${s.aside !== undefined ? s.aside : `<aside class="facts" aria-label="At a glance"><h2>At a glance</h2><ul>${s.facts.map((f) => `<li>${icon(f.icon)}<span><b>${f.title}</b><small>${f.text}</small></span></li>`).join('')}</ul></aside>`}
+${s.aside !== undefined ? s.aside : `<aside class="facts" aria-label="At a glance"><h2>At a glance</h2><ul>${s.facts.map((f) => `<li>${icon(f.icon)}<span><b>${f.title}</b> <small>${f.text}</small></span></li>`).join('')}</ul></aside>`}
 </div></section>
 ${sections}
 ${videoSection(s.videos, { soft: s.sections.length % 2 === 1 })}

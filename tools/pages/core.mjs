@@ -37,10 +37,10 @@ const mapCard = () => `<div class="map-card"><div><span class="pin">${icon('pin'
 <a class="btn btn-outline btn-sm" href="${site.maps.view}" target="_blank" rel="noopener">Open in Google Maps ${icon('external')}</a></div></div></div>`;
 
 const infoList = () => `<ul class="info-list">
-<li><span class="ico">${icon('pin')}</span><div><b>Address</b><span>${site.address.line1},<br>${site.address.area}, ${site.address.city} – ${site.address.pin}, ${site.address.state}</span><br><a href="${site.maps.directions}" target="_blank" rel="noopener">Get directions on Google Maps</a></div></li>
-<li><span class="ico">${icon('phone')}</span><div><b>Phone &amp; WhatsApp</b><a href="${tel}">${site.phone.intl}</a></div></li>
-<li><span class="ico">${icon('mail')}</span><div><b>Email</b><a href="mailto:${site.email}">${site.email}</a></div></li>
-<li><span class="ico">${icon('clock')}</span><div><b>Clinic hours</b><span>${site.hours.opd}</span><br><span><b style="display:inline">Emergency care:</b> ${site.hours.emergency}</span></div></li>
+<li><span class="ico">${icon('pin')}</span><div><b>Address</b> <span>${site.address.line1},<br>${site.address.area}, ${site.address.city} – ${site.address.pin}, ${site.address.state}</span><br><a href="${site.maps.directions}" target="_blank" rel="noopener">Get directions on Google Maps</a></div></li>
+<li><span class="ico">${icon('phone')}</span><div><b>Phone &amp; WhatsApp</b> <a href="${tel}">${site.phone.intl}</a></div></li>
+<li><span class="ico">${icon('mail')}</span><div><b>Email</b> <a href="mailto:${site.email}">${site.email}</a></div></li>
+<li><span class="ico">${icon('clock')}</span><div><b>Clinic hours</b> <span>${site.hours.opd}</span><br><span><b style="display:inline">Emergency care:</b> ${site.hours.emergency}</span></div></li>
 </ul>`;
 
 const socialCards = () => `<div class="soc-cards">
@@ -109,14 +109,14 @@ ${ratingLine('rise d3')}
 <div class="sec-head"><span class="eyebrow">${icon('hospital')} At a glance</span><h2>Abishek Hospital, Erode: the key facts</h2>
 <p class="lead">${site.name} is a women’s health and maternity hospital at ${site.address.area}, ${site.address.city}, ${site.address.state}, led by ${D}, ${site.doctor.role}.</p></div>
 <dl class="glance">
-<div><dt>Care offered</dt><dd>Pregnancy and delivery care (normal, painless/epidural and caesarean), high-risk pregnancy care, postnatal care, gynaecology, PCOS and PCOD, fertility and IUI, laparoscopic (keyhole) surgery, menopause care and family planning.</dd></div>
-<div><dt>Doctor</dt><dd><a href="${doctorUrl}">${D}</a>, ${site.doctor.role}, Academic Topper from ${site.doctor.college}, with over 40,000 safe deliveries.</dd></div>
-<div><dt>Address</dt><dd>${site.address.line1}, ${site.address.area}, ${site.address.city} – ${site.address.pin}, ${site.address.state}. One hospital, with no branches in other cities.</dd></div>
-<div><dt>Clinic hours</dt><dd>${site.hours.opd}. Emergency care ${site.hours.emergency}.</dd></div>
-${online.enabled ? `<div><dt>Online consultation</dt><dd>Audio or video call with the doctor, ₹${online.fee} for up to ${online.minutes} minutes, slot confirmed on WhatsApp. <a href="${slugUrl(online.slug)}">How it works</a>.</dd></div>
-` : ''}<div><dt>Languages</dt><dd>Tamil and English. <a href="/ta/" lang="ta">தமிழில் படிக்க</a>.</dd></div>
-<div><dt>Contact</dt><dd><a href="${tel}">${site.phone.intl}</a> (phone and WhatsApp) · <a href="mailto:${site.email}">${site.email}</a></dd></div>
-<div><dt>Google reviews</dt><dd>${reviews.rating} · ${reviews.count} reviews on Google.</dd></div>
+<div><dt>Care offered</dt> <dd>Pregnancy and delivery care (normal, painless/epidural and caesarean), high-risk pregnancy care, postnatal care, gynaecology, PCOS and PCOD, fertility and IUI, laparoscopic (keyhole) surgery, menopause care and family planning.</dd></div>
+<div><dt>Doctor</dt> <dd><a href="${doctorUrl}">${D}</a>, ${site.doctor.role}, Academic Topper from ${site.doctor.college}, with over 40,000 safe deliveries.</dd></div>
+<div><dt>Address</dt> <dd>${site.address.line1}, ${site.address.area}, ${site.address.city} – ${site.address.pin}, ${site.address.state}. One hospital, with no branches in other cities.</dd></div>
+<div><dt>Clinic hours</dt> <dd>${site.hours.opd}. Emergency care ${site.hours.emergency}.</dd></div>
+${online.enabled ? `<div><dt>Online consultation</dt> <dd>Audio or video call with the doctor, ₹${online.fee} for up to ${online.minutes} minutes, slot confirmed on WhatsApp. <a href="${slugUrl(online.slug)}">How it works</a>.</dd></div>
+` : ''}<div><dt>Languages</dt> <dd>Tamil and English. <a href="/ta/" lang="ta">தமிழில் படிக்க</a>.</dd></div>
+<div><dt>Contact</dt> <dd><a href="${tel}">${site.phone.intl}</a> (phone and WhatsApp) · <a href="mailto:${site.email}">${site.email}</a></dd></div>
+<div><dt>Google reviews</dt> <dd>${reviews.rating} · ${reviews.count} reviews on Google.</dd></div>
 </dl>
 </div></section>
 
