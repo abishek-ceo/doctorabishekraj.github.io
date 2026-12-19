@@ -28,5 +28,20 @@
     "alt": "Hospital corridor with a wooden waiting bench and a staircase",
     "caption": "Corridor and waiting bench",
     "order": 6
+  },
+  "operation-theatre": {
+    "alt": "Inside the operation theatre at Abishek Hospital: an operating table with a surgical light above it, an anaesthesia machine and a monitor",
+    "caption": "Operation theatre, inside",
+    "order": 7
+  },
+  "two-bed-ward": {
+    "alt": "Two-bed patient ward with white tiled walls, a chequered floor, a chair and a stool between the beds",
+    "caption": "Two-bed patient ward",
+    "order": 8
+  },
+  "staircase-landing": {
+    "alt": "Staircase at Abishek Hospital with tiled steps, a stainless-steel railing and wooden-framed windows",
+    "caption": "Staircase",
+    "order": 9
   }
 }
