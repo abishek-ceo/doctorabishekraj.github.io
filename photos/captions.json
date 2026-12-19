@@ -43,5 +43,25 @@
     "alt": "Staircase at Abishek Hospital with tiled steps, a stainless-steel railing and wooden-framed windows",
     "caption": "Staircase",
     "order": 9
+  },
+  "hospital-front-night": {
+    "alt": "Night view of a building front with lit Tamil signboards reading Abishek Medical Center and Abishek Hospital, a name board for Dr. Jayanthi Prabakaran, shuttered shopfronts and motorbikes parked outside",
+    "caption": "Building front at night",
+    "order": 10
+  },
+  "operation-theatre-wide": {
+    "alt": "Wider view of the operation theatre, with the operating table, surgical light, anaesthesia machine, instrument trolley and sterile drums on the counter",
+    "caption": "Operation theatre, wider view",
+    "order": 11
+  },
+  "patient-room-pink-bed": {
+    "alt": "Patient room with a single bed with pink bedding, a blue cupboard, wall shelves, a chair and a stool",
+    "caption": "Patient room with pink bedding",
+    "order": 12
+  },
+  "two-bed-ward-second-view": {
+    "alt": "Two-bed patient ward seen from the door, with a pink-sheeted bed, a striped bed, a white chair and a stool on a chequered floor",
+    "caption": "Two-bed patient ward, second view",
+    "order": 13
   }
 }

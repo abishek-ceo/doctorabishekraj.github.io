@@ -17,6 +17,16 @@
   }
  },
  {
+  "id": "hospital-front-night",
+  "width": 1529,
+  "height": 1581,
+  "files": {
+   "480": "hospital-front-night-480.webp",
+   "960": "hospital-front-night-960.webp",
+   "1529": "hospital-front-night-1529.webp"
+  }
+ },
+ {
   "id": "hospital-interior",
   "width": 588,
   "height": 440,
@@ -32,6 +42,16 @@
   "files": {
    "480": "operation-theatre-entrance-480.webp",
    "588": "operation-theatre-entrance-588.webp"
+  }
+ },
+ {
+  "id": "operation-theatre-wide",
+  "width": 2000,
+  "height": 1500,
+  "files": {
+   "480": "operation-theatre-wide-480.webp",
+   "960": "operation-theatre-wide-960.webp",
+   "1600": "operation-theatre-wide-1600.webp"
   }
  },
  {
@@ -53,6 +73,16 @@
   }
  },
  {
+  "id": "patient-room-pink-bed",
+  "width": 2000,
+  "height": 1500,
+  "files": {
+   "480": "patient-room-pink-bed-480.webp",
+   "960": "patient-room-pink-bed-960.webp",
+   "1600": "patient-room-pink-bed-1600.webp"
+  }
+ },
+ {
   "id": "patient-room",
   "width": 330,
   "height": 440,
@@ -68,6 +98,16 @@
    "480": "staircase-landing-480.webp",
    "960": "staircase-landing-960.webp",
    "1500": "staircase-landing-1500.webp"
+  }
+ },
+ {
+  "id": "two-bed-ward-second-view",
+  "width": 2000,
+  "height": 1500,
+  "files": {
+   "480": "two-bed-ward-second-view-480.webp",
+   "960": "two-bed-ward-second-view-960.webp",
+   "1600": "two-bed-ward-second-view-1600.webp"
   }
  },
  {
