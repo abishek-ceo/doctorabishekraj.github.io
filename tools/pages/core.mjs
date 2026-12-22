@@ -136,6 +136,7 @@ ${online.enabled ? `<section class="section section-soft" id="online"><div class
 <div class="sec-head"><span class="eyebrow">${icon('stethoscope')} Our services</span><h2>Complete women’s healthcare <em>in Erode</em></h2>
 <p class="lead">From your first antenatal visit to menopause, expert care for every stage of a woman’s life, with modern techniques and clear, honest pricing.</p></div>
 ${serviceCards(homeCards)}
+<p style="margin-top:1.2rem"><a class="link-arrow" href="/services/">See all our services ${icon('arrow')}</a></p>
 </div></section>
 
 <section class="section section-soft"><div class="wrap split two">
