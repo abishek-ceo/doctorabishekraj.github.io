@@ -29,6 +29,7 @@
 
 ## Main pages
 - [Home](https://abishekhospital.com/): overview, services and contact
+- [Our services](https://abishekhospital.com/services/): every service in one place, with a short summary and a link to each
 - [Dr. Jayanthi Prabakaran](https://abishekhospital.com/dr-jayanthi-prabakaran/): the doctor
 - [FAQs](https://abishekhospital.com/faq/): answers to common questions
 - [Contact and directions](https://abishekhospital.com/contact/): address, map, phone, hours
@@ -53,6 +54,7 @@
 - [Gobichettipalayam](https://abishekhospital.com/womens-hospital-tamil-nadu/gobichettipalayam/): about 37 km from Erode Fort, about 1 hour by road
 
 ## Tamil pages
+- [எங்கள் சேவைகள் | ஈரோடு அபிஷேக் மருத்துவமனை](https://abishekhospital.com/ta/services/)
 - [சிறந்த மகப்பேறு மருத்துவமனை ஈரோடு | அபிஷேக்](https://abishekhospital.com/ta/)
 - [வெள்ளைப்படுதல்: காரணங்கள் | அபிஷேக்](https://abishekhospital.com/ta/white-discharge/)
 - [ஒழுங்கற்ற மாதவிடாய்: காரணங்கள் | அபிஷேக்](https://abishekhospital.com/ta/irregular-periods/)

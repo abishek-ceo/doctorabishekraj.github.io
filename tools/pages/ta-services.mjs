@@ -8,7 +8,7 @@ const P = site.phone.display;
 const warn = (items) => `<div class="callout warn" lang="ta">${taList(items)}<p>${P} என்ற எண்ணில் அழைக்கவும்; அவசர சிகிச்சை 24 மணி நேரமும் உண்டு. உயிருக்கு ஆபத்தான நிலையில் 108 அல்லது 112-ஐ அழைக்கவும்.</p></div>`;
 const p = (t) => `<p lang="ta">${t}</p>`;
 
-const data = [
+export const taServiceData = [
   {
     slug: 'maternity-hospital-erode',
     title: 'சிறந்த பிரசவ மருத்துவமனை ஈரோடு | அபிஷேக்',
@@ -252,4 +252,4 @@ const data = [
   },
 ];
 
-export const taServicePages = data.map((d) => taPage({ ...d, en: d.slug, enPath: slugUrl(d.slug), enLabel: 'Read this page in English' }));
+export const taServicePages = taServiceData.map((d) => taPage({ ...d, en: d.slug, enPath: slugUrl(d.slug), enLabel: 'Read this page in English' }));

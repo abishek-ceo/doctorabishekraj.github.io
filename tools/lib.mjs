@@ -239,11 +239,12 @@ function langSwitch(page) {
 }
 function header(page, ctx) {
   const sw = langSwitch(page);
-  const isService = services.some((s) => page.path === slugUrl(s.slug));
+  const isService = page.path === '/services/' || services.some((s) => page.path === slugUrl(s.slug));
   const items = navItems(ctx).map((it) => {
     if (it.sub) {
       return `<li class="has-sub"><button class="sub-toggle" type="button" aria-expanded="false" aria-controls="sub-services"${isService ? ' aria-current="true"' : ''}>${it.label} ${icon('chev-down')}</button>` +
-        `<div class="sub" id="sub-services">` + services.map((s) => `<a href="${slugUrl(s.slug)}"${page.path === slugUrl(s.slug) ? ' aria-current="page"' : ''}><span>${s.short}<small>${s.hint}</small></span></a>`).join('') + `</div></li>`;
+        `<div class="sub" id="sub-services">` + services.map((s) => `<a href="${slugUrl(s.slug)}"${page.path === slugUrl(s.slug) ? ' aria-current="page"' : ''}><span>${s.short}<small>${s.hint}</small></span></a>`).join('') +
+        `<a href="/services/"${page.path === '/services/' ? ' aria-current="page"' : ''}><span>All services<small>Everything we offer, in one place</small></span></a></div></li>`;
     }
     return `<li><a href="${it.href}"${page.path === it.href ? ' aria-current="page"' : ''}>${it.label}</a></li>`;
   }).join('');
@@ -259,7 +260,7 @@ function header(page, ctx) {
 <nav aria-label="Mobile">
 <a href="/">Home</a>
 <p class="grp">Our services</p>
-<div class="sublist">${services.map((s) => `<a href="${slugUrl(s.slug)}">${s.short}</a>`).join('')}</div>
+<div class="sublist">${services.map((s) => `<a href="${slugUrl(s.slug)}">${s.short}</a>`).join('')}<a href="/services/">All services</a></div>
 <p class="grp">More</p>
 <a href="${doctorUrl}">Our Doctor</a><a href="/videos/">Daily Health Videos</a>${ctx.hasGallery ? '<a href="/gallery/">Hospital Gallery</a>' : ''}<a href="/pregnancy-due-date-calculator/">Due Date Calculator</a><a href="/women-health-guides/">Women’s Health Guides</a><a href="/womens-hospital-tamil-nadu/">Women from across Tamil Nadu</a><a href="${sw.href}" ${sw.attrs}>${sw.label}</a><a href="/faq/">FAQs</a><a href="/contact/">Contact &amp; Directions</a>
 <div class="btn-row">${page.focus ? `<a class="btn btn-wa btn-block" href="${page.focus.href}" data-close-menu>${icon('video')} ${page.focus.label}</a>` : `${btnWA(undefined, 'Book on WhatsApp', 'btn btn-wa btn-block')}${btnCall(`Call ${site.phone.display}`, 'btn btn-light btn-block')}`}</div>
@@ -275,7 +276,7 @@ function footer(ctx, page = {}) {
 <div class="f-grid">
 <div class="f-brand">${brandHtml()}<p>${site.doctor.name}, ${site.doctor.role}, leads ${site.name} at Erode Fort: pregnancy and painless delivery care, gynaecology, PCOS and fertility treatment, and laparoscopic surgery for women in Erode and nearby towns.</p>
 ${socialList('on-dark')}</div>
-<div><p class="f-title">Services</p><ul>${services.map((s) => `<li><a href="${slugUrl(s.slug)}">${s.short}</a></li>`).join('')}</ul></div>
+<div><p class="f-title">Services</p><ul>${services.map((s) => `<li><a href="${slugUrl(s.slug)}">${s.short}</a></li>`).join('')}<li><a href="/services/">All services</a></li></ul></div>
 <div><p class="f-title">Explore</p><ul><li><a href="/">Home</a></li><li><a href="${doctorUrl}">Dr. Jayanthi Prabakaran</a></li><li><a href="/videos/">Daily health videos</a></li>${ctx.hasGallery ? '<li><a href="/gallery/">Hospital gallery</a></li>' : ''}<li><a href="/pregnancy-due-date-calculator/">Due date calculator</a></li><li><a href="/visit-reminder/">Visit reminder</a></li><li><a href="/women-health-guides/">Women’s health guides</a></li><li><a href="/faq/">FAQs</a></li><li><a href="/#reviews">Patient reviews</a></li><li><a href="/contact/">Contact &amp; directions</a></li><li><a href="/privacy-policy.html">Privacy policy</a></li>${online.enabled ? '<li><a href="/terms-and-refunds/">Terms &amp; refunds</a></li>' : ''}</ul></div>
 <div><p class="f-title">Visit us</p><ul class="f-contact">
 <li>${icon('pin')}<span>${site.address.line1},<br>${site.address.area}, ${site.address.city} – ${site.address.pin}, ${site.address.state}</span></li>
@@ -333,14 +334,14 @@ ${sections}
 ${videoSection(s.videos, { soft: s.sections.length % 2 === 1 })}
 ${s.faqs ? `<section class="section section-soft" id="faqs"><div class="wrap"><div class="sec-head"><span class="eyebrow">${icon('help')} Questions answered</span><h2>Frequently asked questions</h2></div>${faqBlock(s.faqs)}</div></section>` : ''}
 ${s.share ? shareRow(s.share.url, s.share.text, 'Found this useful? Share it with a friend or family member.', 'Share on WhatsApp') : ''}
-<section class="section"><div class="wrap"><div class="sec-head"><span class="eyebrow">Related care</span><h2>You may also need</h2></div>${serviceCards(related, true)}</div></section>
+${related.length ? `<section class="section"><div class="wrap"><div class="sec-head"><span class="eyebrow">Related care</span><h2>You may also need</h2></div>${serviceCards(related, true)}</div></section>` : ''}
 ${s.endCta !== undefined ? s.endCta : ctaBand(undefined, undefined, s.waText)}`;
 }
 
 /* ---------- helper: turn a service data object into a page definition ---------- */
 export function makeServicePage(d) {
   const s = services.find((x) => x.slug === d.slug);
-  const crumbsArr = [['Home', '/'], ['Services', '/#services'], [s.short]];
+  const crumbsArr = [['Home', '/'], ['Services', '/services/'], [s.short]];
   const data = { ...d, icon: s.icon, crumbs: crumbsArr, videos: placements[d.slug] };
   return {
     path: slugUrl(d.slug),

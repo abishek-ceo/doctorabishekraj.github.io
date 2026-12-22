@@ -17,6 +17,7 @@ import { gallery, privacy, notFound } from './pages/misc.mjs';
 import { dueDate, visitReminder } from './pages/tools.mjs';
 import { hub, regionPages, tamilPage } from './pages/regions.mjs';
 import { guidesHub, guidePages, taGuidePages } from './pages/guides.mjs';
+import { servicesHub, taServicesHub } from './pages/services-hub.mjs';
 import { taServicePages } from './pages/ta-services.mjs';
 import { onlinePage, taOnlinePage, termsPage } from './pages/online.mjs';
 
@@ -42,7 +43,7 @@ for (const p of photos) if (!captions[p.id]) console.warn(`  ! photo "${p.id}" h
 const ordered = photos.slice().sort((a, b) => (captions[a.id]?.order ?? 99) - (captions[b.id]?.order ?? 99));
 
 const pages = [
-  home, ...maternityPages, ...gynaePages, ...moreCarePages, hub, ...regionPages, tamilPage, guidesHub, ...guidePages, ...taGuidePages, ...taServicePages, ...(online.enabled ? [onlinePage, taOnlinePage] : []), doctor, videos, contact, faq,
+  home, ...maternityPages, ...gynaePages, ...moreCarePages, servicesHub, taServicesHub, hub, ...regionPages, tamilPage, guidesHub, ...guidePages, ...taGuidePages, ...taServicePages, ...(online.enabled ? [onlinePage, taOnlinePage] : []), doctor, videos, contact, faq,
   ...(ordered.length ? [gallery] : []),
   dueDate, visitReminder,
   privacy, ...(online.enabled ? [termsPage] : []), notFound,
@@ -140,6 +141,7 @@ ${svc.join('\n')}
 
 ## Main pages
 - [Home](${abs('/')}): overview, services and contact
+- [Our services](${abs('/services/')}): every service in one place, with a short summary and a link to each
 - [Dr. Jayanthi Prabakaran](${abs(doctor.path)}): the doctor
 - [FAQs](${abs('/faq/')}): answers to common questions
 - [Contact and directions](${abs('/contact/')}): address, map, phone, hours
