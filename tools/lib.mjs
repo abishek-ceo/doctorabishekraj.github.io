@@ -118,7 +118,7 @@ export function hospitalNode() {
     medicalSpecialty: ['https://schema.org/Obstetric', 'https://schema.org/Gynecologic'],
     knowsAbout: ['Normal delivery', 'Painless (epidural) delivery', 'High-risk pregnancy care', 'PCOS and PCOD treatment', 'Infertility and IUI treatment', 'Laparoscopic gynaecological surgery', 'Menopause care', 'Family planning'],
     areaServed: [{ '@type': 'State', name: 'Tamil Nadu' }, ...[...new Set([...areas, ...districts.map((d) => d.name)])].map((a) => ({ '@type': 'City', name: a }))],
-    sameAs: social.flatMap((s) => [s.url, ...(s.alt || [])]),
+    sameAs: social.flatMap((s) => [s.url, ...(s.alt || []), ...(s.doctor ? [s.doctor.url] : [])]),
   };
 }
 export function doctorNode() {
@@ -136,7 +136,7 @@ export function doctorNode() {
     ...(site.doctor.reg ? { identifier: { '@type': 'PropertyValue', name: `${site.doctor.reg.body} registration number`, value: site.doctor.reg.no } } : {}),
     alumniOf: { '@type': 'CollegeOrUniversity', name: site.doctor.college },
     knowsAbout: ['Obstetrics', 'Gynaecology', 'High-risk pregnancy', 'Epidural (painless) delivery', 'Laparoscopic gynaecological surgery', 'IUI and infertility treatment', 'PCOS'],
-    sameAs: social.flatMap((s) => [s.url, ...(s.alt || [])]),
+    sameAs: social.flatMap((s) => (s.doctor ? [s.doctor.url] : [s.url, ...(s.alt || [])])),
   };
 }
 

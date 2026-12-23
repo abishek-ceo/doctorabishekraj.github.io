@@ -5,7 +5,7 @@ import { videoList, videoGroups, placements } from '../videos.mjs';
 
 const P = site.phone.display;
 const D = site.doctor.name;
-const YT = social[0].url, IG = social[1].url, FB = social[2].url;
+const YT = social[0].url, IG = social[1].url;
 
 /* ---------- shared blocks ---------- */
 const photoImg = (p, alt, sizes, eager = false) => {
@@ -43,10 +43,10 @@ const infoList = () => `<ul class="info-list">
 <li><span class="ico">${icon('clock')}</span><div><b>Clinic hours</b> <span>${site.hours.opd}</span><br><span><b style="display:inline">Emergency care:</b> ${site.hours.emergency}</span></div></li>
 </ul>`;
 
-const socialCards = () => `<div class="soc-cards">
+const socialCards = (fb = social[2]) => `<div class="soc-cards">
 <a class="soc-card" href="${YT}" target="_blank" rel="noopener"><span class="ico ico-yt">${icon('youtube')}</span><span><b>YouTube</b><small>${social[0].handle}<br>New health videos in Tamil, daily</small></span></a>
 <a class="soc-card" href="${IG}" target="_blank" rel="noopener"><span class="ico ico-ig">${icon('instagram')}</span><span><b>Instagram</b><small>@${social[1].handle}<br>Reels, tips and updates</small></span></a>
-<a class="soc-card" href="${FB}" target="_blank" rel="noopener"><span class="ico ico-fb">${icon('facebook')}</span><span><b>Facebook</b><small>${social[2].handle}<br>Health education and news</small></span></a>
+<a class="soc-card" href="${fb.url}" target="_blank" rel="noopener"><span class="ico ico-fb">${icon('facebook')}</span><span><b>Facebook</b><small>${fb.handle}<br>Health education and news</small></span></a>
 <a class="soc-card" href="${wa('Hello Abishek Hospital')}" target="_blank" rel="noopener"><span class="ico ico-wa">${icon('whatsapp')}</span><span><b>WhatsApp</b><small>${site.phone.intl}<br>Book or ask a question</small></span></a>
 </div>`;
 
@@ -331,7 +331,7 @@ ${statsBand()}</div></section>
 
 <section class="section section-soft"><div class="wrap">
 <div class="sec-head"><span class="eyebrow">${icon('video')} Learn from ${D}</span><h2>Follow Dr. Jayanthi <em>online</em></h2></div>
-${socialCards()}</div></section>
+${socialCards(social[2].doctor)}</div></section>
 ${videoSection(placements.doctor)}
 <section class="section"><div class="wrap">
 <div class="sec-head"><span class="eyebrow">${icon('help')} Quick answers</span><h2>Frequently asked <em>questions</em></h2></div>
