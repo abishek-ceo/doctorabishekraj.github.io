@@ -105,6 +105,11 @@ const rules = 'Allow: /\nDisallow: /tools/\nDisallow: /photos/\n';
 write('robots.txt', `User-agent: *\n${rules}\n${aiBots.map((b) => `User-agent: ${b}\n${rules}`).join('\n')}\nSitemap: ${site.url}/sitemap.xml\n`);
 
 // ---- map/index.html: the small page inside the "Find us" map boxes (map.js draws the map, key.js holds the key). ----
+const locator = {
+  locations: [{ ...site.maps.locator, coords: { lat: site.geo.lat, lng: site.geo.lng } }],
+  mapOptions: { center: { lat: site.geo.lat, lng: site.geo.lng }, fullscreenControl: true, mapTypeControl: false, streetViewControl: false, zoom: 17, zoomControl: true, maxZoom: 17, mapId: '' },
+  capabilities: { input: false, autocomplete: false, directions: false, distanceMatrix: false, details: false, actions: false },
+};
 // Google's Maps script needs more than the rest of the site allows, so this frame has its own Content-Security-Policy (from Google's CSP guide)
 // and the site's pages stay strict.
 const mapCsp = [
@@ -129,10 +134,9 @@ write('map/index.html', `<!doctype html>
 <meta name="robots" content="noindex">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Map of ${esc(site.name)}</title>
-<style>html,body,#map{height:100%;margin:0}body{font:14px/1.4 system-ui,sans-serif}#map p{margin:4px 0 6px}</style>
+<style>html,body{height:100%;margin:0}gmpx-store-locator{width:100%;height:100%;--gmpx-color-surface:#fff;--gmpx-color-on-surface:#212121;--gmpx-color-on-surface-variant:#757575;--gmpx-color-primary:#1967d2;--gmpx-color-outline:#e0e0e0;--gmpx-fixed-panel-width-row-layout:28.5em;--gmpx-fixed-panel-height-column-layout:170px;--gmpx-font-family-base:"Roboto",sans-serif;--gmpx-font-family-headings:"Roboto",sans-serif;--gmpx-font-size-base:0.875rem}</style>
 </head>
-<body data-lat="${site.geo.lat}" data-lng="${site.geo.lng}" data-name="${esc(site.name)}" data-address="${esc(`${site.address.line1}, ${site.address.area}, ${site.address.city} – ${site.address.pin}`)}" data-view="${esc(site.maps.view)}" data-fallback="${esc(site.maps.embed)}">
-<div id="map"></div>
+<body data-config="${esc(JSON.stringify(locator))}" data-fallback="${esc(site.maps.embed)}">
 <script src="/map/key.js"></script>
 <script src="/map/map.js"></script>
 </body>
