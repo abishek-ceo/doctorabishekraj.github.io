@@ -192,6 +192,68 @@ const en = [
     related: ['maternity-hospital-erode', 'normal-painless-delivery-erode', 'gynecologist-erode', 'infertility-treatment-erode'],
     waText: 'Hello Abishek Hospital, I would like to book a postnatal check-up.',
   },
+  {
+    slug: 'sugar-in-pregnancy',
+    title: 'Sugar in Pregnancy (Gestational Diabetes) | Abishek Hospital',
+    description: `What gestational diabetes is, when to get tested, what to eat and when to call the doctor. A plain guide from Abishek Hospital, Erode.`,
+    h1: 'Sugar in Pregnancy: <em>Gestational Diabetes</em>',
+    tamil: 'கர்ப்பகால சர்க்கரை நோய்',
+    lead: 'Some women who never had diabetes get high blood sugar during pregnancy. It usually causes no symptoms, so a blood test is the way to know. With good care, most mothers and babies do well.',
+    icon: 'clipboard', ta: 'sugar-in-pregnancy', service: 'sugar problems in pregnancy and antenatal care',
+    facts: [
+      { icon: 'calendar', title: 'Test early', text: 'At the first pregnancy visit, and again at 24 to 28 weeks if normal' },
+      { icon: 'clipboard', title: 'The test', text: 'Blood sugar 2 hours after a 75 g glucose drink' },
+      { icon: 'heart', title: 'After delivery', text: 'It usually goes away. Test again at 6 weeks' },
+    ],
+    sections: [
+      { id: 'what', title: 'What is gestational diabetes?', nav: 'What it is', html: `<p>It is high blood sugar that is first found during pregnancy. Pregnancy hormones make it harder for the body’s insulin to work. Anyone can get it. The chance is higher if you are overweight, a parent, brother or sister has diabetes, you had it before, you had a very large baby earlier, you have PCOS or you are older.</p><p>Most women notice nothing. Some feel very thirsty, pass urine often, have a dry mouth, feel tired or get itching or thrush.</p>` },
+      { id: 'test', title: 'When and how is it tested?', nav: 'The test', html: `<p>India’s national guideline advises a sugar test for every pregnant woman at the first antenatal visit. If that is normal, it is repeated at 24 to 28 weeks. You drink 75 g of glucose in water and your blood sugar is checked 2 hours later. You do not need to be fasting. A result of 140 mg/dL or more means gestational diabetes.</p>` },
+      { id: 'why', title: 'Why does control matter?', nav: 'Why it matters', html: `<p>If sugar stays high, the baby can grow very large, which can make delivery harder, cause injury at birth or lead to a caesarean. After birth the baby may have low sugar or breathing trouble, and in serious cases the pregnancy itself is at risk. For the mother there is a higher chance of high blood pressure, too much water around the baby and heavy bleeding after delivery. Good control lowers these risks.</p>` },
+      { id: 'food', title: 'What should I eat and do?', nav: 'Food and activity', html: list(['Eat three smaller meals and two or three light snacks at regular times. Do not skip meals.', 'Fill half your plate with vegetables and greens.', 'Take less rice, and add dal, beans, eggs, curd, fish or chicken.', 'Choose whole grains and millets more often than polished rice and maida.', 'Avoid sugar, sweets, soft drinks and fruit juice.', 'Eat whole fruit in small portions.', 'Walk every day, for example after meals, if your doctor says it is safe.']) + `<p>Your doctor may ask you to check your sugar at home. If food and activity are not enough, medicine such as insulin or metformin may be needed. Take it as advised and do not stop on your own.</p>` },
+      { id: 'after', title: 'After delivery', nav: 'After delivery', html: `<p>Sugar usually returns to normal after birth. Have the sugar test again 6 weeks after delivery, and then every year, because the chance of diabetes later is higher. Tell your doctor about it in your next pregnancy.</p>` },
+      { id: 'warning', title: 'When to come in straight away', nav: 'Warning signs', html: urgent('Call ' + P + ' or come to hospital if:', ['the baby moves less than usual or stops moving', 'you have bleeding, or water leaking', 'you have strong or repeated tummy pain before 37 weeks', 'you have a severe headache, blurred vision or sudden swelling', 'you feel faint, shaky, sweaty or confused, especially if you take insulin'], `<p>Emergency care is available ${site.hours.emergency}. In a life-threatening emergency dial 108 or 112 for an ambulance.</p>`) },
+      { id: 'care', title: 'Care at Abishek Hospital', nav: 'Our care', html: care('pregnancy check-ups and sugar problems in pregnancy') },
+    ],
+    faqs: [
+      ['Will my baby be born with diabetes?', 'No. The baby’s sugar is checked after birth because it can be low for a short time.'],
+      ['Can I have a normal delivery?', 'Often, yes. It depends on your sugar control, the size of the baby and how your pregnancy is going. Your doctor will plan it with you.'],
+      ['Can I eat rice?', 'Yes, in smaller portions, with vegetables and protein. Your doctor will guide you on how much.'],
+      ['Can it come back in my next pregnancy?', 'Yes, it can. Get tested early in every pregnancy.'],
+    ],
+    related: ['high-risk-pregnancy-erode', 'maternity-hospital-erode', 'postnatal-care-erode', 'pcos-treatment-erode'],
+    waText: 'Hello Abishek Hospital, I would like to book a pregnancy sugar check.',
+  },
+  {
+    slug: 'anaemia-in-pregnancy',
+    title: 'Low Haemoglobin in Pregnancy (Anaemia) | Abishek Hospital',
+    description: `Signs of low haemoglobin in pregnancy, iron-rich foods, how to take iron tablets and when to see a doctor. A plain guide from Abishek Hospital, Erode.`,
+    h1: 'Low <em>Haemoglobin</em> in Pregnancy (Anaemia)',
+    tamil: 'கர்ப்பகால ரத்தசோகை · ஹீமோகுளோபின் குறைவு',
+    lead: 'Your body needs much more iron during pregnancy. Low haemoglobin is very common, and in most women it can be prevented and treated.',
+    icon: 'droplets', ta: 'anaemia-in-pregnancy', service: 'haemoglobin checks and antenatal care',
+    facts: [
+      { icon: 'droplets', title: 'Below 11 g/dL', text: 'Haemoglobin under this in pregnancy is called anaemia' },
+      { icon: 'calendar', title: 'From about the 4th month', text: 'Daily iron and folic acid, as your doctor advises' },
+      { icon: 'heart', title: 'After delivery', text: 'Iron is usually continued for 6 months' },
+    ],
+    sections: [
+      { id: 'what', title: 'What is anaemia?', nav: 'What it is', html: `<p>Haemoglobin is the part of blood that carries oxygen. In pregnancy your blood volume rises and the baby draws on your iron. If there is not enough iron, haemoglobin falls. Low folic acid or vitamin B12, and some blood conditions, can also cause it. In pregnancy a level below 11 g/dL is anaemia, and below 7 g/dL is severe.</p>` },
+      { id: 'signs', title: 'What are the signs?', nav: 'Signs', html: list(['Tiredness and weakness', 'Breathlessness or a fluttering heartbeat', 'Pale face, nails or inner eyelids', 'Headache or dizziness', 'Wanting to eat ice, mud or raw rice']) + `<p>Many women have no clear signs, so haemoglobin is checked at antenatal visits.</p>` },
+      { id: 'why', title: 'Why does it matter?', nav: 'Why it matters', html: `<p>With anaemia there is a higher chance of the baby being born early or small. Blood loss at delivery is more dangerous, and recovery takes longer.</p>` },
+      { id: 'food', title: 'Food that helps', nav: 'Food', html: list(['Greens such as drumstick leaves and amaranth', 'Dal, chickpeas, beans and other pulses', 'Ragi and other millets', 'Dates and raisins, in small amounts', 'Meat and fish, if you eat them', 'A vitamin C food with meals, such as guava, orange, lemon or amla, helps the body take in iron', 'Keep tea, coffee and milk away from mealtimes and tablets']) + `<p>In pregnancy, food alone is usually not enough, so tablets are still needed.</p>` },
+      { id: 'tablets', title: 'Taking iron tablets', nav: 'Iron tablets', html: `<p>Take iron and folic acid as your doctor advises. Take calcium at a different time. Some women get constipation, tummy upset or black stools. Do not stop on your own: tell your doctor, who can change how you take it. If haemoglobin is very low or tablets do not suit you, your doctor may advise iron through a drip, or blood.</p>` },
+      { id: 'warning', title: 'When to see a doctor straight away', nav: 'Warning signs', html: urgent('Call ' + P + ' or come to hospital if you have:', ['fainting, or breathlessness even at rest', 'a racing heart or chest pain', 'any bleeding in pregnancy', 'the baby moving less than usual', 'heavy bleeding after delivery'], `<p>Emergency care is available ${site.hours.emergency}. In a life-threatening emergency dial 108 or 112 for an ambulance.</p>`) },
+      { id: 'care', title: 'Care at Abishek Hospital', nav: 'Our care', html: care('haemoglobin checks and pregnancy care') },
+    ],
+    faqs: [
+      ['What is a normal haemoglobin level in pregnancy?', '11 g/dL or more is usually taken as normal. Your doctor reads it along with your other tests.'],
+      ['Can food alone raise my haemoglobin?', 'Good food helps, but once haemoglobin is low in pregnancy it is usually not enough. Take the tablets your doctor gives.'],
+      ['Do iron tablets make the baby dark?', 'No. This is a myth. Iron tablets do not change your baby’s skin colour.'],
+      ['Are black stools harmful?', 'Black stools are common with iron tablets and are harmless. See a doctor if you also have pain or bleeding.'],
+    ],
+    related: ['maternity-hospital-erode', 'high-risk-pregnancy-erode', 'normal-painless-delivery-erode', 'postnatal-care-erode'],
+    waText: 'Hello Abishek Hospital, I would like to book a haemoglobin check.',
+  },
 ];
 
 const guideCrumbs = (g) => [['Home', '/'], ['Women’s health guides', guidesUrl], [g.short || g.h1.replace(/<[^>]+>/g, '')]];
@@ -366,6 +428,50 @@ const ta = [
       ['எபிடியூரல் எடுத்துக்கொள்ளலாமா?', 'பெரும்பாலான பெண்கள் எடுத்துக்கொள்ளலாம்; உங்கள் உடல்நிலையைப் பார்த்து மருத்துவர் முடிவு செய்வார்.'],
     ],
   },
+  {
+    slug: 'sugar-in-pregnancy', en: 'sugar-in-pregnancy',
+    title: 'கர்ப்பகால சர்க்கரை நோய் | அபிஷேக்',
+    description: 'கர்ப்ப காலத்தில் சர்க்கரை நோய்: எப்போது பரிசோதனை, என்ன சாப்பிடலாம், எப்போது மருத்துவரைப் பார்க்க வேண்டும். ஈரோடு அபிஷேக் மருத்துவமனை.',
+    crumb: 'கர்ப்பகால சர்க்கரை நோய்',
+    h1: '<em>கர்ப்பகால சர்க்கரை நோய்</em>: பரிசோதனை, உணவு, கவனிப்பு',
+    lead: 'முன்பு சர்க்கரை நோய் இல்லாத சில பெண்களுக்குக் கர்ப்ப காலத்தில் ரத்தச் சர்க்கரை அதிகரிக்கலாம். பெரும்பாலும் அறிகுறிகள் தெரியாது; ரத்தப் பரிசோதனையால்தான் தெரியும். சரியான கவனிப்புடன் பெரும்பாலான தாய்மார்களும் குழந்தைகளும் நலமாக இருக்கிறார்கள்.',
+    sections: [
+      ['கர்ப்பகால சர்க்கரை நோய் என்றால் என்ன?', '<p lang="ta">கர்ப்ப காலத்தில் முதன்முறையாகக் கண்டறியப்படும் அதிக ரத்தச் சர்க்கரை இது. கர்ப்பகால ஹார்மோன்களால் உடலின் இன்சுலின் சரியாக வேலை செய்வது கடினமாகிறது. யாருக்கும் வரலாம். அதிக உடல் எடை, பெற்றோர் அல்லது உடன்பிறந்தவர்களுக்குச் சர்க்கரை நோய், முந்தைய கர்ப்பத்தில் சர்க்கரை நோய், முன்பு அதிக எடையுள்ள குழந்தை, பிசிஓஎஸ், அதிக வயது ஆகியவை இருந்தால் வாய்ப்பு அதிகம்.</p><p lang="ta">பெரும்பாலானவர்களுக்கு எந்த அறிகுறியும் இருக்காது. சிலருக்கு அதிக தாகம், அடிக்கடி சிறுநீர் கழித்தல், வாய் உலர்தல், சோர்வு, அரிப்பு அல்லது பூஞ்சைத் தொற்று இருக்கலாம்.</p>'],
+      ['எப்போது, எப்படிப் பரிசோதனை?', '<p lang="ta">இந்தியத் தேசிய வழிகாட்டுதலின்படி, ஒவ்வொரு கர்ப்பிணிக்கும் முதல் பரிசோதனை வருகையிலேயே சர்க்கரைப் பரிசோதனை செய்ய வேண்டும். அது இயல்பாக இருந்தால் 24 முதல் 28 வாரங்களில் மீண்டும் செய்ய வேண்டும். 75 கிராம் குளுக்கோஸ் கலந்த நீரைக் குடித்து, 2 மணி நேரம் கழித்து ரத்தச் சர்க்கரை பார்க்கப்படும். இதற்கு வெறும் வயிற்றில் இருக்க வேண்டியதில்லை. 140 mg/dL அல்லது அதற்கு மேல் இருந்தால் கர்ப்பகால சர்க்கரை நோய் எனப்படும்.</p>'],
+      ['ஏன் கட்டுப்படுத்த வேண்டும்?', '<p lang="ta">சர்க்கரை அதிகமாகவே இருந்தால் குழந்தை மிகவும் பெரிதாக வளரலாம்; இதனால் பிரசவம் கடினமாகலாம், பிறக்கும்போது காயம் ஏற்படலாம் அல்லது சிசேரியன் தேவைப்படலாம். பிறந்தவுடன் குழந்தைக்குச் சர்க்கரை குறைதல் அல்லது மூச்சுத் திணறல் ஏற்படலாம்; கடுமையான நிலையில் கர்ப்பத்திற்கே ஆபத்து. தாய்க்கு உயர் ரத்த அழுத்தம், பனிக்குட நீர் அதிகமாதல், பிரசவத்திற்குப் பின் அதிக ரத்தப்போக்கு ஆகிய வாய்ப்புகள் அதிகரிக்கும். நல்ல கட்டுப்பாடு இவற்றைக் குறைக்கும்.</p>'],
+      ['என்ன சாப்பிடலாம், என்ன செய்யலாம்?', taList(['மூன்று சிறிய வேளை உணவும், இடையில் இரண்டு மூன்று சிற்றுண்டிகளும் நேரத்தோடு சாப்பிடுங்கள்; உணவைத் தவிர்க்க வேண்டாம்', 'தட்டில் பாதி காய்கறிகளும் கீரையும் இருக்கட்டும்', 'சாதத்தைக் குறைத்து, பருப்பு, பயறு, முட்டை, தயிர், மீன் அல்லது கோழி சேர்த்துக்கொள்ளுங்கள்', 'பாலிஷ் செய்த அரிசி, மைதாவை விட முழுத் தானியங்களையும் சிறுதானியங்களையும் அதிகம் சேருங்கள்', 'சர்க்கரை, இனிப்புகள், குளிர்பானங்கள், பழச்சாறு ஆகியவற்றைத் தவிர்க்கவும்', 'பழத்தை முழுதாக, சிறிய அளவில் சாப்பிடுங்கள்', 'மருத்துவர் அனுமதித்தால் தினமும் நடங்கள்; உணவுக்குப் பின் சிறிது நடப்பது நல்லது']) + '<p lang="ta">வீட்டிலேயே சர்க்கரை அளவைப் பார்க்க மருத்துவர் சொல்லலாம். உணவும் நடைப்பயிற்சியும் போதவில்லை என்றால் இன்சுலின் அல்லது மெட்ஃபார்மின் போன்ற மருந்து தேவைப்படலாம். சொன்னபடி எடுத்துக்கொள்ளுங்கள்; நீங்களாக நிறுத்த வேண்டாம்.</p>'],
+      ['பிரசவத்திற்குப் பின்', '<p lang="ta">பிரசவத்திற்குப் பின் சர்க்கரை பொதுவாக இயல்பு நிலைக்குத் திரும்பும். ஆனால் 6 வாரங்களில் மீண்டும் பரிசோதனை செய்து, பிறகு ஆண்டுதோறும் பார்க்க வேண்டும்; பிற்காலத்தில் சர்க்கரை நோய் வரும் வாய்ப்பு அதிகம். அடுத்த கர்ப்பத்தில் இதை மருத்துவரிடம் சொல்லுங்கள்.</p>'],
+      ['உடனே மருத்துவமனைக்கு வர வேண்டிய நிலைகள்', `<div class="callout warn" lang="ta">${taList(['குழந்தையின் அசைவு குறைதல் அல்லது நிற்பது', 'ரத்தப்போக்கு அல்லது நீர் கசிவு', '37 வாரங்களுக்கு முன் கடுமையான அல்லது விட்டு விட்டு வரும் வயிற்று வலி', 'கடுமையான தலைவலி, பார்வை மங்குதல் அல்லது திடீர் வீக்கம்', 'மயக்கம், நடுக்கம், வியர்வை அல்லது குழப்பம் (குறிப்பாக இன்சுலின் எடுப்பவர்களுக்கு)'])}<p>${P} என்ற எண்ணில் அழைக்கவும்; அவசர சிகிச்சை 24 மணி நேரமும் உண்டு. உயிருக்கு ஆபத்தான நிலையில் 108 அல்லது 112-ஐ அழைக்கவும்.</p></div>`],
+    ],
+    faqs: [
+      ['என் குழந்தைக்குப் பிறக்கும்போதே சர்க்கரை நோய் வருமா?', 'இல்லை. பிறந்தவுடன் சிறிது நேரம் குழந்தைக்குச் சர்க்கரை குறைய வாய்ப்புள்ளதால் பரிசோதிக்கப்படும்.'],
+      ['சுகப்பிரசவம் சாத்தியமா?', 'பெரும்பாலும் ஆம். சர்க்கரைக் கட்டுப்பாடு, குழந்தையின் அளவு, கர்ப்பத்தின் நிலையைப் பொறுத்து மருத்துவர் திட்டமிடுவார்.'],
+      ['சாதம் சாப்பிடலாமா?', 'ஆம், குறைந்த அளவில், காய்கறி மற்றும் புரதச்சத்துடன். அளவை மருத்துவர் சொல்வார்.'],
+      ['அடுத்த கர்ப்பத்திலும் வருமா?', 'வரலாம். ஒவ்வொரு கர்ப்பத்திலும் ஆரம்பத்திலேயே பரிசோதனை செய்யுங்கள்.'],
+    ],
+  },
+  {
+    slug: 'anaemia-in-pregnancy', en: 'anaemia-in-pregnancy',
+    title: 'கர்ப்பகால ரத்தசோகை | அபிஷேக்',
+    description: 'கர்ப்ப காலத்தில் ஹீமோகுளோபின் குறைவதன் அறிகுறிகள், இரும்புச்சத்து உணவுகள், இரும்பு மாத்திரை பற்றிய எளிய விளக்கம். ஈரோடு அபிஷேக் மருத்துவமனை.',
+    crumb: 'கர்ப்பகால ரத்தசோகை',
+    h1: '<em>கர்ப்பகால ரத்தசோகை</em>: ஹீமோகுளோபின் குறைந்தால்',
+    lead: 'கர்ப்ப காலத்தில் உடலுக்கு மிக அதிக இரும்புச்சத்து தேவை. ஹீமோகுளோபின் குறைவது மிகவும் பொதுவானது; பெரும்பாலும் தடுக்கவும் சரிசெய்யவும் முடியும்.',
+    sections: [
+      ['ரத்தசோகை என்றால் என்ன?', '<p lang="ta">ரத்தத்தில் ஆக்சிஜனை எடுத்துச் செல்லும் பகுதியே ஹீமோகுளோபின். கர்ப்ப காலத்தில் ரத்தத்தின் அளவு அதிகரிக்கிறது; குழந்தையும் தாயின் இரும்புச்சத்தைப் பயன்படுத்துகிறது. இரும்புச்சத்து போதவில்லை என்றால் ஹீமோகுளோபின் குறையும். ஃபோலிக் அமிலம், வைட்டமின் B12 குறைவும் சில ரத்த நோய்களும் காரணமாகலாம். கர்ப்ப காலத்தில் 11 g/dL-க்குக் கீழ் இருந்தால் ரத்தசோகை; 7 g/dL-க்குக் கீழ் இருந்தால் கடுமையானது.</p>'],
+      ['அறிகுறிகள் என்ன?', taList(['சோர்வு, பலவீனம்', 'மூச்சு வாங்குதல், இதயப் படபடப்பு', 'முகம், நகங்கள், கண் இமையின் உட்புறம் வெளிறிப் போதல்', 'தலைவலி, தலைச்சுற்றல்', 'ஐஸ், மண், பச்சை அரிசி போன்றவற்றைச் சாப்பிடத் தோன்றுதல்']) + '<p lang="ta">பலருக்குத் தெளிவான அறிகுறி இருக்காது; அதனால் பரிசோதனை வருகைகளில் ஹீமோகுளோபின் பார்க்கப்படுகிறது.</p>'],
+      ['ஏன் கவனிக்க வேண்டும்?', '<p lang="ta">ரத்தசோகை இருந்தால் குழந்தை முன்கூட்டியே அல்லது எடை குறைவாகப் பிறக்கும் வாய்ப்பு அதிகம். பிரசவத்தின்போது ஏற்படும் ரத்த இழப்பு அதிக ஆபத்தாகலாம்; உடல் தேறவும் நாளாகும்.</p>'],
+      ['உதவும் உணவுகள்', taList(['முருங்கைக்கீரை, அரைக்கீரை போன்ற கீரைகள்', 'பருப்பு, கொண்டைக்கடலை, பயறு வகைகள்', 'கேழ்வரகு மற்றும் சிறுதானியங்கள்', 'பேரீச்சம்பழம், உலர் திராட்சை (சிறிய அளவில்)', 'அசைவம் சாப்பிடுபவர்கள் இறைச்சி, மீன்', 'கொய்யா, ஆரஞ்சு, எலுமிச்சை, நெல்லிக்காய் போன்ற வைட்டமின் C உணவுகள் இரும்புச்சத்தை உறிஞ்ச உதவும்', 'டீ, காபி, பால் ஆகியவற்றை உணவு மற்றும் மாத்திரை நேரத்திலிருந்து தள்ளி வையுங்கள்']) + '<p lang="ta">கர்ப்ப காலத்தில் உணவு மட்டும் பொதுவாகப் போதாது; மாத்திரையும் தேவை.</p>'],
+      ['இரும்பு மாத்திரை', '<p lang="ta">மருத்துவர் சொல்வதுபோல் இரும்பு, ஃபோலிக் அமில மாத்திரையைத் தினமும் எடுத்துக்கொள்ளுங்கள்; பொதுவாக நான்காம் மாதம் முதல் தொடங்கி, பிரசவத்திற்குப் பிறகும் ஆறு மாதங்கள் தொடரும். கால்சியம் மாத்திரையை வேறு நேரத்தில் எடுங்கள். மலச்சிக்கல், வயிற்றுச் சங்கடம், கருப்பு நிற மலம் ஏற்படலாம்; நீங்களாக நிறுத்தாமல் மருத்துவரிடம் சொல்லுங்கள். ஹீமோகுளோபின் மிகவும் குறைவாக இருந்தால் அல்லது மாத்திரை ஒத்துவராவிட்டால், ட்ரிப் மூலம் இரும்புச்சத்து அல்லது ரத்தம் ஏற்ற மருத்துவர் பரிந்துரைக்கலாம்.</p>'],
+      ['உடனே மருத்துவமனைக்கு வர வேண்டிய நிலைகள்', `<div class="callout warn" lang="ta">${taList(['மயக்கம், அல்லது ஓய்விலும் மூச்சுத் திணறல்', 'இதயம் வேகமாகத் துடித்தல் அல்லது நெஞ்சு வலி', 'கர்ப்ப காலத்தில் ரத்தப்போக்கு', 'குழந்தையின் அசைவு குறைதல்', 'பிரசவத்திற்குப் பின் அதிக ரத்தப்போக்கு'])}<p>${P} என்ற எண்ணில் அழைக்கவும்; அவசர சிகிச்சை 24 மணி நேரமும் உண்டு. உயிருக்கு ஆபத்தான நிலையில் 108 அல்லது 112-ஐ அழைக்கவும்.</p></div>`],
+    ],
+    faqs: [
+      ['கர்ப்ப காலத்தில் இயல்பான ஹீமோகுளோபின் அளவு என்ன?', 'பொதுவாக 11 g/dL அல்லது அதற்கு மேல். மருத்துவர் மற்ற பரிசோதனைகளுடன் சேர்த்துப் பார்ப்பார்.'],
+      ['உணவால் மட்டும் ஹீமோகுளோபின் கூடுமா?', 'நல்ல உணவு உதவும்; ஆனால் ஏற்கெனவே குறைவாக இருந்தால் பொதுவாகப் போதாது. மருத்துவர் தரும் மாத்திரையை எடுங்கள்.'],
+      ['இரும்பு மாத்திரை சாப்பிட்டால் குழந்தை கருப்பாகப் பிறக்குமா?', 'இல்லை. அது தவறான நம்பிக்கை. இரும்பு மாத்திரை குழந்தையின் நிறத்தை மாற்றாது.'],
+      ['கருப்பு நிற மலம் ஆபத்தா?', 'இரும்பு மாத்திரையால் இது பொதுவானது; பாதிப்பில்லை. வலி அல்லது ரத்தம் இருந்தால் மருத்துவரைப் பாருங்கள்.'],
+    ],
+  },
 ];
 
 export function taPage(g) {
@@ -404,7 +510,7 @@ const hubData = {
   waText: 'Hello Abishek Hospital, I have a question about my health.',
   facts: [
     { icon: 'info', title: 'General information', text: 'Not a diagnosis and not a substitute for a check-up' },
-    { icon: 'languages', title: 'Also in Tamil', text: 'Eight guides on the most-asked topics' },
+    { icon: 'languages', title: 'Also in Tamil', text: 'Ten guides on the most-asked topics' },
     { icon: 'siren', title: 'Emergency care 24/7', text: `Call ${P} at any hour` },
   ],
   sections: [
