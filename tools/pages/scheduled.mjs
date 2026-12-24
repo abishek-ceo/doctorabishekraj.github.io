@@ -1,7 +1,378 @@
 // Articles that publish by themselves. Add an article here on main only once the doctor has approved its text.
 // `publish: 'YYYY-MM-DD'` is the first day (India time) it appears on the website; .github/workflows/publish-guides.yml builds it that morning.
 // Entries look like the ones in guides.mjs. English and Tamil twins need the same date. Preview a later day with: BUILD_DATE=2027-03-01 node tools/build.mjs
-export default ({ site, P, care, list, urgent, taList }) => ({
-  en: [],
-  ta: [],
-});
+export default ({ site, P, care, list, urgent, taList }) => {
+  const tail = `<p>Emergency care is available ${site.hours.emergency}. In a life-threatening emergency dial 108 or 112 for an ambulance.</p>`;
+  const warn = (title, items) => urgent(title, items, tail);
+  const taWarn = (items) => `<div class="callout warn" lang="ta">${taList(items)}<p>${P} என்ற எண்ணில் அழைக்கவும்; அவசர சிகிச்சை 24 மணி நேரமும் உண்டு. உயிருக்கு ஆபத்தான நிலையில் 108 அல்லது 112-ஐ அழைக்கவும்.</p></div>`;
+  const p = (t) => `<p lang="ta">${t}</p>`;
+  const DOC = 'உடனே மருத்துவமனைக்கு வர வேண்டிய நிலைகள்';
+
+  const en = [
+  {
+    publish: '2026-12-29', slug: 'scanty-periods', ta: 'scanty-periods', icon: 'droplets', service: 'light, irregular and missed periods',
+    title: 'Scanty Periods: Causes and When to Worry | Abishek Hospital',
+    description: 'Why periods become very light or short: pregnancy, thyroid, PCOS, weight, stress and birth control, and when to see a gynecologist in Erode.',
+    h1: 'Scanty Periods: <em>Why Is My Flow So Light?</em>', tamil: 'மாதவிடாய் குறைவாக வருதல்',
+    lead: 'The amount of bleeding differs from woman to woman and can change with age. A lighter period now and then is usually nothing to worry about. A clear change that keeps happening deserves a check.',
+    facts: [
+      { icon: 'calendar', title: 'Usual bleeding', text: 'About 2 to 7 days' },
+      { icon: 'check', title: 'Often harmless', text: 'Hormonal contraception, breastfeeding and the years near menopause can make periods light' },
+      { icon: 'stethoscope', title: 'Rule out pregnancy first', text: 'If you could be pregnant, take a test' },
+    ],
+    sections: [
+      { id: 'what', title: 'What counts as a light period?', nav: 'What it means', html: `<p>There is no single right amount. What matters is a change from your own usual pattern: much less blood, fewer days or only spotting, again and again.</p>` },
+      { id: 'causes', title: 'Common reasons', nav: 'Reasons', html: list(['Early pregnancy: light bleeding can look like a period', 'Hormonal contraception', 'Breastfeeding', 'The first years after periods begin, and the years before menopause', 'Stress, sudden weight loss or gain, very heavy exercise', 'Thyroid problems or PCOS', 'Less often, scarring inside the womb after an earlier procedure']) },
+      { id: 'warning', title: 'When to see a doctor', nav: 'When to see a doctor', html: warn('Come to hospital straight away if you could be pregnant and have bleeding with:', ['tummy pain, especially on one side', 'pain at the tip of the shoulder', 'fainting or dizziness']) + `<p>See a doctor soon if the change lasts more than two or three cycles, periods stop, you have been trying for a baby without success, or you also have weight change, unusual tiredness, extra facial hair or milk from the breasts.</p>` },
+      { id: 'tests', title: 'Tests and treatment', nav: 'Tests', html: `<p>Your doctor may suggest a pregnancy test, blood tests such as thyroid, and an ultrasound scan. Treatment depends on the cause. Please do not take tablets to bring on bleeding on your own.</p>` },
+      { id: 'care', title: 'Care at Abishek Hospital', nav: 'Our care', html: care('light, irregular and missed periods') },
+    ],
+    faqs: [
+      ['Does a light period mean waste is staying inside?', 'No. Period blood is the lining of the womb, not dirt or waste. A lighter flow does not mean anything is left behind.'],
+      ['Can light periods stop me getting pregnant?', 'It depends on the cause. Many women with light periods conceive normally. See a doctor if you have been trying for 12 months (6 months if you are 35 or older).'],
+      ['Is there a food that increases bleeding?', 'No food is proven to increase period flow. Eat a balanced diet and find the cause with a check-up.'],
+    ],
+    related: ['gynecologist-erode', 'pcos-treatment-erode', 'infertility-treatment-erode', 'maternity-hospital-erode'],
+    waText: 'Hello Abishek Hospital, I would like to book an appointment about light periods.',
+  },
+  {
+    publish: '2027-01-01', slug: 'overdue-pregnancy', ta: 'overdue-pregnancy', icon: 'calendar', service: 'pregnancy, delivery and care when labour is late',
+    title: 'Past Your Due Date? When Labour Does Not Start | Abishek Hospital',
+    description: 'What happens if labour does not start by your due date, how doctors start labour safely, and why home remedies are not advised. Abishek Hospital, Erode.',
+    h1: 'Past Your Due Date: <em>When Labour Does Not Start</em>', tamil: 'பிரசவ வலி வரவில்லை என்றால்',
+    lead: 'The due date is an estimate. Many healthy babies arrive a little before or after it. Going well past it needs closer checks, and sometimes labour is started in hospital.',
+    facts: [
+      { icon: 'calendar', title: 'A due date is a guide', text: 'Birth often happens a little before or after' },
+      { icon: 'clock', title: 'By about 41 weeks', text: 'Doctors usually offer to start labour' },
+      { icon: 'hand-heart', title: 'Watch movements', text: 'Less movement than usual needs a check at once' },
+    ],
+    sections: [
+      { id: 'why', title: 'Why is going overdue watched?', nav: 'Why it matters', html: `<p>After 41 to 42 weeks the risk of problems for the baby, including stillbirth, slowly rises. So you will be seen more often, with checks on the baby’s heartbeat and the water around the baby.</p>` },
+      { id: 'how', title: 'How is labour started?', nav: 'Starting labour', html: list(['A membrane sweep: the doctor gently separates the membranes during an internal check', 'Medicine placed in the vagina or taken by mouth', 'A small balloon to open the mouth of the womb', 'Breaking the waters and a drip, if needed']) + `<p>Your doctor will explain which suits you. Induced labour can be more painful, and pain relief is available. If it does not work, your doctor may suggest another method or a caesarean.</p>` },
+      { id: 'home', title: 'Do home remedies work?', nav: 'Home remedies', html: `<p>There is no proven way to start labour at home. Herbal drinks (kashayam), special foods and hot baths have no evidence behind them, and some herbal products may harm you or your baby. Please do not take anything to bring on pain without asking your doctor.</p>` },
+      { id: 'warning', title: 'Come in straight away', nav: 'Warning signs', html: warn('Call ' + P + ' or come to hospital if:', ['the baby moves less than usual or the pattern changes', 'your waters break', 'you have bleeding', 'you have regular, painful tightenings', 'you have a severe headache, blurred vision or sudden swelling']) },
+      { id: 'care', title: 'Care at Abishek Hospital', nav: 'Our care', html: care('pregnancy, delivery and care when labour is late') },
+    ],
+    faqs: [
+      ['Does walking start labour?', 'Gentle walking is healthy if your doctor agrees, but it is not proven to start labour.'],
+      ['Does going past the due date mean a caesarean?', 'Not necessarily. Many women have a normal delivery after labour starts on its own or is induced.'],
+      ['How is the due date worked out?', 'From the first day of your last period, and checked with an early ultrasound scan.'],
+    ],
+    related: ['maternity-hospital-erode', 'normal-painless-delivery-erode', 'caesarean-delivery-erode', 'high-risk-pregnancy-erode'],
+    waText: 'Hello Abishek Hospital, my due date is near and I would like a check-up.',
+  },
+  {
+    publish: '2027-01-05', slug: 'pregnancy-scan-report-words', ta: 'pregnancy-scan-report-words', icon: 'clipboard', service: 'pregnancy check-ups and questions about scan reports',
+    title: 'Pregnancy Scan Report Words Explained | Abishek Hospital',
+    description: 'Plain meanings of common words in pregnancy scan reports: gestational sac, fetal pole, EDD, cephalic, placenta position, liquor and internal os.',
+    h1: 'Your Scan Report: <em>What the Words Mean</em>', tamil: 'ஸ்கேன் ரிப்போர்ட் சொற்களின் பொருள்',
+    lead: 'Scan reports use medical words that can look worrying. Here is what the common ones mean. Only your doctor can tell you what your own report means for you.',
+    facts: [
+      { icon: 'calendar', title: 'Dating scan', text: 'Usually about 10 to 14 weeks; some women also have an earlier scan' },
+      { icon: 'clipboard', title: 'Anomaly scan', text: 'About 18 to 21 weeks: looks at how the baby has formed' },
+      { icon: 'info', title: 'Never for gender', text: 'Indian law bans telling the baby’s sex before birth' },
+    ],
+    sections: [
+      { id: 'early', title: 'Early pregnancy words', nav: 'Early scan', html: list(['<b>Gestational sac:</b> the fluid-filled bag where the pregnancy grows', '<b>Yolk sac:</b> feeds the embryo in the first weeks', '<b>Fetal pole:</b> the first sight of the baby', '<b>CRL (crown-rump length):</b> the baby’s length from head to bottom, used to date the pregnancy', '<b>Cardiac activity:</b> the heartbeat', '<b>Single live intrauterine gestation:</b> one living pregnancy inside the womb', '<b>EDD:</b> expected date of delivery']) + `<p>If a very early scan does not yet show a heartbeat, it may simply be too early. Doctors usually repeat the scan after a week or two before deciding anything.</p>` },
+      { id: 'later', title: 'Later pregnancy words', nav: 'Later scans', html: list(['<b>BPD, HC, AC, FL:</b> head, tummy and thigh-bone measurements used to check growth', '<b>Cephalic:</b> head down', '<b>Breech:</b> bottom or feet down. Many babies turn on their own before term', '<b>Liquor or AFI:</b> the water around the baby', '<b>Placenta anterior, posterior or fundal:</b> at the front, back or top of the womb; all are usual places', '<b>Low-lying placenta or placenta praevia:</b> near or over the mouth of the womb. It often moves up, so the scan is repeated', '<b>Internal os closed:</b> the mouth of the womb is closed, which is usual before labour', '<b>Cord around the neck:</b> common and often harmless; your doctor will watch']) },
+      { id: 'warning', title: 'Do not wait for a scan if', nav: 'Warning signs', html: warn('Call ' + P + ' or come to hospital if you have:', ['bleeding', 'tummy pain', 'water leaking', 'the baby moving less than usual']) },
+      { id: 'care', title: 'Care at Abishek Hospital', nav: 'Our care', html: care('pregnancy check-ups and questions about scan reports') },
+    ],
+    faqs: [
+      ['Is an ultrasound scan safe for the baby?', 'Ultrasound uses sound waves, not X-rays. It is widely used in pregnancy and done when there is a medical reason.'],
+      ['Can a scan find every problem?', 'No. Scans find many conditions, but not all of them.'],
+      ['Can the scan tell the baby’s gender?', 'In India it is against the law to find out or tell the baby’s sex before birth. Please do not ask for it.'],
+    ],
+    related: ['maternity-hospital-erode', 'high-risk-pregnancy-erode', 'gynecologist-erode', 'normal-painless-delivery-erode'],
+    waText: 'Hello Abishek Hospital, I would like to discuss my scan report.',
+  },
+  {
+    publish: '2027-01-08', slug: 'missed-period', ta: 'missed-period', icon: 'calendar', service: 'missed and irregular periods',
+    title: 'Missed or Late Period: Causes and What to Do | Abishek Hospital',
+    description: 'Late period? When to take a pregnancy test, other common reasons such as PCOS, thyroid and stress, and when to see a gynecologist in Erode.',
+    h1: 'Missed or Late Period: <em>What Should I Do?</em>', tamil: 'மாதவிடாய் தள்ளிப்போனால்',
+    lead: 'A late period is very common. Pregnancy is the first thing to check. If the test is negative, there are many other reasons, and most can be treated.',
+    facts: [
+      { icon: 'calendar', title: 'Test from the missed date', text: 'Most home tests are reliable from the first day of a missed period' },
+      { icon: 'check', title: 'Negative but no period', text: 'Test again after a few days' },
+      { icon: 'stethoscope', title: 'Three missed in a row', text: 'See a doctor' },
+    ],
+    sections: [
+      { id: 'test', title: 'Could I be pregnant?', nav: 'Pregnancy test', html: `<p>Take a home urine test from the day your period was due. If you do not know the date, test at least 21 days after unprotected sex. A positive result is almost always right. A negative result can be wrong if the test is taken too early, so repeat it.</p>` },
+      { id: 'causes', title: 'Other common reasons', nav: 'Reasons', html: list(['Stress', 'Sudden weight loss, being overweight or very heavy exercise', 'PCOS', 'Thyroid problems', 'Breastfeeding', 'Hormonal contraception', 'The years before menopause, usually after 45', 'Some long-term illnesses, such as diabetes']) },
+      { id: 'warning', title: 'When to see a doctor', nav: 'When to see a doctor', html: warn('Come to hospital straight away if you may be pregnant and have:', ['tummy pain, especially on one side', 'pain at the tip of the shoulder', 'fainting or heavy bleeding']) + `<p>See a doctor if three periods are missed in a row, periods have not started by age 15, periods have become irregular, or you also have weight change, tiredness or extra facial hair.</p>` },
+      { id: 'care', title: 'Care at Abishek Hospital', nav: 'Our care', html: care('missed and irregular periods') },
+    ],
+    faqs: [
+      ['Can stress really delay a period?', 'Yes. Stress, illness, travel and sudden weight change can delay it.'],
+      ['Can I take a tablet to bring on my period?', 'Not on your own. First make sure you are not pregnant, then find the reason.'],
+      ['How late is too late?', 'A few days is common. If the test is negative and the period still has not come after a few weeks, see a doctor.'],
+    ],
+    related: ['gynecologist-erode', 'pcos-treatment-erode', 'maternity-hospital-erode', 'infertility-treatment-erode'],
+    waText: 'Hello Abishek Hospital, my period is late and I would like an appointment.',
+  },
+  {
+    publish: '2027-01-12', slug: 'ovarian-cyst', ta: 'ovarian-cyst', icon: 'stethoscope', service: 'ovarian cysts, fibroids and other gynaecological problems',
+    title: 'Ovarian Cyst: Symptoms and When to Worry | Abishek Hospital',
+    description: 'Most ovarian cysts are harmless and go away on their own. Symptoms, scan follow-up, when surgery is needed, and how a cyst differs from PCOS.',
+    h1: 'Ovarian Cyst: <em>Is It Serious?</em>', tamil: 'சினைப்பை நீர்க்கட்டி',
+    lead: 'An ovarian cyst is a fluid-filled sac on an ovary. Cysts are very common, most cause no symptoms, and many go away on their own in a few months.',
+    facts: [
+      { icon: 'check', title: 'Usually harmless', text: 'Many are part of the monthly cycle' },
+      { icon: 'calendar', title: 'Often just watched', text: 'A repeat scan shows if it has gone' },
+      { icon: 'thermometer', title: 'Sudden severe pain', text: 'See a doctor the same day' },
+    ],
+    sections: [
+      { id: 'what', title: 'What is an ovarian cyst?', nav: 'What it is', html: `<p>Most are “functional” cysts that form during the monthly cycle and then disappear. Some are linked to conditions such as endometriosis. Most are not cancer. The chance is higher after menopause.</p>` },
+      { id: 'pcos', title: 'Is it the same as PCOS?', nav: 'Cyst or PCOS', html: `<p>No. A cyst is usually a single sac seen on a scan, and it often goes away. PCOS (recently renamed PMOS) is a hormone condition with many small follicles in the ovaries, often with irregular periods, acne, extra hair or weight gain. In Tamil both are often called neerkatti. See <a href="/pcos-treatment-erode/">PCOS treatment</a>.</p>` },
+      { id: 'signs', title: 'Symptoms', nav: 'Symptoms', html: list(['Pain low in the tummy', 'Pain during sex', 'Bloating or feeling full quickly', 'Passing urine often', 'Heavy, light or irregular periods', 'Difficulty passing motion']) },
+      { id: 'warning', title: 'Get help the same day', nav: 'Warning signs', html: warn('Call ' + P + ' or come to hospital if you have:', ['sudden, severe pain low in the tummy', 'tummy pain with nausea or vomiting', 'fever or fainting']) },
+      { id: 'treatment', title: 'Tests and treatment', nav: 'Treatment', html: `<p>Usually an ultrasound scan, and sometimes a blood test. Small, simple cysts are often just rechecked. Large, painful or unusual cysts may need surgery, often by <a href="/laparoscopic-surgery-erode/">keyhole (laparoscopic) surgery</a>, keeping the ovary where possible.</p>` },
+      { id: 'care', title: 'Care at Abishek Hospital', nav: 'Our care', html: care('ovarian cysts, fibroids and other gynaecological problems') },
+    ],
+    faqs: [
+      ['Can I get pregnant with an ovarian cyst?', 'Usually yes. Most cysts do not affect fertility. Your doctor will tell you if yours might.'],
+      ['Is there a food or home remedy that dissolves a cyst?', 'None is proven. Many cysts go away by themselves. Take medicine only as your doctor advises.'],
+      ['Is every cyst cancer?', 'No. Most are harmless. After menopause a cyst needs closer checking.'],
+    ],
+    related: ['fibroids-ovarian-cyst-treatment-erode', 'pcos-treatment-erode', 'laparoscopic-surgery-erode', 'gynecologist-erode'],
+    waText: 'Hello Abishek Hospital, I would like to book an appointment about an ovarian cyst.',
+  },
+  {
+    publish: '2027-01-15', slug: 'vomiting-in-pregnancy', ta: 'vomiting-in-pregnancy', icon: 'thermometer', service: 'pregnancy care, including severe vomiting',
+    title: 'Vomiting in Pregnancy (Morning Sickness) | Abishek Hospital',
+    description: 'Why nausea happens in early pregnancy, what helps, and when vomiting needs hospital care (hyperemesis). A plain guide from Abishek Hospital, Erode.',
+    h1: 'Vomiting in Pregnancy: <em>What Is Normal?</em>', tamil: 'கர்ப்ப கால வாந்தி, குமட்டல்',
+    lead: 'Nausea and vomiting are very common in early pregnancy. They can come at any time of day and usually ease by 16 to 20 weeks. Severe vomiting is different and needs treatment.',
+    facts: [
+      { icon: 'check', title: 'Very common', text: 'About 8 in 10 pregnant women have some' },
+      { icon: 'calendar', title: 'Usually eases', text: 'By 16 to 20 weeks' },
+      { icon: 'thermometer', title: 'Get help', text: 'If you cannot keep food or water down' },
+    ],
+    sections: [
+      { id: 'helps', title: 'What helps', nav: 'What helps', html: list(['Small meals, often', 'Plain foods such as rice, idli or bread', 'Cold or room-temperature food if cooking smells bother you', 'Sips of water and other fluids through the day', 'Avoid the smells and foods that set it off', 'Rest', 'Ginger in food helps some women']) + `<p>If this is not enough, there are medicines that can be used in pregnancy. Ask your doctor, and do not buy them on your own.</p>` },
+      { id: 'severe', title: 'Severe vomiting', nav: 'Severe vomiting', html: `<p>Hyperemesis is vomiting so bad that you become dry and lose weight. It may last longer and needs medical care, sometimes with fluids through a drip. When treated well it is unlikely to harm the baby.</p>` },
+      { id: 'warning', title: 'When to come in', nav: 'Warning signs', html: warn('Call ' + P + ' or come to hospital if:', ['you cannot keep food or fluids down for 24 hours', 'your urine is very dark, or you pass none for more than 8 hours', 'you feel very weak, dizzy or faint', 'you are losing weight', 'you vomit blood', 'you have tummy pain or fever']) },
+      { id: 'care', title: 'Care at Abishek Hospital', nav: 'Our care', html: care('pregnancy care, including severe vomiting') },
+    ],
+    faqs: [
+      ['Does vomiting harm the baby?', 'Ordinary morning sickness does not increase the risk to the baby.'],
+      ['I have no nausea at all. Is something wrong?', 'No. Many healthy pregnancies have little or no nausea.'],
+      ['Will it happen again next time?', 'It can. Severe vomiting often returns, so tell your doctor early.'],
+    ],
+    related: ['maternity-hospital-erode', 'high-risk-pregnancy-erode', 'gynecologist-erode', 'postnatal-care-erode'],
+    waText: 'Hello Abishek Hospital, I have vomiting in pregnancy and would like an appointment.',
+  },
+  {
+    publish: '2027-01-19', slug: 'heavy-periods', ta: 'heavy-periods', icon: 'droplets', service: 'heavy, frequent and painful periods',
+    title: 'Heavy or Frequent Periods: When to See a Doctor | Abishek Hospital',
+    description: 'Signs of heavy periods, periods coming twice a month, common causes such as fibroids and thyroid, and the tests and treatment available.',
+    h1: 'Heavy or Frequent Periods: <em>When Is It Too Much?</em>', tamil: 'அதிக ரத்தப்போக்கு · மாதம் இருமுறை மாதவிடாய்',
+    lead: 'Some women naturally bleed more than others. It is worth treating when it disturbs daily life, makes you tired, or periods come less than 21 days apart.',
+    facts: [
+      { icon: 'droplets', title: 'Changing every 1 to 2 hours', text: 'A sign of heavy bleeding' },
+      { icon: 'calendar', title: 'More than 7 days', text: 'Longer than usual' },
+      { icon: 'clipboard', title: 'Check haemoglobin', text: 'Heavy periods can cause anaemia' },
+    ],
+    sections: [
+      { id: 'heavy', title: 'How do I know it is heavy?', nav: 'Signs', html: list(['You change your pad every 1 to 2 hours', 'You need two pads together', 'Bleeding lasts more than 7 days', 'You pass clots larger than about 2.5 cm', 'Blood soaks through clothes or bedding', 'You feel tired or short of breath']) },
+      { id: 'twice', title: 'Periods twice a month', nav: 'Twice a month', html: `<p>A cycle shorter than 21 days counts as irregular. Common reasons are hormone changes (in teenagers and near menopause), thyroid problems, stress and weight change. Bleeding between periods is different and should always be checked.</p>` },
+      { id: 'causes', title: 'What can cause it?', nav: 'Causes', html: list(['Hormone imbalance, including PCOS and thyroid problems', 'Fibroids or polyps in the womb', 'Endometriosis or adenomyosis', 'Infection', 'Bleeding disorders, or medicines such as blood thinners', 'Rarely, cancer of the womb, especially after 45']) },
+      { id: 'warning', title: 'When to come in', nav: 'Warning signs', html: warn('Come to hospital straight away if:', ['you soak a pad every hour for several hours', 'you feel faint or very weak', 'you may be pregnant and are bleeding']) + `<p>Any bleeding after menopause, even once, should be checked soon.</p>` },
+      { id: 'treatment', title: 'Tests and treatment', nav: 'Treatment', html: `<p>Usually blood tests, including haemoglobin, and an ultrasound scan. Treatment depends on the cause: medicines to reduce bleeding, hormone treatment, a hormonal device in the womb or a procedure. See <a href="/fibroids-ovarian-cyst-treatment-erode/">fibroid and cyst treatment</a>.</p>` },
+      { id: 'care', title: 'Care at Abishek Hospital', nav: 'Our care', html: care('heavy, frequent and painful periods') },
+    ],
+    faqs: [
+      ['Is passing clots normal?', 'Small clots can be. Large or many clots are a reason to see a doctor.'],
+      ['Can heavy periods make me anaemic?', 'Yes. Ask for a haemoglobin test, especially if you feel tired or breathless.'],
+      ['Will I need my womb removed?', 'Usually not. Most causes are treated with medicines or smaller procedures.'],
+    ],
+    related: ['gynecologist-erode', 'fibroids-ovarian-cyst-treatment-erode', 'laparoscopic-surgery-erode', 'pcos-treatment-erode'],
+    waText: 'Hello Abishek Hospital, I would like to book an appointment about heavy periods.',
+  },
+  {
+    publish: '2027-01-22', slug: 'pregnancy-month-by-month', ta: 'pregnancy-month-by-month', icon: 'calendar', service: 'pregnancy care from the first visit to delivery',
+    title: 'Pregnancy Month by Month: Checks and Tests | Abishek Hospital',
+    description: 'What usually happens at each stage of pregnancy: visits, blood and sugar tests, scans, iron tablets, baby movements and warning signs.',
+    h1: 'Pregnancy <em>Month by Month</em>: Visits, Tests and Scans', tamil: 'கர்ப்ப காலம்: மாதம் வாரியாக',
+    lead: 'Here is a simple outline of what usually happens during pregnancy. Your doctor may change the timing to suit you.',
+    facts: [
+      { icon: 'calendar', title: 'About 40 weeks', text: 'Counted from the first day of your last period' },
+      { icon: 'clipboard', title: 'Start early', text: 'See a doctor as soon as the test is positive' },
+      { icon: 'heart', title: 'Movements', text: 'Usually first felt between 16 and 24 weeks' },
+    ],
+    sections: [
+      { id: 'first', title: 'Months 1 to 3 (up to 13 weeks)', nav: 'Months 1–3', html: list(['First check-up: your history, blood pressure and weight', 'Blood and urine tests, including haemoglobin, blood group and sugar', 'Folic acid as advised', 'Dating scan at about 10 to 14 weeks', 'Nausea and tiredness are common']) },
+      { id: 'second', title: 'Months 4 to 6 (14 to 27 weeks)', nav: 'Months 4–6', html: list(['Iron, folic acid and calcium as advised', 'Anomaly scan at about 18 to 21 weeks', 'You begin to feel the baby move', 'Sugar test again at 24 to 28 weeks']) },
+      { id: 'third', title: 'Months 7 to 9 (28 weeks onwards)', nav: 'Months 7–9', html: list(['More frequent visits', 'Notice the baby’s movements every day', 'Checks on growth and position', 'Plan the birth: hospital bag, reports and who will come with you']) },
+      { id: 'visits', title: 'How often should I visit?', nav: 'Visits', html: `<p>Usually once a month until 28 weeks, every two weeks until 36 weeks, then every week. Vaccines recommended in pregnancy are given as your doctor advises. You can work out your dates with our <a href="/pregnancy-due-date-calculator/">due date calculator</a>.</p>` },
+      { id: 'warning', title: 'Come in straight away', nav: 'Warning signs', html: warn('Call ' + P + ' or come to hospital if you have:', ['bleeding or water leaking', 'a severe headache, blurred vision or sudden swelling', 'severe tummy pain', 'fever', 'the baby moving less than usual']) },
+      { id: 'care', title: 'Care at Abishek Hospital', nav: 'Our care', html: care('pregnancy care from the first visit to delivery') },
+    ],
+    faqs: [
+      ['When should the first visit be?', 'As soon as a home test is positive, and within the first three months.'],
+      ['How many weeks is a full pregnancy?', 'About 40 weeks from the last period. Birth between 37 and 42 weeks is common.'],
+      ['Do I need to count kicks?', 'There is no fixed number. Learn your baby’s usual pattern and report any change the same day.'],
+    ],
+    related: ['maternity-hospital-erode', 'high-risk-pregnancy-erode', 'normal-painless-delivery-erode', 'postnatal-care-erode'],
+    waText: 'Hello Abishek Hospital, I would like to start my pregnancy check-ups.',
+  },
+  ];
+
+  const ta = [
+  {
+    publish: '2026-12-29', slug: 'scanty-periods', en: 'scanty-periods',
+    title: 'மாதவிடாய் குறைவாக வந்தால்: காரணங்கள் | அபிஷேக்',
+    description: 'மாதவிடாய் குறைவாக வரக் காரணம் என்ன? கர்ப்பம், தைராய்டு, பிசிஓஎஸ், எடை, மன அழுத்தம். எப்போது மருத்துவரைப் பார்க்க வேண்டும்.',
+    crumb: 'மாதவிடாய் குறைவாக வருதல்',
+    h1: '<em>மாதவிடாய் குறைவாக</em> வந்தால்: காரணங்கள், கவனிப்பு',
+    lead: 'ரத்தப்போக்கின் அளவு ஒவ்வொரு பெண்ணுக்கும் வேறுபடும்; வயதுக்கு ஏற்பவும் மாறலாம். எப்போதாவது குறைவாக வருவது பொதுவாகக் கவலைக்குரியதல்ல. தொடர்ந்து மாற்றம் இருந்தால் பரிசோதனை நல்லது.',
+    sections: [
+      ['எதைக் குறைவான மாதவிடாய் என்கிறோம்?', p('எல்லோருக்கும் ஒரே அளவு என்று கிடையாது. உங்களுக்கு வழக்கமாக இருப்பதிலிருந்து மாறுவதுதான் முக்கியம்: ரத்தப்போக்கு மிகவும் குறைதல், நாட்கள் குறைதல் அல்லது துளித்துளியாக மட்டும் வருதல், அது தொடர்ந்து நடப்பது.')],
+      ['பொதுவான காரணங்கள்', taList(['ஆரம்ப கர்ப்பம்: லேசான ரத்தப்போக்கு மாதவிடாய் போலத் தோன்றலாம்', 'ஹார்மோன் கருத்தடை முறைகள்', 'பாலூட்டும் காலம்', 'பருவமடைந்த முதல் சில ஆண்டுகள், மாதவிடாய் நிற்கும் முன்பான ஆண்டுகள்', 'மன அழுத்தம், திடீர் எடை குறைவு அல்லது கூடுதல், அதிகக் கடின உடற்பயிற்சி', 'தைராய்டு பிரச்சனை அல்லது பிசிஓஎஸ்', 'அரிதாக, முன்பு செய்த சிகிச்சைக்குப் பின் கருப்பைக்குள் ஏற்படும் தழும்பு'])],
+      [DOC, p('<b>கர்ப்பமாக இருக்க வாய்ப்புள்ளபோது ரத்தப்போக்குடன் கீழ்க்கண்டவை இருந்தால் உடனே வாருங்கள்:</b>') + taWarn(['வயிற்று வலி, குறிப்பாக ஒரு பக்கத்தில்', 'தோள்பட்டை நுனியில் வலி', 'மயக்கம் அல்லது தலைச்சுற்றல்']) + p('இரண்டு மூன்று சுழற்சிகளுக்கு மேல் மாற்றம் தொடர்ந்தால், மாதவிடாய் நின்றுவிட்டால், குழந்தைக்கு முயற்சித்தும் கருத்தரிக்காவிட்டால், அல்லது எடை மாற்றம், அதிகச் சோர்வு, முகத்தில் அதிக முடி, மார்பில் பால் போன்ற திரவம் இருந்தால் மருத்துவரைப் பாருங்கள்.')],
+      ['பரிசோதனையும் சிகிச்சையும்', p('கர்ப்பப் பரிசோதனை, தைராய்டு போன்ற ரத்தப் பரிசோதனைகள், ஸ்கேன் ஆகியவற்றை மருத்துவர் பரிந்துரைக்கலாம். காரணத்தைப் பொறுத்தே சிகிச்சை. ரத்தப்போக்கு வருவதற்காக நீங்களாக மாத்திரை எடுக்க வேண்டாம்.')],
+    ],
+    faqs: [
+      ['குறைவாக வந்தால் கெட்ட ரத்தம் உள்ளேயே தங்கிவிடுமா?', 'இல்லை. மாதவிடாய் ரத்தம் கருப்பையின் உள்படலம்; அழுக்கு அல்ல. குறைவாக வருவதால் எதுவும் உள்ளே தங்குவதில்லை.'],
+      ['குறைவான மாதவிடாய் கருத்தரிப்பைப் பாதிக்குமா?', 'காரணத்தைப் பொறுத்தது. பலர் இயல்பாகவே கருத்தரிக்கிறார்கள். 12 மாதங்கள் (35 வயதுக்கு மேல் என்றால் 6 மாதங்கள்) முயற்சித்தும் கருத்தரிக்காவிட்டால் மருத்துவரைப் பாருங்கள்.'],
+      ['ரத்தப்போக்கை அதிகரிக்கும் உணவு உண்டா?', 'அப்படி நிரூபிக்கப்பட்ட உணவு இல்லை. சத்தான உணவு சாப்பிட்டு, காரணத்தைப் பரிசோதனையால் அறியுங்கள்.'],
+    ],
+  },
+  {
+    publish: '2027-01-01', slug: 'overdue-pregnancy', en: 'overdue-pregnancy',
+    title: 'பிரசவ வலி வரவில்லை என்றால் | அபிஷேக்',
+    description: 'தேதி தாண்டியும் பிரசவ வலி வரவில்லையா? மருத்துவமனையில் பிரசவத்தை எப்படித் தூண்டுவார்கள், வீட்டு வைத்தியம் ஏன் வேண்டாம் என்பதற்கான விளக்கம்.',
+    crumb: 'பிரசவ வலி வரவில்லை என்றால்',
+    h1: '<em>பிரசவ வலி வரவில்லை</em> என்றால் என்ன செய்வது?',
+    lead: 'பிரசவத் தேதி என்பது ஒரு கணிப்புதான். அதற்குச் சற்று முன்போ பின்போ குழந்தை பிறப்பது இயல்பு. தேதி அதிகம் தாண்டினால் கூடுதல் கண்காணிப்பு தேவை; சில வேளைகளில் மருத்துவமனையில் பிரசவம் தூண்டப்படும்.',
+    sections: [
+      ['ஏன் கவனிக்க வேண்டும்?', p('41 முதல் 42 வாரங்களுக்குப் பிறகு, குழந்தைக்கு ஆபத்து (கருவிலேயே இறப்பு உட்பட) மெல்ல அதிகரிக்கிறது. அதனால் அடிக்கடி பரிசோதித்து, குழந்தையின் இதயத் துடிப்பும் பனிக்குட நீரும் கண்காணிக்கப்படும்.')],
+      ['பிரசவம் எப்படித் தூண்டப்படுகிறது?', taList(['உள் பரிசோதனையின்போது பனிக்குடச் சவ்வை மெதுவாகப் பிரித்து விடுதல் (membrane sweep)', 'யோனிக்குள் வைக்கும் அல்லது வாய்வழி எடுக்கும் மருந்து', 'கருப்பை வாயைத் திறக்கச் சிறிய பலூன்', 'தேவைப்பட்டால் பனிக்குடத்தை உடைத்தல், ட்ரிப்']) + p('உங்களுக்கு எது பொருத்தம் என்று மருத்துவர் விளக்குவார். தூண்டப்பட்ட பிரசவத்தில் வலி கூடுதலாக இருக்கலாம்; வலி நிவாரணம் உண்டு. பலன் இல்லாவிட்டால் வேறு முறையையோ சிசேரியனையோ பரிந்துரைக்கலாம்.')],
+      ['வீட்டு வைத்தியம் பலன் தருமா?', p('வீட்டிலேயே பிரசவ வலியை வரவைக்க நிரூபிக்கப்பட்ட வழி எதுவும் இல்லை. கஷாயம், குறிப்பிட்ட உணவுகள், வெந்நீர்க் குளியல் ஆகியவற்றுக்கு ஆதாரம் இல்லை; சில மூலிகைப் பொருட்கள் தாய்க்கோ குழந்தைக்கோ தீங்கு செய்யலாம். மருத்துவரைக் கேட்காமல் வலி வர எதையும் எடுக்க வேண்டாம்.')],
+      [DOC, taWarn(['குழந்தையின் அசைவு குறைதல் அல்லது மாறுதல்', 'பனிக்குடம் உடைதல்', 'ரத்தப்போக்கு', 'சீரான இடைவெளியில் வலியுடன் சுருக்கங்கள்', 'கடுமையான தலைவலி, பார்வை மங்குதல், திடீர் வீக்கம்'])],
+    ],
+    faqs: [
+      ['நடந்தால் பிரசவ வலி வருமா?', 'மருத்துவர் அனுமதித்தால் மெதுவாக நடப்பது நல்லது; ஆனால் அது வலியை வரவைக்கும் என்று நிரூபிக்கப்படவில்லை.'],
+      ['தேதி தாண்டினால் சிசேரியன்தானா?', 'அப்படியல்ல. தானாகவோ தூண்டப்பட்டோ வலி வந்து பலருக்குச் சுகப்பிரசவம் ஆகிறது.'],
+      ['பிரசவத் தேதி எப்படிக் கணக்கிடப்படுகிறது?', 'கடைசி மாதவிடாயின் முதல் நாளிலிருந்து; ஆரம்பகால ஸ்கேன் மூலம் உறுதி செய்யப்படும்.'],
+    ],
+  },
+  {
+    publish: '2027-01-05', slug: 'pregnancy-scan-report-words', en: 'pregnancy-scan-report-words',
+    title: 'கர்ப்ப ஸ்கேன் ரிப்போர்ட் சொற்களின் பொருள் | அபிஷேக்',
+    description: 'கர்ப்பகால ஸ்கேன் ரிப்போர்ட்டில் வரும் Gestational sac, Fetal pole, EDD, Cephalic, Placenta, Liquor, Internal os ஆகியவற்றின் பொருள்.',
+    crumb: 'ஸ்கேன் ரிப்போர்ட் சொற்கள்',
+    h1: 'ஸ்கேன் ரிப்போர்ட்: <em>சொற்களின் பொருள்</em>',
+    lead: 'ஸ்கேன் ரிப்போர்ட்டில் உள்ள மருத்துவச் சொற்கள் கவலை தரலாம். பொதுவான சொற்களின் பொருள் இதோ. உங்கள் ரிப்போர்ட் உங்களுக்கு என்ன சொல்கிறது என்பதை மருத்துவர் மட்டுமே கூற முடியும்.',
+    sections: [
+      ['ஆரம்பகால ஸ்கேன் சொற்கள்', taList(['<b>Gestational sac:</b> கரு வளரும் நீர் நிறைந்த பை', '<b>Yolk sac:</b> முதல் வாரங்களில் கருவுக்கு ஊட்டம் தரும் பகுதி', '<b>Fetal pole:</b> குழந்தை முதன்முதலில் தெரியும் நிலை', '<b>CRL:</b> தலை முதல் பிட்டம் வரை நீளம்; கர்ப்ப வாரத்தைக் கணிக்க உதவும்', '<b>Cardiac activity:</b> இதயத் துடிப்பு', '<b>Single live intrauterine gestation:</b> கருப்பைக்குள் உயிருடன் ஒரு கரு', '<b>EDD:</b> எதிர்பார்க்கப்படும் பிரசவத் தேதி']) + p('மிக ஆரம்பத்தில் இதயத் துடிப்பு தெரியவில்லை என்றால், இன்னும் நேரம் ஆகாததாக இருக்கலாம். பொதுவாக ஓரிரு வாரங்கள் கழித்து மீண்டும் ஸ்கேன் செய்த பிறகே முடிவு செய்வார்கள்.')],
+      ['பிந்தைய ஸ்கேன்கள்', taList(['<b>BPD, HC, AC, FL:</b> தலை, வயிறு, தொடை எலும்பு அளவுகள்; வளர்ச்சியைப் பார்க்க', '<b>Cephalic:</b> தலை கீழ்நோக்கி', '<b>Breech:</b> பிட்டம் அல்லது கால் கீழ்நோக்கி; பல குழந்தைகள் பிரசவத்திற்கு முன் தாமாகவே திரும்பும்', '<b>Liquor / AFI:</b> பனிக்குட நீரின் அளவு', '<b>Placenta anterior / posterior / fundal:</b> நஞ்சுக்கொடி கருப்பையின் முன், பின் அல்லது மேல் பகுதியில்; இவை இயல்பான இடங்கள்', '<b>Low-lying placenta / praevia:</b> நஞ்சுக்கொடி கருப்பை வாய்க்கு அருகில் அல்லது மேல்; பெரும்பாலும் மேலே நகரும், அதனால் மீண்டும் ஸ்கேன்', '<b>Internal os closed:</b> கருப்பை வாய் மூடியுள்ளது; பிரசவத்திற்கு முன் இதுவே இயல்பு', '<b>Cord around neck:</b> கழுத்தில் தொப்புள்கொடி; பொதுவானது, பெரும்பாலும் பாதிப்பில்லை, மருத்துவர் கண்காணிப்பார்']) + p('18–21 வாரங்களில் செய்யும் Anomaly scan குழந்தையின் உறுப்புகள் சரியாக உருவாகியுள்ளனவா என்று பார்க்கும்.')],
+      [DOC, p('ஸ்கேன் தேதி வரை காத்திருக்க வேண்டாம்:') + taWarn(['ரத்தப்போக்கு', 'வயிற்று வலி', 'நீர் கசிவு', 'குழந்தையின் அசைவு குறைதல்'])],
+    ],
+    faqs: [
+      ['ஸ்கேன் குழந்தைக்குப் பாதுகாப்பானதா?', 'ஸ்கேனில் ஒலி அலைகள்தான் பயன்படுகின்றன; எக்ஸ்-ரே அல்ல. மருத்துவக் காரணத்திற்காகச் செய்யப்படுகிறது.'],
+      ['ஸ்கேனில் எல்லாக் குறைகளும் தெரிந்துவிடுமா?', 'இல்லை. பல பிரச்சனைகளைக் கண்டறியலாம்; அனைத்தையும் அல்ல.'],
+      ['குழந்தை ஆணா பெண்ணா என்று சொல்வீர்களா?', 'இல்லை. பிறப்பதற்கு முன் பாலினத்தைக் கண்டறிவதும் சொல்வதும் இந்தியச் சட்டப்படி குற்றம். தயவுசெய்து கேட்க வேண்டாம்.'],
+    ],
+  },
+  {
+    publish: '2027-01-08', slug: 'missed-period', en: 'missed-period',
+    title: 'மாதவிடாய் தள்ளிப்போனால் என்ன செய்வது | அபிஷேக்',
+    description: 'மாதவிடாய் தள்ளிப்போயிருக்கிறதா? கர்ப்பப் பரிசோதனை எப்போது, மற்ற காரணங்கள் என்ன, எப்போது மருத்துவரைப் பார்க்க வேண்டும்.',
+    crumb: 'மாதவிடாய் தள்ளிப்போனால்',
+    h1: '<em>மாதவிடாய் தள்ளிப்போனால்</em> என்ன செய்வது?',
+    lead: 'மாதவிடாய் தாமதமாவது மிகவும் பொதுவானது. முதலில் பார்க்க வேண்டியது கர்ப்பமா என்பதை. இல்லை என்றால் பல காரணங்கள் இருக்கலாம்; பெரும்பாலானவற்றுக்குச் சிகிச்சை உண்டு.',
+    sections: [
+      ['கர்ப்பமாக இருக்குமா?', p('மாதவிடாய் வர வேண்டிய நாளிலிருந்தே வீட்டில் சிறுநீர்ப் பரிசோதனை செய்யலாம். தேதி தெரியவில்லை என்றால், பாதுகாப்பற்ற உறவுக்கு 21 நாட்களுக்குப் பின் செய்யவும். “பாசிட்டிவ்” பெரும்பாலும் சரியாகவே இருக்கும். மிக விரைவில் செய்தால் “நெகட்டிவ்” தவறாக இருக்கலாம்; மீண்டும் செய்யுங்கள்.')],
+      ['மற்ற பொதுவான காரணங்கள்', taList(['மன அழுத்தம்', 'திடீர் எடை குறைவு, அதிக உடல் எடை, அதிகக் கடின உடற்பயிற்சி', 'பிசிஓஎஸ்', 'தைராய்டு பிரச்சனை', 'பாலூட்டுதல்', 'ஹார்மோன் கருத்தடை முறைகள்', 'மாதவிடாய் நிற்கும் முன்பான காலம் (பொதுவாக 45 வயதுக்குப் பின்)', 'சர்க்கரை நோய் போன்ற சில நீண்டகால நோய்கள்'])],
+      [DOC, p('<b>கர்ப்பமாக இருக்க வாய்ப்புள்ளபோது கீழ்க்கண்டவை இருந்தால்:</b>') + taWarn(['வயிற்று வலி, குறிப்பாக ஒரு பக்கத்தில்', 'தோள்பட்டை நுனியில் வலி', 'மயக்கம் அல்லது அதிக ரத்தப்போக்கு']) + p('தொடர்ந்து மூன்று மாதவிடாய் வரவில்லை, 15 வயதாகியும் தொடங்கவில்லை, சுழற்சி ஒழுங்கற்றுப் போயிருக்கிறது, அல்லது எடை மாற்றம், சோர்வு, முகத்தில் அதிக முடி இருந்தால் மருத்துவரைப் பாருங்கள்.')],
+    ],
+    faqs: [
+      ['மன அழுத்தத்தால் மாதவிடாய் தள்ளிப்போகுமா?', 'ஆம். மன அழுத்தம், உடல்நலக் குறைவு, பயணம், திடீர் எடை மாற்றம் ஆகியவை தாமதப்படுத்தலாம்.'],
+      ['மாதவிடாய் வர மாத்திரை எடுக்கலாமா?', 'நீங்களாக வேண்டாம். முதலில் கர்ப்பம் இல்லை என உறுதி செய்து, காரணத்தைக் கண்டறியுங்கள்.'],
+      ['எத்தனை நாள் தாமதம் என்றால் கவலை?', 'சில நாட்கள் தாமதம் பொதுவானது. பரிசோதனை நெகட்டிவ் ஆகி, சில வாரங்களாகியும் வரவில்லை என்றால் மருத்துவரைப் பாருங்கள்.'],
+    ],
+  },
+  {
+    publish: '2027-01-12', slug: 'ovarian-cyst', en: 'ovarian-cyst',
+    title: 'சினைப்பை நீர்க்கட்டி: அறிகுறிகள் | அபிஷேக்',
+    description: 'சினைப்பை நீர்க்கட்டி ஆபத்தானதா? அறிகுறிகள், ஸ்கேன் கண்காணிப்பு, எப்போது அறுவை சிகிச்சை, பிசிஓஎஸ்-இலிருந்து வேறுபாடு.',
+    crumb: 'சினைப்பை நீர்க்கட்டி',
+    h1: '<em>சினைப்பை நீர்க்கட்டி</em> ஆபத்தானதா?',
+    lead: 'சினைப்பையில் திரவம் நிறைந்த சிறு பையே நீர்க்கட்டி. இது மிகவும் பொதுவானது; பெரும்பாலும் அறிகுறி இருக்காது; பல கட்டிகள் சில மாதங்களில் தாமாகவே மறைந்துவிடும்.',
+    sections: [
+      ['நீர்க்கட்டி என்றால் என்ன?', p('பெரும்பாலானவை மாதச் சுழற்சியில் உருவாகி மறையும் “functional” கட்டிகள். சில, எண்டோமெட்ரியோசிஸ் போன்ற நிலைகளுடன் தொடர்புடையவை. பெரும்பாலானவை புற்றுநோய் அல்ல; மாதவிடாய் நின்ற பிறகு அந்த வாய்ப்பு சற்று அதிகம்.')],
+      ['இதுவும் பிசிஓஎஸ்-ம் ஒன்றா?', p('இல்லை. நீர்க்கட்டி பொதுவாக ஸ்கேனில் தெரியும் ஒரு பை; பெரும்பாலும் மறைந்துவிடும். பிசிஓஎஸ் (சமீபத்தில் PMOS என்று பெயர் மாற்றம்) ஒரு ஹார்மோன் பிரச்சனை; சினைப்பையில் பல சிறு நுண்குமிழ்கள், ஒழுங்கற்ற மாதவிடாய், முகப்பரு, அதிக முடி, எடை கூடுதல் இருக்கலாம். தமிழில் இரண்டையும் “நீர்க்கட்டி” என்றே சொல்வதுண்டு.')],
+      ['அறிகுறிகள்', taList(['அடிவயிற்று வலி', 'உடலுறவின்போது வலி', 'வயிறு உப்புசம், கொஞ்சம் சாப்பிட்டதும் நிறைந்த உணர்வு', 'அடிக்கடி சிறுநீர் கழித்தல்', 'அதிகமான, குறைவான அல்லது ஒழுங்கற்ற மாதவிடாய்', 'மலம் கழிப்பதில் சிரமம்'])],
+      [DOC, taWarn(['திடீரென வரும் கடுமையான அடிவயிற்று வலி', 'வயிற்று வலியுடன் குமட்டல் அல்லது வாந்தி', 'காய்ச்சல் அல்லது மயக்கம்'])],
+      ['பரிசோதனையும் சிகிச்சையும்', p('பொதுவாக ஸ்கேன், சில வேளைகளில் ரத்தப் பரிசோதனை. சிறிய, சாதாரணக் கட்டிகளை மீண்டும் ஸ்கேன் செய்து கண்காணித்தாலே போதும். பெரிய, வலி தரும் அல்லது வித்தியாசமான கட்டிகளுக்கு அறுவை சிகிச்சை தேவைப்படலாம்; பெரும்பாலும் <a href="/ta/laparoscopic-surgery-erode/">துளை வழி (லேப்ராஸ்கோபிக்) முறையில்</a>, முடிந்தவரை சினைப்பையைக் காப்பாற்றி.')],
+    ],
+    faqs: [
+      ['நீர்க்கட்டி இருந்தால் கருத்தரிக்க முடியுமா?', 'பெரும்பாலும் முடியும். பெரும்பாலான கட்டிகள் கருத்தரிப்பைப் பாதிப்பதில்லை.'],
+      ['உணவு அல்லது வீட்டு வைத்தியத்தால் கட்டி கரையுமா?', 'அப்படி நிரூபிக்கப்பட்ட வழி இல்லை. பல கட்டிகள் தாமாகவே மறையும். மருத்துவர் சொல்லும் மருந்தை மட்டும் எடுங்கள்.'],
+      ['எல்லாக் கட்டியும் புற்றுநோயா?', 'இல்லை. பெரும்பாலானவை பாதிப்பற்றவை. மாதவிடாய் நின்ற பிறகு வரும் கட்டியைக் கூடுதல் கவனத்துடன் பார்க்க வேண்டும்.'],
+    ],
+  },
+  {
+    publish: '2027-01-15', slug: 'vomiting-in-pregnancy', en: 'vomiting-in-pregnancy',
+    title: 'கர்ப்ப கால வாந்தி, குமட்டல் | அபிஷேக்',
+    description: 'கர்ப்ப காலத்தில் வாந்தி ஏன், என்ன உதவும், எப்போது மருத்துவமனை சிகிச்சை தேவை என்பதற்கான எளிய விளக்கம். ஈரோடு அபிஷேக் மருத்துவமனை.',
+    crumb: 'கர்ப்ப கால வாந்தி',
+    h1: '<em>கர்ப்ப கால வாந்தி</em>: எது இயல்பு?',
+    lead: 'ஆரம்ப கர்ப்ப காலத்தில் குமட்டலும் வாந்தியும் மிகவும் பொதுவானவை. நாளின் எந்த நேரத்திலும் வரலாம்; பொதுவாக 16 முதல் 20 வாரங்களுக்குள் குறையும். கடுமையான வாந்தி வேறு; அதற்குச் சிகிச்சை தேவை.',
+    sections: [
+      ['என்ன உதவும்?', taList(['கொஞ்சம் கொஞ்சமாக, அடிக்கடி சாப்பிடுங்கள்', 'இட்லி, சாதம், ரொட்டி போன்ற எளிய உணவுகள்', 'சமையல் வாசனை ஒத்துவரவில்லை என்றால் ஆறிய உணவு', 'நாள் முழுவதும் சிறிது சிறிதாகத் தண்ணீர், திரவங்கள்', 'குமட்டலைத் தூண்டும் வாசனை, உணவுகளைத் தவிர்க்கவும்', 'ஓய்வு', 'உணவில் இஞ்சி சிலருக்கு உதவும்']) + p('இவை போதவில்லை என்றால், கர்ப்ப காலத்தில் எடுக்கக்கூடிய மருந்துகள் உண்டு. மருத்துவரைக் கேளுங்கள்; நீங்களாக வாங்க வேண்டாம்.')],
+      ['கடுமையான வாந்தி', p('உடலில் நீர்ச்சத்து குறைந்து, எடையும் குறையும் அளவுக்கு வரும் வாந்தி (hyperemesis). இது நீண்ட நாட்கள் நீடிக்கலாம்; மருத்துவச் சிகிச்சை, சில வேளைகளில் ட்ரிப் தேவை. சரியாகச் சிகிச்சை அளித்தால் குழந்தைக்குப் பாதிப்பு ஏற்படுவது அரிது.')],
+      [DOC, taWarn(['24 மணி நேரமாக உணவோ நீரோ தங்கவில்லை', 'சிறுநீர் மிகவும் அடர் நிறம், அல்லது 8 மணி நேரத்துக்கு மேல் வரவில்லை', 'மிகுந்த பலவீனம், தலைச்சுற்றல், மயக்கம்', 'எடை குறைதல்', 'வாந்தியில் ரத்தம்', 'வயிற்று வலி அல்லது காய்ச்சல்'])],
+    ],
+    faqs: [
+      ['வாந்தியால் குழந்தைக்குப் பாதிப்பா?', 'சாதாரணக் கர்ப்ப கால வாந்தி குழந்தைக்கு ஆபத்தை அதிகரிப்பதில்லை.'],
+      ['எனக்குக் குமட்டலே இல்லை; ஏதேனும் பிரச்சனையா?', 'இல்லை. பல நலமான கர்ப்பங்களில் குமட்டல் குறைவாகவோ இல்லாமலோ இருக்கும்.'],
+      ['அடுத்த கர்ப்பத்திலும் வருமா?', 'வரலாம். கடுமையான வாந்தி பெரும்பாலும் திரும்ப வரும்; ஆரம்பத்திலேயே மருத்துவரிடம் சொல்லுங்கள்.'],
+    ],
+  },
+  {
+    publish: '2027-01-19', slug: 'heavy-periods', en: 'heavy-periods',
+    title: 'அதிக மாதவிடாய் ரத்தப்போக்கு | அபிஷேக்',
+    description: 'அதிக ரத்தப்போக்கு, மாதம் இருமுறை மாதவிடாய்: அறிகுறிகள், காரணங்கள், பரிசோதனை, சிகிச்சை. எப்போது உடனே மருத்துவரைப் பார்க்க வேண்டும்.',
+    crumb: 'அதிக மாதவிடாய் ரத்தப்போக்கு',
+    h1: '<em>அதிக ரத்தப்போக்கு</em>, மாதம் இருமுறை மாதவிடாய்',
+    lead: 'சிலருக்கு இயல்பாகவே ரத்தப்போக்கு கூடுதலாக இருக்கும். அன்றாட வாழ்க்கையைப் பாதித்தால், சோர்வு தந்தால், அல்லது 21 நாட்களுக்குள் மீண்டும் வந்தால் சிகிச்சை பெறுவது நல்லது.',
+    sections: [
+      ['அதிகம் என்று எப்படி அறிவது?', taList(['1–2 மணி நேரத்துக்கு ஒருமுறை பேட் மாற்ற வேண்டியிருக்கிறது', 'ஒரே நேரத்தில் இரண்டு பேட் தேவைப்படுகிறது', '7 நாட்களுக்கு மேல் நீடிக்கிறது', 'சுமார் 2.5 செ.மீ-க்கும் பெரிய ரத்தக்கட்டிகள்', 'ஆடை, படுக்கை நனைகிறது', 'சோர்வு, மூச்சு வாங்குதல்'])],
+      ['மாதம் இருமுறை மாதவிடாய்', p('21 நாட்களுக்குக் குறைவான சுழற்சி ஒழுங்கற்றதாகக் கருதப்படும். ஹார்மோன் மாற்றம் (பருவ வயது, மாதவிடாய் நிற்கும் காலம்), தைராய்டு, மன அழுத்தம், எடை மாற்றம் ஆகியவை பொதுவான காரணங்கள். இரண்டு மாதவிடாய்களுக்கு இடையில் வரும் ரத்தப்போக்கு வேறு; அதை எப்போதும் பரிசோதிக்க வேண்டும்.')],
+      ['காரணங்கள்', taList(['பிசிஓஎஸ், தைராய்டு உட்பட ஹார்மோன் மாறுபாடு', 'கருப்பையில் நார்த்திசுக் கட்டி (fibroid) அல்லது சதை வளர்ச்சி (polyp)', 'எண்டோமெட்ரியோசிஸ், அடினோமயோசிஸ்', 'தொற்று', 'ரத்தம் உறைதல் குறைபாடு, ரத்தத்தை நீர்க்கச் செய்யும் மருந்துகள்', 'அரிதாக, கருப்பைப் புற்றுநோய் (குறிப்பாக 45 வயதுக்குப் பின்)'])],
+      [DOC, taWarn(['பல மணி நேரமாக ஒவ்வொரு மணிக்கும் பேட் நனைகிறது', 'மயக்கம் அல்லது மிகுந்த பலவீனம்', 'கர்ப்பமாக இருக்க வாய்ப்புள்ளபோது ரத்தப்போக்கு']) + p('மாதவிடாய் நின்ற பிறகு ஒருமுறை ரத்தம் வந்தாலும் விரைவில் பரிசோதனை செய்யுங்கள்.')],
+      ['பரிசோதனையும் சிகிச்சையும்', p('பொதுவாக ஹீமோகுளோபின் உள்ளிட்ட ரத்தப் பரிசோதனைகளும் ஸ்கேனும். காரணத்தைப் பொறுத்து ரத்தப்போக்கைக் குறைக்கும் மருந்து, ஹார்மோன் சிகிச்சை, கருப்பைக்குள் வைக்கும் ஹார்மோன் கருவி அல்லது சிறு செய்முறை பரிந்துரைக்கப்படலாம்.')],
+    ],
+    faqs: [
+      ['ரத்தக்கட்டி வருவது இயல்பா?', 'சிறிய கட்டிகள் வரலாம். பெரியதாகவோ அதிகமாகவோ வந்தால் மருத்துவரைப் பாருங்கள்.'],
+      ['அதிக ரத்தப்போக்கால் ரத்தசோகை வருமா?', 'ஆம். குறிப்பாகச் சோர்வு, மூச்சு வாங்குதல் இருந்தால் ஹீமோகுளோபின் பரிசோதனை செய்யுங்கள்.'],
+      ['கருப்பையை எடுக்க வேண்டியிருக்குமா?', 'பொதுவாக இல்லை. பெரும்பாலான காரணங்கள் மருந்துகள் அல்லது சிறு செய்முறைகளால் சரியாகும்.'],
+    ],
+  },
+  {
+    publish: '2027-01-22', slug: 'pregnancy-month-by-month', en: 'pregnancy-month-by-month',
+    title: 'கர்ப்ப காலம் மாதம் வாரியாக | அபிஷேக்',
+    description: 'கர்ப்ப காலத்தில் எந்த மாதத்தில் என்ன: பரிசோதனை வருகைகள், ரத்த மற்றும் சர்க்கரைப் பரிசோதனை, ஸ்கேன், இரும்பு மாத்திரை, குழந்தை அசைவு.',
+    crumb: 'கர்ப்ப காலம் மாதம் வாரியாக',
+    h1: '<em>கர்ப்ப காலம்</em> மாதம் வாரியாக: பரிசோதனைகளும் ஸ்கேனும்',
+    lead: 'கர்ப்ப காலத்தில் பொதுவாக என்ன நடக்கும் என்பதன் எளிய சுருக்கம். உங்கள் நிலைக்கு ஏற்ப மருத்துவர் காலத்தை மாற்றலாம்.',
+    sections: [
+      ['1 – 3 மாதங்கள் (13 வாரம் வரை)', taList(['முதல் பரிசோதனை: உடல்நல விவரம், ரத்த அழுத்தம், எடை', 'ஹீமோகுளோபின், ரத்த வகை, சர்க்கரை உள்ளிட்ட ரத்த, சிறுநீர்ப் பரிசோதனைகள்', 'அறிவுறுத்தியபடி ஃபோலிக் அமிலம்', 'சுமார் 10–14 வாரங்களில் முதல் (dating) ஸ்கேன்', 'குமட்டல், சோர்வு பொதுவானது'])],
+      ['4 – 6 மாதங்கள் (14 – 27 வாரம்)', taList(['அறிவுறுத்தியபடி இரும்பு, ஃபோலிக் அமிலம், கால்சியம்', 'சுமார் 18–21 வாரங்களில் Anomaly ஸ்கேன்', 'குழந்தையின் அசைவு தெரியத் தொடங்கும் (16–24 வாரம்)', '24–28 வாரங்களில் மீண்டும் சர்க்கரைப் பரிசோதனை'])],
+      ['7 – 9 மாதங்கள் (28 வாரம் முதல்)', taList(['அடிக்கடி பரிசோதனை வருகை', 'குழந்தையின் அசைவைத் தினமும் கவனியுங்கள்', 'வளர்ச்சியும் குழந்தையின் நிலையும் பார்க்கப்படும்', 'பிரசவத் திட்டம்: மருத்துவமனைப் பை, அறிக்கைகள், உடன் வருபவர்'])],
+      ['எத்தனை முறை வர வேண்டும்?', p('பொதுவாக 28 வாரம் வரை மாதம் ஒருமுறை, 36 வாரம் வரை இரண்டு வாரங்களுக்கு ஒருமுறை, பிறகு வாரம் ஒருமுறை. கர்ப்ப காலத் தடுப்பூசிகளை மருத்துவர் சொல்லும் காலத்தில் போட்டுக்கொள்ளுங்கள்.')],
+      [DOC, taWarn(['ரத்தப்போக்கு அல்லது நீர் கசிவு', 'கடுமையான தலைவலி, பார்வை மங்குதல், திடீர் வீக்கம்', 'கடுமையான வயிற்று வலி', 'காய்ச்சல்', 'குழந்தையின் அசைவு குறைதல்'])],
+    ],
+    faqs: [
+      ['முதல் பரிசோதனை எப்போது?', 'வீட்டுப் பரிசோதனை பாசிட்டிவ் ஆனதும், முதல் மூன்று மாதத்திற்குள்.'],
+      ['முழுக் கர்ப்ப காலம் எத்தனை வாரம்?', 'கடைசி மாதவிடாயிலிருந்து சுமார் 40 வாரம். 37 முதல் 42 வாரத்திற்குள் பிறப்பது பொதுவானது.'],
+      ['குழந்தை உதைப்பதை எண்ண வேண்டுமா?', 'குறிப்பிட்ட எண்ணிக்கை இல்லை. உங்கள் குழந்தையின் வழக்கமான அசைவை அறிந்து, மாற்றம் இருந்தால் அன்றே தெரிவியுங்கள்.'],
+    ],
+  },
+  ];
+
+  return { en, ta };
+};
