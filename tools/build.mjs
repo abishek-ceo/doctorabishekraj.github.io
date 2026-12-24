@@ -8,7 +8,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { site, services, districts, stats, social, reviews, online, indexNowKey } from './site.mjs';
-import { renderPage, setSprite, usedIcons, stripTags } from './lib.mjs';
+import { renderPage, setSprite, usedIcons, stripTags, esc } from './lib.mjs';
 import maternityPages from './pages/maternity.mjs';
 import gynaePages from './pages/gynae.mjs';
 import moreCarePages from './pages/more-care.mjs';
@@ -103,6 +103,41 @@ write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="htt
 const aiBots = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'Bingbot', 'Amazonbot', 'Meta-ExternalAgent', 'DuckAssistBot', 'CCBot'];
 const rules = 'Allow: /\nDisallow: /tools/\nDisallow: /photos/\n';
 write('robots.txt', `User-agent: *\n${rules}\n${aiBots.map((b) => `User-agent: ${b}\n${rules}`).join('\n')}\nSitemap: ${site.url}/sitemap.xml\n`);
+
+// ---- map/index.html: the small page inside the "Find us" map boxes (map.js draws the map, key.js holds the key). ----
+// Google's Maps script needs more than the rest of the site allows, so this frame has its own Content-Security-Policy (from Google's CSP guide)
+// and the site's pages stay strict.
+const mapCsp = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-eval' blob: https://*.googleapis.com https://*.gstatic.com *.google.com https://*.ggpht.com *.googleusercontent.com",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "img-src 'self' data: https://*.googleapis.com https://*.gstatic.com *.google.com *.googleusercontent.com",
+  "connect-src 'self' data: blob: https://*.googleapis.com *.google.com https://*.gstatic.com",
+  'font-src https://fonts.gstatic.com',
+  'frame-src *.google.com',
+  'worker-src blob:',
+  "base-uri 'none'",
+  "object-src 'none'",
+  "form-action 'none'",
+].join('; ');
+write('map/index.html', `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="${mapCsp}">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Map of ${esc(site.name)}</title>
+<style>html,body,#map{height:100%;margin:0}body{font:14px/1.4 system-ui,sans-serif}#map p{margin:4px 0 6px}</style>
+</head>
+<body data-lat="${site.geo.lat}" data-lng="${site.geo.lng}" data-name="${esc(site.name)}" data-address="${esc(`${site.address.line1}, ${site.address.area}, ${site.address.city} – ${site.address.pin}`)}" data-view="${esc(site.maps.view)}" data-fallback="${esc(site.maps.embed)}">
+<div id="map"></div>
+<script src="/map/key.js"></script>
+<script src="/map/map.js"></script>
+</body>
+</html>
+`);
 
 // ---- llms.txt and llms-full.txt: plain-language summaries for AI assistants (all facts come from tools/site.mjs and the page generators) ----
 const abs = (p) => site.url + p;

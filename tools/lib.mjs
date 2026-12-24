@@ -25,7 +25,7 @@ const CSP = [
   "img-src 'self' data:",
   "font-src 'self'",
   "connect-src 'self'",
-  "frame-src https://www.youtube-nocookie.com https://www.google.com/maps/embed",
+  "frame-src 'self' https://www.youtube-nocookie.com https://www.google.com/maps/embed",
   "manifest-src 'self'",
   "form-action 'self'",
   "base-uri 'none'",
