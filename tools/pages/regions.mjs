@@ -2,6 +2,7 @@
 // Honest by design: we have ONE hospital (Erode Fort). These pages tell a woman from another town how far we are, how to get here
 // and how to plan a visit. They must not claim a branch or a clinic anywhere else.
 import { site, services, districts, areas, online, onlineSlotTa, reviews } from '../site.mjs';
+import { mapCard } from './core.mjs';
 import { icon, crumbs, faqBlock, ctaBand, btnWA, btnCall, btnReview, servicePage, hubUrl, regionUrl, slugUrl, doctorUrl, tel } from '../lib.mjs';
 
 const P = site.phone.display;
@@ -249,10 +250,11 @@ ${online.enabled ? `<section class="section section-soft"><div class="wrap split
 <div><h2 lang="ta">எங்கள் மருத்துவர்</h2>
 <p lang="ta">டாக்டர் ஜெயந்தி பிரபாகரன், கோயம்புத்தூர் மருத்துவக் கல்லூரியில் படிப்பில் முதலிடம் பெற்றவர். மகப்பேறு மற்றும் மகளிர் நல மருத்துவ நிபுணரான அவர், 40,000-க்கும் மேற்பட்ட பாதுகாப்பான பிரசவங்களை நடத்தியுள்ளார்.</p>
 <p><a class="link-arrow" href="${doctorUrl}">About the doctor (English) ${icon('arrow')}</a></p></div>
-<div class="card flat"><h3 lang="ta">முகவரி &amp; நேரம்</h3>
+<div><div class="card flat"><h3 lang="ta">முகவரி &amp; நேரம்</h3>
 <p lang="ta">எண்.18, பேருந்து நிலையம் அருகில், பாரதி தெரு, ஈரோடு கோட்டை, ஈரோடு – ${site.address.pin}</p>
 <p lang="ta">புறநோயாளிகள் நேரம்: திங்கள் – சனி, காலை 9:00 – மாலை 6:30<br>அவசர சிகிச்சை: 24 மணி நேரமும், வாரம் முழுவதும்</p>
 <p><a href="${tel}">${site.phone.intl}</a></p></div>
+<div style="margin-top:1rem">${mapCard('ta')}</div></div>
 </div></section>
 
 <section class="section"><div class="wrap">

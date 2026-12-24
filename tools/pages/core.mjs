@@ -32,9 +32,15 @@ export function lookForPhoto(ctx) {
   return `<figure class="look-for">${photoImg(p, esc(cap.alt || 'Abishek Hospital entrance'), '(min-width:768px) 520px, 100vw')}<figcaption>Look for the Abishek Hospital signboard above the entrance at Erode Fort.</figcaption></figure>`;
 }
 
-const mapCard = () => `<div class="map-card"><div><span class="pin">${icon('pin')}</span><p>${site.address.line1},<br>${site.address.area}, ${site.address.city} – ${site.address.pin}</p>
-<div class="btn-row" style="justify-content:center;margin-top:0"><button class="btn btn-primary btn-sm" type="button" data-map="${site.maps.embed}" data-title="Map showing Abishek Hospital, Erode Fort">${icon('pin')} Show map</button>
-<a class="btn btn-outline btn-sm" href="${site.maps.view}" target="_blank" rel="noopener">Open in Google Maps ${icon('external')}</a></div></div></div>`;
+export const mapCard = (lang) => {
+  const ta = lang === 'ta';
+  const address = ta
+    ? `எண்.18, பேருந்து நிலையம் அருகில், பாரதி தெரு,<br>ஈரோடு கோட்டை, ஈரோடு – ${site.address.pin}`
+    : `${site.address.line1},<br>${site.address.area}, ${site.address.city} – ${site.address.pin}`;
+  return `<div class="map-card"${ta ? ' lang="ta"' : ''}><div><span class="pin">${icon('pin')}</span><p>${address}</p>
+<div class="btn-row" style="justify-content:center;margin-top:0"><button class="btn btn-primary btn-sm" type="button" data-map="${site.maps.embed}" data-title="${ta ? 'அபிஷேக் மருத்துவமனை வரைபடம்' : 'Map showing Abishek Hospital, Erode Fort'}">${icon('pin')} ${ta ? 'வரைபடத்தைக் காட்டு' : 'Show map'}</button>
+<a class="btn btn-outline btn-sm" href="${site.maps.view}" target="_blank" rel="noopener">${ta ? 'கூகுள் மேப்ஸில் திற' : 'Open in Google Maps'} ${icon('external')}</a></div></div></div>`;
+};
 
 const infoList = () => `<ul class="info-list">
 <li><span class="ico">${icon('pin')}</span><div><b>Address</b> <span>${site.address.line1},<br>${site.address.area}, ${site.address.city} – ${site.address.pin}, ${site.address.state}</span><br><a href="${site.maps.directions}" target="_blank" rel="noopener">Get directions on Google Maps</a></div></li>
