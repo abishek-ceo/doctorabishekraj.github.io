@@ -72,3 +72,4 @@ Typical edit: change the text in `tools/pages/...`, run the two commands above, 
 - Add another social profile in `tools/site.mjs` (`social`) and add its icon to `tools/icons.json` if needed.
 - `assets/img/og-image.jpg` is the WhatsApp/Facebook share preview; its template is `tools/og-template.html`.
 - Videos use a click-to-play card (nothing loads from YouTube until it is tapped). The embedded video is `featuredVideo` in `tools/site.mjs`; only add video IDs that are confirmed to be on the hospital's own channel, then run the build.
+- **Articles that publish by themselves (24 Dec 2026):** put an approved article in `tools/pages/scheduled.mjs` with a `publish` date. `.github/workflows/publish-guides.yml` runs every morning at 06:00 India time, and on days when something is due it builds, checks, commits and rebuilds the site. Keep unapproved drafts off `main`. GitHub pauses scheduled workflows after 60 days with no commits.

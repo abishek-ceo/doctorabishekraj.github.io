@@ -3,6 +3,7 @@
 import { site } from '../site.mjs';
 import { icon, crumbs, faqBlock, ctaBand, btnWA, btnCall, servicePage, shareRow, videoSection, slugUrl, doctorUrl } from '../lib.mjs';
 import { placements } from '../videos.mjs';
+import scheduled from './scheduled.mjs';
 
 const P = site.phone.display;
 export const guidesUrl = '/women-health-guides/';
@@ -10,6 +11,11 @@ const care = (what) => `<p>${site.doctor.name}, ${site.doctor.role} at ${site.na
 <p class="note">This guide is general information to help you decide when to seek care. It is not a diagnosis and does not replace advice from your own doctor.</p>`;
 const list = (items) => `<ul class="checks">${items.map((i) => `<li>${i}</li>`).join('')}</ul>`;
 const urgent = (title, items, tail = '') => `<div class="callout warn"><h3>${title}</h3>${list(items)}${tail}</div>`;
+export const taList = (items) => `<ul class="checks" lang="ta">${items.map((i) => `<li>${i}</li>`).join('')}</ul>`;
+
+// Articles in scheduled.mjs join the lists from their publish date (India time).
+const today = process.env.BUILD_DATE || new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10);
+const isDue = (g) => g.publish <= today;
 
 /* ---------------- English guides ---------------- */
 const en = [
@@ -265,13 +271,14 @@ function enPage(g) {
   if (g.ta) page.alternates = [['en-IN', path], ['ta-IN', `/ta/${g.ta}/`]];
   return page;
 }
+const later = scheduled({ site, P, care, list, urgent, taList });
+en.push(...later.en.filter(isDue));
 export const guidePages = en.map(enPage);
 
 /* ---------------- Tamil guides (the most searched topics; `alone: true` = a Tamil-only guide with no English twin, so no hreflang pair) ---------------- */
 export const taWa = 'வணக்கம் அபிஷேக் மருத்துவமனை, நான் முன்பதிவு செய்ய விரும்புகிறேன்.';
 export const taCare = `<p lang="ta">ஈரோடு கோட்டை அபிஷேக் மருத்துவமனையில் டாக்டர் ஜெயந்தி பிரபாகரனைச் சந்திக்க வாட்ஸ்அப் செய்யுங்கள் அல்லது ${P} என்ற எண்ணில் அழைக்கவும். புறநோயாளிகள் நேரம்: திங்கள் – சனி, காலை 9:00 – மாலை 6:30. அவசர சிகிச்சை 24 மணி நேரமும் உண்டு.</p>
 <p class="note" lang="ta">இந்தப் பக்கம் பொதுவான தகவலுக்காக மட்டுமே. இது நோய் கண்டறிதல் அல்ல; உங்கள் மருத்துவரின் ஆலோசனைக்கு மாற்றும் அல்ல.</p>`;
-export const taList = (items) => `<ul class="checks" lang="ta">${items.map((i) => `<li>${i}</li>`).join('')}</ul>`;
 const ta = [
   {
     slug: 'white-discharge', en: 'white-discharge',
@@ -479,6 +486,7 @@ const ta = [
     ],
   },
 ];
+ta.push(...later.ta.filter(isDue));
 
 export function taPage(g) {
   const path = `/ta/${g.slug}/`;
@@ -516,7 +524,7 @@ const hubData = {
   waText: 'Hello Abishek Hospital, I have a question about my health.',
   facts: [
     { icon: 'info', title: 'General information', text: 'Not a diagnosis and not a substitute for a check-up' },
-    { icon: 'languages', title: 'Also in Tamil', text: 'Ten guides on the most-asked topics' },
+    { icon: 'languages', title: 'Also in Tamil', text: `${ta.length} guides on the most-asked topics` },
     { icon: 'siren', title: 'Emergency care 24/7', text: `Call ${P} at any hour` },
   ],
   sections: [

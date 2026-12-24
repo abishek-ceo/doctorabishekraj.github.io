@@ -1,0 +1,43 @@
+# Publishes approved articles on their date (tools/pages/scheduled.mjs). Does nothing on days with nothing due.
+name: Publish scheduled guides
+on:
+  schedule:
+    - cron: '30 0 * * *'   # 06:00 India time, every day
+  workflow_dispatch:
+    inputs:
+      rebuild:
+        description: Also ask GitHub Pages to rebuild the site
+        type: boolean
+        default: false
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: publish-guides
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Anything due today?
+        id: due
+        run: node tools/due.mjs | tee -a "$GITHUB_OUTPUT"
+      - name: Build, check and commit
+        if: steps.due.outputs.due != ''
+        run: |
+          node tools/build.mjs
+          node tools/check.mjs
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Publish scheduled guides: ${{ steps.due.outputs.due }}"
+          git push
+      # A push made with the workflow's own token does not rebuild GitHub Pages by itself, so ask for it.
+      - name: Rebuild the website
+        if: steps.due.outputs.due != '' || inputs.rebuild
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+      - name: Tell search engines
+        if: steps.due.outputs.due != ''
+        run: node tools/indexnow.mjs ${{ steps.due.outputs.due }} || true
