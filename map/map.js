@@ -1,5 +1,7 @@
-/* The map inside the "Find us" boxes: one pin on the hospital, using Google Maps with the key in key.js.
-   With no key, or if Google refuses it, the free Google map of the hospital's listing is shown instead. */
+/* The map inside the "Find us" boxes: Google's own "Locator Plus" map from its Quick Builder, holding only the hospital,
+   with the key in key.js. With no key, or if Google refuses it, the free Google map of the hospital's listing is shown instead.
+   The set-up below follows Google's exported starter code (Copyright Google LLC, Apache License 2.0,
+   https://www.apache.org/licenses/LICENSE-2.0); changed to take the key from key.js and the location from this page. */
 (function () {
   var d = document.body.dataset;
   var key = String(window.HOSPITAL_MAPS_KEY || '').trim();
@@ -7,32 +9,22 @@
   if (!key) { freeMap(); return; }
 
   window.gm_authFailure = freeMap;   /* Google calls this when the key is wrong, locked to another site or has no billing */
-  window.initHospitalMap = function () {
-    var at = { lat: Number(d.lat), lng: Number(d.lng) };
-    var map = new google.maps.Map(document.getElementById('map'), { center: at, zoom: 17, mapTypeControl: false, streetViewControl: false });
-    var marker = new google.maps.Marker({ position: at, map: map, title: d.name });
-    var card = document.createElement('div');
-    var name = document.createElement('strong');
-    var address = document.createElement('p');
-    var link = document.createElement('a');
-    name.textContent = d.name;
-    address.textContent = d.address;
-    link.textContent = 'Open in Google Maps';
-    link.href = d.view;
-    link.target = '_blank';
-    link.rel = 'noopener';
-    card.appendChild(name);
-    card.appendChild(address);
-    card.appendChild(link);
-    var info = new google.maps.InfoWindow({ content: card, ariaLabel: d.name });
-    function show() { info.open({ anchor: marker, map: map }); }
-    marker.addListener('click', show);
-    show();
-  };
 
-  var script = document.createElement('script');
-  script.src = 'https://maps.googleapis.com/maps/api/js?key=' + encodeURIComponent(key) + '&loading=async&callback=initHospitalMap';
-  script.async = true;
-  script.onerror = freeMap;
-  document.head.appendChild(script);
+  var config = JSON.parse(d.config);
+  config.mapsApiKey = key;
+
+  var library = document.createElement('script');
+  library.type = 'module';
+  library.src = 'https://ajax.googleapis.com/ajax/libs/@googlemaps/extended-component-library/0.6.15/index.min.js';
+  library.onerror = freeMap;
+  document.head.appendChild(library);
+
+  var loader = document.createElement('gmpx-api-loader');
+  loader.setAttribute('key', key);
+  loader.setAttribute('solution-channel', 'GMP_QB_locatorplus_v11_cX');
+  var locator = document.createElement('gmpx-store-locator');
+  locator.setAttribute('map-id', 'DEMO_MAP_ID');
+  document.body.appendChild(loader);
+  document.body.appendChild(locator);
+  customElements.whenDefined('gmpx-store-locator').then(function () { locator.configureFromQuickBuilder(config); });
 })();
