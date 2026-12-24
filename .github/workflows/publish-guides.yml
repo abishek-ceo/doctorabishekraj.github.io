@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       rebuild:
-        description: Also ask GitHub Pages to rebuild the site
+        description: Rehearse the build and ask GitHub Pages to rebuild the site
         type: boolean
         default: false
 permissions:
@@ -22,11 +22,15 @@ jobs:
       - name: Anything due today?
         id: due
         run: node tools/due.mjs | tee -a "$GITHUB_OUTPUT"
-      - name: Build, check and commit
-        if: steps.due.outputs.due != ''
+      - name: Build and check
+        if: steps.due.outputs.due != '' || inputs.rebuild
         run: |
           node tools/build.mjs
           node tools/check.mjs
+          git status --short
+      - name: Commit
+        if: steps.due.outputs.due != ''
+        run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
