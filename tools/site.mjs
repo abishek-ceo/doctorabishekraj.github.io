@@ -35,6 +35,8 @@ export const site = {
   maps: {
     view: 'https://www.google.com/maps/search/?api=1&query=Abishek+Hospital+Erode&query_place_id=ChIJz0RNIDlvqTsRI_493TrSCsg',
     directions: 'https://www.google.com/maps/dir/?api=1&destination=Abishek+Hospital+Erode&destination_place_id=ChIJz0RNIDlvqTsRI_493TrSCsg',
+    // The page shown inside the "Find us" map boxes. It draws Google's map with the key in map/key.js, or shows `embed` when there is no key.
+    frame: '/map/index.html',
     // The listing's own "Share → Embed a map" code, copied from Google Maps on 24 Dec 2026.
     embed: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3911.906606157291!2d77.7191778!3d11.341531999999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba96f39204d44cf%3A0xc80ad23add3dfe23!2sAbishek%20hospital!5e0!3m2!1sen!2sin!4v1798106894841!5m2!1sen!2sin',
   },

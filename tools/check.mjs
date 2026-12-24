@@ -12,7 +12,7 @@ const bad = (page, msg) => problems.push(`${page}: ${msg}`);
 
 const walk = (dir, out = []) => {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (['tools', 'node_modules', '.git', 'assets', 'photos'].includes(e.name)) continue;
+    if (['tools', 'node_modules', '.git', 'assets', 'photos', 'map'].includes(e.name)) continue;
     const p = path.join(dir, e.name);
     if (e.isDirectory()) walk(p, out); else if (e.name.endsWith('.html')) out.push(p);
   }
