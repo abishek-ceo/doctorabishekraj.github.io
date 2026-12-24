@@ -218,6 +218,7 @@ function navItems(ctx) {
     { label: 'Home', href: '/' },
     { label: 'Services', sub: true },
     { label: 'Our Doctor', href: doctorUrl },
+    { label: 'Health Guides', href: '/women-health-guides/' },
     { label: 'Videos', href: '/videos/' },
     ...(ctx.hasGallery ? [{ label: 'Gallery', href: '/gallery/' }] : []),
     { label: 'Contact', href: '/contact/' },
