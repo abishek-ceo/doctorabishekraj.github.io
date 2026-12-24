@@ -31,10 +31,12 @@ export const site = {
   geo: { lat: 11.341532, lng: 77.7191778 },
   // days = outpatient clinic days (0 = Sunday ... 6 = Saturday); keep `opd` worded to match. Used by the structured data and the reminder page.
   hours: { opd: 'Mon – Sat, 9:00 AM – 6:30 PM', days: [1, 2, 3, 4, 5, 6], open: '09:00', close: '18:30', emergency: '24 hours a day, 7 days a week' },
+  // Every map and map link opens the hospital's own Google Business listing (picked by its Place ID), never a search by name.
   maps: {
-    view: 'https://www.google.com/maps/search/?api=1&query=Abishek+Hospital+Erode+Fort+Tamil+Nadu',
-    directions: 'https://www.google.com/maps/dir/?api=1&destination=Abishek+Hospital+Erode+Fort+Tamil+Nadu',
-    embed: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3911.906606157291!2d77.7191778!3d11.341531999999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba96f39204d44cf%3A0xc80ad23add3dfe23!2sAbishek%20hospital!5e0!3m2!1sen!2sin!4v1775065567126!5m2!1sen!2sin',
+    view: 'https://www.google.com/maps/search/?api=1&query=Abishek+Hospital+Erode&query_place_id=ChIJz0RNIDlvqTsRI_493TrSCsg',
+    directions: 'https://www.google.com/maps/dir/?api=1&destination=Abishek+Hospital+Erode&destination_place_id=ChIJz0RNIDlvqTsRI_493TrSCsg',
+    // The listing's own "Share → Embed a map" code, copied from Google Maps on 24 Dec 2026.
+    embed: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3911.906606157291!2d77.7191778!3d11.341531999999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba96f39204d44cf%3A0xc80ad23add3dfe23!2sAbishek%20hospital!5e0!3m2!1sen!2sin!4v1798106894841!5m2!1sen!2sin',
   },
 };
 
@@ -53,7 +55,7 @@ export const social = [
 ];
 
 // Google reviews. A Place ID is the base64 form of the feature id in the Maps embed above (0x3ba96f39204d44cf:0xc80ad23add3dfe23),
-// so this is the same listing. It was derived, not opened (Google is blocked in the build sandbox): tap the link once to confirm.
+// so this is the same listing. Checked 24 Dec 2026: it opens the "Abishek hospital" listing.
 export const reviews = {
   placeId: 'ChIJz0RNIDlvqTsRI_493TrSCsg',
   write: 'https://search.google.com/local/writereview?placeid=ChIJz0RNIDlvqTsRI_493TrSCsg',
