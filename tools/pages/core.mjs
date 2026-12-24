@@ -227,9 +227,13 @@ ${galleryGrid(ctx, (ctx.photos.filter((p) => p.width / p.height > 1.2).length >=
 <li><a href="/women-health-guides/normal-delivery-vs-caesarean/">Normal delivery or caesarean?</a></li>
 <li><a href="/women-health-guides/food-and-care-in-early-pregnancy/">Food in early pregnancy</a></li>
 <li><a href="/women-health-guides/care-after-delivery/">Care after delivery</a></li>
+<li><a href="/women-health-guides/sugar-in-pregnancy/">Sugar in pregnancy</a></li>
+<li><a href="/women-health-guides/anaemia-in-pregnancy/">Low haemoglobin in pregnancy</a></li>
 <li><a href="/ta/white-discharge/" lang="ta">வெள்ளைப்படுதல்</a></li>
 <li><a href="/ta/irregular-periods/" lang="ta">ஒழுங்கற்ற மாதவிடாய்</a></li>
 <li><a href="/ta/early-pregnancy-symptoms/" lang="ta">கர்ப்பத்தின் ஆரம்ப அறிகுறிகள்</a></li>
+<li><a href="/ta/sugar-in-pregnancy/" lang="ta">கர்ப்பகால சர்க்கரை நோய்</a></li>
+<li><a href="/ta/anaemia-in-pregnancy/" lang="ta">கர்ப்பகால ரத்தசோகை</a></li>
 </ul>
 <p style="margin-top:1.2rem"><a class="link-arrow" href="/women-health-guides/">All women’s health guides ${icon('arrow')}</a></p>
 </div></section>
