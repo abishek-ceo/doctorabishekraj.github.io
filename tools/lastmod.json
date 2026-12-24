@@ -79,6 +79,10 @@
   "h": "56f3801e",
   "d": "2026-12-24"
  },
+ "/ta/anaemia-in-pregnancy/": {
+  "h": "1bb98081",
+  "d": "2026-12-24"
+ },
  "/ta/caesarean-delivery-erode/": {
   "h": "5e91c379",
   "d": "2026-12-24"
@@ -151,6 +155,10 @@
   "h": "4f9f341f",
   "d": "2026-12-24"
  },
+ "/ta/sugar-in-pregnancy/": {
+  "h": "012488d8",
+  "d": "2026-12-24"
+ },
  "/ta/white-discharge/": {
   "h": "96f8b81f",
   "d": "2026-12-24"
@@ -164,7 +172,11 @@
   "d": "2026-12-24"
  },
  "/women-health-guides/": {
-  "h": "f04d89f7",
+  "h": "c72bd675",
+  "d": "2026-12-24"
+ },
+ "/women-health-guides/anaemia-in-pregnancy/": {
+  "h": "26eae724",
   "d": "2026-12-24"
  },
  "/women-health-guides/care-after-delivery/": {
@@ -185,6 +197,10 @@
  },
  "/women-health-guides/normal-delivery-vs-caesarean/": {
   "h": "2953b04a",
+  "d": "2026-12-24"
+ },
+ "/women-health-guides/sugar-in-pregnancy/": {
+  "h": "b9002a3b",
   "d": "2026-12-24"
  },
  "/women-health-guides/white-discharge/": {
