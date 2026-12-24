@@ -22,7 +22,9 @@ const files = walk(ROOT);
 const rel = (f) => path.relative(ROOT, f);
 const urlOf = (f) => { const r = '/' + rel(f).replace(/\\/g, '/'); return r.endsWith('/index.html') ? r.slice(0, -10) : r; };
 
-const html = new Map(files.map((f) => [urlOf(f), fs.readFileSync(f, 'utf8')]));
+const all = files.map((f) => [urlOf(f), fs.readFileSync(f, 'utf8')]);
+const isRedirect = (h) => h.includes('<meta http-equiv="refresh"');   // small "this page has moved" pages written by build.mjs
+const html = new Map(all.filter(([, h]) => !isRedirect(h)));
 const sprite = fs.existsSync(path.join(ROOT, 'assets/icons.svg')) ? fs.readFileSync(path.join(ROOT, 'assets/icons.svg'), 'utf8') : '';
 const idsOf = (h) => new Set([...h.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
 const resolveFile = (p) => {
@@ -88,6 +90,12 @@ for (const [url, h] of html) {
       }
     } catch (e) { bad(label, `invalid JSON-LD: ${e.message}`); }
   }
+}
+
+// forwarding pages must point at a page that exists
+for (const [url, h] of all.filter(([, x]) => isRedirect(x))) {
+  const to = (h.match(/content="0; url=([^"]+)"/) || [])[1];
+  if (!html.has(to)) bad(url, `forwards to ${to}, which does not exist`);
 }
 
 // sitemap / robots

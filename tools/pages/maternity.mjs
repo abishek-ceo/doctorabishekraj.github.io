@@ -38,7 +38,7 @@ const maternity = makeServicePage({
 <ul class="checks"><li>blood group and Rh factor, haemoglobin and iron levels</li><li>blood sugar, to screen for gestational diabetes (usually between 24 and 28 weeks, earlier if you are at risk)</li><li>thyroid and infection screening, as advised</li><li>ultrasound scans to confirm the due date, check your baby’s development and monitor growth</li></ul>
 <h3>Everyday care</h3>
 <p>Take folic acid, iron and calcium as prescribed, eat balanced home-cooked meals with enough protein, fruit, vegetables and water, walk daily unless told otherwise, and take the vaccines recommended in pregnancy. Avoid tobacco, alcohol and any medicine not prescribed for you.</p>
-<p>Not sure of your due date? Use our free <a href="/pregnancy-due-date-calculator/">pregnancy due date calculator</a>.</p>
+<p>Read our guides to <a href="/women-health-guides/sugar-in-pregnancy/">sugar in pregnancy</a> and <a href="/women-health-guides/anaemia-in-pregnancy/">low haemoglobin in pregnancy</a>. Not sure of your due date? Use our free <a href="/pregnancy-due-date-calculator/">pregnancy due date calculator</a>.</p>
 <p><b>Bring to your first visit:</b> previous medical and scan reports, a list of your medicines, the date of your last period and records of any earlier pregnancies.</p>` },
     { id: 'video', title: 'Watch: tips for a healthy pregnancy', nav: 'Watch', wide: true, html: `
 <div class="split two">${videoCard()}
@@ -170,7 +170,7 @@ const highRisk = makeServicePage({
 </ol>` },
     { id: 'conditions', title: 'Common high-risk situations', nav: 'Conditions', html: `
 <h3>Gestational diabetes</h3>
-<p>High blood sugar that starts in pregnancy. It is usually screened for between 24 and 28 weeks (earlier if you are at risk) and managed with diet, activity and, if needed, medicine. Good control protects you and your baby. Sugar usually returns to normal after delivery, but you should be tested again later.</p>
+<p>High blood sugar that starts in pregnancy. It is usually screened for between 24 and 28 weeks (earlier if you are at risk) and managed with diet, activity and, if needed, medicine. Good control protects you and your baby. Sugar usually returns to normal after delivery, but you should be tested again later. Read our guide to <a href="/women-health-guides/sugar-in-pregnancy/">sugar in pregnancy</a>.</p>
 <h3>High blood pressure and pre-eclampsia</h3>
 <p>High blood pressure after 20 weeks, sometimes with protein in the urine, can affect the mother and baby. Watch for a severe headache, blurred vision, upper tummy pain or sudden swelling, and report them at once.</p>
 <h3>Twin pregnancy</h3>
@@ -178,7 +178,7 @@ const highRisk = makeServicePage({
 <h3>Previous caesarean or pregnancy loss</h3>
 <p>Your earlier history shapes how your pregnancy and delivery are planned. Share all your records with your doctor.</p>
 <h3>Anaemia and thyroid disorders</h3>
-<p>Both are common and treatable, and controlling them improves your health and your baby’s growth.</p>
+<p>Both are common and treatable, and controlling them improves your health and your baby’s growth. Read our guide to <a href="/women-health-guides/anaemia-in-pregnancy/">low haemoglobin in pregnancy</a>.</p>
 <h3>Preterm labour</h3>
 <p>Contractions before 37 weeks need urgent attention. Call us or come in straight away.</p>` },
     { id: 'before', title: 'Planning a pregnancy with a health condition', nav: 'Before you conceive', html: `

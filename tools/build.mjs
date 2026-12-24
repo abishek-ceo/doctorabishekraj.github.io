@@ -27,8 +27,11 @@ const exists = (p) => fs.existsSync(path.join(ROOT, p));
 const write = (p, data) => { fs.mkdirSync(path.dirname(path.join(ROOT, p)), { recursive: true }); fs.writeFileSync(path.join(ROOT, p), data); };
 const hash = (s) => crypto.createHash('md5').update(s).digest('hex').slice(0, 8);
 const today = new Date().toISOString().slice(0, 10);
-// Real "last modified" dates: tools/lastmod.json remembers a fingerprint of every page. A page only gets today's date when its content actually changed,
+// Real "last modified" dates: tools/lastmod.json remembers a fingerprint of every page's title, description and main text. A page only gets today's date when those change
+// (a new menu, footer or style does not count),
 // so the sitemap <lastmod> and the schema dateModified stay truthful (search engines ignore lastmod when every page claims to change every day).
+const fingerprint = (html) => hash([/<title>[^<]*<\/title>/, /<meta name="description" content="[^"]*">/, /<main[\s\S]*<\/main>/]
+  .map((re) => (html.match(re) || [''])[0]).join('\n').replace(/\?v=[0-9a-f]+/g, '').replace(/@@LASTMOD@@|\d{4}-\d{2}-\d{2}/g, 'D'));
 const LASTMOD_FILE = 'tools/lastmod.json';
 const lastmod = exists(LASTMOD_FILE) ? JSON.parse(rd(LASTMOD_FILE)) : {};
 const newLastmod = {};
@@ -73,7 +76,7 @@ const outFile = (p) => (p === '/' ? 'index.html' : p.endsWith('/') ? `${p.slice(
 const report = [];
 for (const page of pages) {
   let html = renderPage(page, ctx);
-  const fp = hash(html);
+  const fp = fingerprint(html);
   const prev = lastmod[page.path];
   const date = prev && prev.h === fp ? prev.d : today;
   newLastmod[page.path] = { h: fp, d: date };
@@ -89,7 +92,20 @@ for (const page of pages) {
 }
 write(LASTMOD_FILE, JSON.stringify(Object.fromEntries(Object.keys(newLastmod).sort().map((k) => [k, newLastmod[k]])), null, 1) + '\n');
 if (!ctx.hasGallery && exists('gallery/index.html')) fs.rmSync(path.join(ROOT, 'gallery'), { recursive: true });
-for (const d of online.enabled ? [] : ['terms-and-refunds', online.slug, `ta/${online.slug}`]) if (exists(`${d}/index.html`)) fs.rmSync(path.join(ROOT, d), { recursive: true });   // the terms page belongs to the online consultation (see ONLINE_ENABLED in site.mjs)
+// Pages taken off the site (the online consultation ones, see ONLINE_ENABLED in site.mjs) are still in Google, so forward visitors instead of showing "not found".
+// Search engines treat an instant meta refresh as a permanent redirect.
+for (const [dir, to] of online.enabled ? [] : [[online.slug, '/contact/'], [`ta/${online.slug}`, '/ta/'], ['terms-and-refunds', '/']]) write(`${dir}/index.html`, `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Page moved | ${esc(site.name)}</title>
+<meta http-equiv="refresh" content="0; url=${to}">
+<link rel="canonical" href="${site.url}${to}">
+</head>
+<body><p>This page has moved. <a href="${to}">Continue to ${esc(site.name)}</a>.</p></body>
+</html>
+`);
 
 write(`${indexNowKey}.txt`, indexNowKey);   // IndexNow ownership file (see site.mjs)
 
