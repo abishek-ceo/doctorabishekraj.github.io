@@ -33,7 +33,7 @@ const data = {
       `<p>New here? Read our <a href="/women-health-guides/">women’s health guides</a>, try the <a href="/pregnancy-due-date-calculator/">due date calculator</a> or see the <a href="/faq/">FAQs</a>. Coming from another town? See <a href="/womens-hospital-tamil-nadu/">women from across Tamil Nadu</a>.</p>` },
   ],
   faqs: [
-    ['What services does Abishek Hospital offer?', `We offer pregnancy and delivery care (antenatal checkups, normal and painless/epidural delivery, caesarean delivery, high-risk pregnancy care and postnatal care) and gynaecology care (periods, fibroids and ovarian cysts, PCOS/PCOD, fertility evaluation and IUI treatment, and laparoscopic keyhole surgery). Each service above has its own page with more detail.`],
+    ['What services does Abishek Hospital offer?', `We offer pregnancy and delivery care (antenatal checkups, normal and painless/epidural delivery, caesarean delivery, high-risk pregnancy care, pregnancy scans and postnatal care) and gynaecology care (periods, fibroids and ovarian cysts, PCOS/PCOD, fertility evaluation and IUI treatment, family planning, women’s health check-ups, and laparoscopic keyhole surgery). Each service above has its own page with more detail.`],
     ['Which doctor will I see?', `${site.doctor.name}, ${site.doctor.role}, leads ${site.name}. <a href="${doctorUrl}">Read about the doctor</a>.`],
     ['Is emergency care available at night?', `Yes. Emergency care is available ${site.hours.emergency}. Call ${P}.`],
     ['How do I book an appointment?', `Message us on WhatsApp or call ${P}. Clinic hours are ${site.hours.opd}.`],
@@ -63,13 +63,13 @@ export const taServicesHub = taPage({
   description: 'ஈரோடு அபிஷேக் மருத்துவமனையின் சேவைகள் ஒரே இடத்தில்: கர்ப்பகால பராமரிப்பு, சுகப்பிரசவம், வலியில்லா பிரசவம், சிசேரியன், பிசிஓஎஸ், குழந்தையின்மை சிகிச்சை, லேப்ராஸ்கோபி.',
   crumb: 'எங்கள் சேவைகள்',
   h1: '<em>எங்கள் சேவைகள்</em>: ஈரோடு அபிஷேக் மருத்துவமனை',
-  lead: 'கர்ப்பகால பராமரிப்பு, சுகப்பிரசவம், வலியில்லா பிரசவம், சிசேரியன், மகளிர் நல சிகிச்சை, குழந்தையின்மை சிகிச்சை மற்றும் லேப்ராஸ்கோபி அறுவை சிகிச்சை: அனைத்தும் ஈரோடு கோட்டை அபிஷேக் மருத்துவமனையில் ஒரே இடத்தில்.',
+  lead: 'கர்ப்பகால பராமரிப்பு, ஸ்கேன் பரிசோதனைகள், சுகப்பிரசவம், வலியில்லா பிரசவம், சிசேரியன், மகளிர் நல சிகிச்சை, குடும்பக் கட்டுப்பாடு, பெண்கள் உடல் பரிசோதனை, குழந்தையின்மை சிகிச்சை மற்றும் லேப்ராஸ்கோபி அறுவை சிகிச்சை: அனைத்தும் ஈரோடு கோட்டை அபிஷேக் மருத்துவமனையில் ஒரே இடத்தில்.',
   sections: [
     ['கர்ப்பகால மற்றும் பிரசவ பராமரிப்பு', taCards('Obstetric')],
     ['மகளிர் நலம், குழந்தையின்மை மற்றும் லேப்ராஸ்கோபி', taCards('Gynecologic')],
   ],
   faqs: [
-    ['அபிஷேக் மருத்துவமனையில் என்னென்ன சேவைகள் உள்ளன?', 'கர்ப்பகால பராமரிப்பு, சுகப்பிரசவம், வலியில்லா (எபிடியூரல்) பிரசவம், சிசேரியன், அதிக ஆபத்துள்ள கர்ப்ப பராமரிப்பு, பிரசவத்திற்குப் பிந்தைய பராமரிப்பு, மகளிர் நல சிகிச்சை, கட்டிகள் & நீர்க்கட்டிகள், பிசிஓஎஸ் சிகிச்சை, குழந்தையின்மை சிகிச்சை மற்றும் லேப்ராஸ்கோபி அறுவை சிகிச்சை.'],
+    ['அபிஷேக் மருத்துவமனையில் என்னென்ன சேவைகள் உள்ளன?', 'கர்ப்பகால பராமரிப்பு, சுகப்பிரசவம், வலியில்லா (எபிடியூரல்) பிரசவம், சிசேரியன், அதிக ஆபத்துள்ள கர்ப்ப பராமரிப்பு, பிரசவத்திற்குப் பிந்தைய பராமரிப்பு, மகளிர் நல சிகிச்சை, கட்டிகள் & நீர்க்கட்டிகள், பிசிஓஎஸ் சிகிச்சை, கர்ப்பகால ஸ்கேன் பரிசோதனை, குடும்பக் கட்டுப்பாடு, பெண்கள் உடல் பரிசோதனை, குழந்தையின்மை சிகிச்சை மற்றும் லேப்ராஸ்கோபி அறுவை சிகிச்சை.'],
     ['அவசர சிகிச்சை 24 மணி நேரமும் உண்டா?', `ஆம். அவசர சிகிச்சை 24 மணி நேரமும் உண்டு. ${P} என்ற எண்ணில் அழைக்கவும்.`],
   ],
 });

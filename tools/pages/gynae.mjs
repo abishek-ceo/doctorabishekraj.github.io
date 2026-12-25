@@ -47,12 +47,23 @@ ${card('sprout', 'Adolescent health', 'Gentle guidance for teenagers on periods,
 <li>You have symptoms of menopause, or want a routine check-up and screening</li></ul>
 <div class="callout"><p><b>Bleeding after menopause should always be checked</b> by a doctor, even if it is light or happens only once.</p></div>` },
     { id: 'screening', title: 'Cervical screening and HPV vaccination', nav: 'Screening', html: `
-<p>Cervical cancer is largely preventable. Regular screening with a Pap smear or HPV test can find changes early, when treatment is simple, and the HPV vaccine protects against the virus that causes most cervical cancers. Ask Dr. Jayanthi Prabakaran when you should begin screening, how often to repeat it, and whether you or your daughter should have the HPV vaccine.</p>` },
+<p>Cervical cancer is largely preventable. Regular screening with a Pap smear or HPV test can find changes early, when treatment is simple, and the HPV vaccine protects against the virus that causes most cervical cancers. Ask Dr. Jayanthi Prabakaran when you should begin screening, how often to repeat it, and whether you or your daughter should have the HPV vaccine.</p>
+<p><a href="/womens-health-checkup-erode/">See our women’s health check-up: Pap smear, colposcopy, breast check and mammogram</a>.</p>` },
     { id: 'menopause', title: 'Menopause and perimenopause care', nav: 'Menopause', html: `
 <p>Menopause, when periods have stopped for 12 months, usually happens between 45 and 55. The years before it (perimenopause) can bring irregular periods, hot flushes, night sweats, poor sleep, mood changes, vaginal dryness and loss of bone strength.</p>
 <p>Care is individual. It can include lifestyle changes, calcium and vitamin D, medicines for specific symptoms and, for some women, hormone therapy after a careful check. Do not ignore heavy bleeding, or bleeding after menopause.</p>` },
     { id: 'family-planning', title: 'Family planning and contraception', nav: 'Family planning', html: `
-<p>The right method depends on your age, health, family size and preferences. We offer personalised, affordable counselling on options such as pills, copper and hormonal IUDs, injections, condoms and permanent methods like tubal ligation, as well as emergency contraception. After delivery, we help you plan the gap before your next pregnancy.</p>` },
+<p>The right method depends on your age, health, family size and preferences. We offer personalised, affordable counselling on options such as pills, copper and hormonal IUDs, injections, condoms and permanent methods like tubal ligation, as well as emergency contraception. After delivery, we help you plan the gap before your next pregnancy.</p>
+<p><a href="/family-planning-erode/">More about family planning, the operation and reversal</a>.</p>` },
+    { id: 'more-care', title: 'Urine leakage, womb prolapse, hysteroscopy and heavy periods', nav: 'More treatments', html: `
+<h3>Urine leakage</h3>
+<p>Leaking urine when you cough, sneeze or laugh, or not reaching the toilet in time, is common and can be treated. Treatment depends on the cause and can include pelvic floor exercises, medicines or, for some women, surgery.</p>
+<h3>Womb prolapse</h3>
+<p>The womb can slip down into the vagina, causing heaviness, dragging or a lump. Treatment depends on how far it has come down, your age and your wishes, and ranges from exercises and support to surgery.</p>
+<h3>Hysteroscopy</h3>
+<p>A thin camera is passed through the vagina into the womb, with no cut on the tummy. It helps to find the cause of abnormal bleeding or difficulty conceiving, and some problems, such as polyps, can be treated at the same time.</p>
+<h3>Heavy periods: ablation</h3>
+<p>Ablation treats the lining of the womb through the vagina, without any cut, to reduce heavy bleeding. It is only for women who do not want to become pregnant again, and contraception is still needed afterwards. Your doctor checks first whether it suits you.</p>` },
     { id: 'lady-doctor', title: 'A lady doctor you can talk to', nav: 'Your comfort', html: `
 <p>Many women put off seeing a gynaecologist because they feel shy or worried. Dr. Jayanthi Prabakaran offers respectful, private consultations, explains everything in plain language and discusses costs upfront. Dr. Jayanthi also shares women’s health videos in Tamil every day on <a href="/videos/">YouTube</a>, so you can learn at home before you visit.</p>` },
   ],

@@ -12,6 +12,7 @@ import { renderPage, setSprite, usedIcons, stripTags, esc } from './lib.mjs';
 import maternityPages from './pages/maternity.mjs';
 import gynaePages from './pages/gynae.mjs';
 import moreCarePages from './pages/more-care.mjs';
+import addedCarePages from './pages/added-care.mjs';
 import { home, doctor, videos, contact, faq, allFaqs } from './pages/core.mjs';
 import { gallery, privacy, notFound } from './pages/misc.mjs';
 import { dueDate, visitReminder } from './pages/tools.mjs';
@@ -46,7 +47,7 @@ for (const p of photos) if (!captions[p.id]) console.warn(`  ! photo "${p.id}" h
 const ordered = photos.slice().sort((a, b) => (captions[a.id]?.order ?? 99) - (captions[b.id]?.order ?? 99));
 
 const pages = [
-  home, ...maternityPages, ...gynaePages, ...moreCarePages, servicesHub, taServicesHub, hub, ...regionPages, tamilPage, guidesHub, ...guidePages, ...taGuidePages, ...taServicePages, ...(online.enabled ? [onlinePage, taOnlinePage] : []), doctor, videos, contact, faq,
+  home, ...maternityPages, ...gynaePages, ...moreCarePages, ...addedCarePages, servicesHub, taServicesHub, hub, ...regionPages, tamilPage, guidesHub, ...guidePages, ...taGuidePages, ...taServicePages, ...(online.enabled ? [onlinePage, taOnlinePage] : []), doctor, videos, contact, faq,
   ...(ordered.length ? [gallery] : []),
   dueDate, visitReminder,
   privacy, ...(online.enabled ? [termsPage] : []), notFound,

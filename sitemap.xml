@@ -2,13 +2,13 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://abishekhospital.com/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="en-IN" href="https://abishekhospital.com/"/>
     <xhtml:link rel="alternate" hreflang="ta-IN" href="https://abishekhospital.com/ta/"/>
   </url>
   <url>
     <loc>https://abishekhospital.com/maternity-hospital-erode/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="en-IN" href="https://abishekhospital.com/maternity-hospital-erode/"/>
     <xhtml:link rel="alternate" hreflang="ta-IN" href="https://abishekhospital.com/ta/maternity-hospital-erode/"/>
   </url>
@@ -26,7 +26,7 @@
   </url>
   <url>
     <loc>https://abishekhospital.com/gynecologist-erode/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="en-IN" href="https://abishekhospital.com/gynecologist-erode/"/>
     <xhtml:link rel="alternate" hreflang="ta-IN" href="https://abishekhospital.com/ta/gynecologist-erode/"/>
   </url>
@@ -62,49 +62,67 @@
   </url>
   <url>
     <loc>https://abishekhospital.com/postnatal-care-erode/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="en-IN" href="https://abishekhospital.com/postnatal-care-erode/"/>
     <xhtml:link rel="alternate" hreflang="ta-IN" href="https://abishekhospital.com/ta/postnatal-care-erode/"/>
   </url>
   <url>
+    <loc>https://abishekhospital.com/pregnancy-scan-erode/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://abishekhospital.com/pregnancy-scan-erode/"/>
+    <xhtml:link rel="alternate" hreflang="ta-IN" href="https://abishekhospital.com/ta/pregnancy-scan-erode/"/>
+  </url>
+  <url>
+    <loc>https://abishekhospital.com/family-planning-erode/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://abishekhospital.com/family-planning-erode/"/>
+    <xhtml:link rel="alternate" hreflang="ta-IN" href="https://abishekhospital.com/ta/family-planning-erode/"/>
+  </url>
+  <url>
+    <loc>https://abishekhospital.com/womens-health-checkup-erode/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://abishekhospital.com/womens-health-checkup-erode/"/>
+    <xhtml:link rel="alternate" hreflang="ta-IN" href="https://abishekhospital.com/ta/womens-health-checkup-erode/"/>
+  </url>
+  <url>
     <loc>https://abishekhospital.com/services/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="en-IN" href="https://abishekhospital.com/services/"/>
     <xhtml:link rel="alternate" hreflang="ta-IN" href="https://abishekhospital.com/ta/services/"/>
   </url>
   <url>
     <loc>https://abishekhospital.com/ta/services/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="en-IN" href="https://abishekhospital.com/services/"/>
     <xhtml:link rel="alternate" hreflang="ta-IN" href="https://abishekhospital.com/ta/services/"/>
   </url>
   <url>
     <loc>https://abishekhospital.com/womens-hospital-tamil-nadu/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://abishekhospital.com/womens-hospital-tamil-nadu/salem/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://abishekhospital.com/womens-hospital-tamil-nadu/tiruppur/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://abishekhospital.com/womens-hospital-tamil-nadu/namakkal/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://abishekhospital.com/womens-hospital-tamil-nadu/karur/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://abishekhospital.com/womens-hospital-tamil-nadu/coimbatore/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://abishekhospital.com/womens-hospital-tamil-nadu/gobichettipalayam/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://abishekhospital.com/ta/</loc>
@@ -222,7 +240,7 @@
   </url>
   <url>
     <loc>https://abishekhospital.com/ta/maternity-hospital-erode/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="en-IN" href="https://abishekhospital.com/maternity-hospital-erode/"/>
     <xhtml:link rel="alternate" hreflang="ta-IN" href="https://abishekhospital.com/ta/maternity-hospital-erode/"/>
   </url>
@@ -240,7 +258,7 @@
   </url>
   <url>
     <loc>https://abishekhospital.com/ta/gynecologist-erode/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="en-IN" href="https://abishekhospital.com/gynecologist-erode/"/>
     <xhtml:link rel="alternate" hreflang="ta-IN" href="https://abishekhospital.com/ta/gynecologist-erode/"/>
   </url>
@@ -276,9 +294,27 @@
   </url>
   <url>
     <loc>https://abishekhospital.com/ta/postnatal-care-erode/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="en-IN" href="https://abishekhospital.com/postnatal-care-erode/"/>
     <xhtml:link rel="alternate" hreflang="ta-IN" href="https://abishekhospital.com/ta/postnatal-care-erode/"/>
+  </url>
+  <url>
+    <loc>https://abishekhospital.com/ta/pregnancy-scan-erode/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://abishekhospital.com/pregnancy-scan-erode/"/>
+    <xhtml:link rel="alternate" hreflang="ta-IN" href="https://abishekhospital.com/ta/pregnancy-scan-erode/"/>
+  </url>
+  <url>
+    <loc>https://abishekhospital.com/ta/family-planning-erode/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://abishekhospital.com/family-planning-erode/"/>
+    <xhtml:link rel="alternate" hreflang="ta-IN" href="https://abishekhospital.com/ta/family-planning-erode/"/>
+  </url>
+  <url>
+    <loc>https://abishekhospital.com/ta/womens-health-checkup-erode/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://abishekhospital.com/womens-health-checkup-erode/"/>
+    <xhtml:link rel="alternate" hreflang="ta-IN" href="https://abishekhospital.com/ta/womens-health-checkup-erode/"/>
   </url>
   <url>
     <loc>https://abishekhospital.com/dr-jayanthi-prabakaran/</loc>
@@ -290,7 +326,7 @@
   </url>
   <url>
     <loc>https://abishekhospital.com/contact/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://abishekhospital.com/faq/</loc>

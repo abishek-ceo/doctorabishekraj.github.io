@@ -1,23 +1,27 @@
 {
  "/": {
-  "h": "db096fd8",
-  "d": "2026-12-24"
+  "h": "7cbaa114",
+  "d": "2026-12-25"
  },
  "/404.html": {
-  "h": "e2c7a743",
-  "d": "2026-11-19"
+  "h": "0f6cfeeb",
+  "d": "2026-12-25"
  },
  "/caesarean-delivery-erode/": {
   "h": "af45e9dd",
   "d": "2026-12-22"
  },
  "/contact/": {
-  "h": "4c20de86",
-  "d": "2026-12-24"
+  "h": "1228c25c",
+  "d": "2026-12-25"
  },
  "/dr-jayanthi-prabakaran/": {
   "h": "34ab9614",
   "d": "2026-12-07"
+ },
+ "/family-planning-erode/": {
+  "h": "6f2e852b",
+  "d": "2026-12-25"
  },
  "/faq/": {
   "h": "1dd6d4e1",
@@ -32,8 +36,8 @@
   "d": "2026-12-19"
  },
  "/gynecologist-erode/": {
-  "h": "da657469",
-  "d": "2026-12-24"
+  "h": "df1db9d7",
+  "d": "2026-12-25"
  },
  "/high-risk-pregnancy-erode/": {
   "h": "721ca7ca",
@@ -48,8 +52,8 @@
   "d": "2026-12-22"
  },
  "/maternity-hospital-erode/": {
-  "h": "dabd141f",
-  "d": "2026-12-24"
+  "h": "2ec49ad1",
+  "d": "2026-12-25"
  },
  "/normal-painless-delivery-erode/": {
   "h": "18109ac8",
@@ -60,20 +64,24 @@
   "d": "2026-12-22"
  },
  "/postnatal-care-erode/": {
-  "h": "6c75189b",
-  "d": "2026-12-22"
+  "h": "08d83b37",
+  "d": "2026-12-25"
  },
  "/pregnancy-due-date-calculator/": {
   "h": "f8401fac",
   "d": "2026-10-29"
+ },
+ "/pregnancy-scan-erode/": {
+  "h": "bffa634a",
+  "d": "2026-12-25"
  },
  "/privacy-policy.html": {
   "h": "719fc9c4",
   "d": "2026-11-19"
  },
  "/services/": {
-  "h": "55f89ee1",
-  "d": "2026-12-24"
+  "h": "a5eb1ce4",
+  "d": "2026-12-25"
  },
  "/ta/": {
   "h": "607a9673",
@@ -95,6 +103,10 @@
   "h": "aeb0753f",
   "d": "2026-11-05"
  },
+ "/ta/family-planning-erode/": {
+  "h": "643bccab",
+  "d": "2026-12-25"
+ },
  "/ta/fibroids-ovarian-cyst-treatment-erode/": {
   "h": "d816d071",
   "d": "2026-12-06"
@@ -104,8 +116,8 @@
   "d": "2026-11-19"
  },
  "/ta/gynecologist-erode/": {
-  "h": "e8b490c6",
-  "d": "2026-12-07"
+  "h": "4f1e7eac",
+  "d": "2026-12-25"
  },
  "/ta/high-risk-pregnancy-erode/": {
   "h": "10df37fa",
@@ -128,8 +140,8 @@
   "d": "2026-12-06"
  },
  "/ta/maternity-hospital-erode/": {
-  "h": "4f8ff49f",
-  "d": "2026-12-24"
+  "h": "17a815b7",
+  "d": "2026-12-25"
  },
  "/ta/normal-delivery-vs-caesarean/": {
   "h": "001b9dd2",
@@ -144,16 +156,20 @@
   "d": "2026-12-06"
  },
  "/ta/postnatal-care-erode/": {
-  "h": "12a16031",
-  "d": "2026-12-06"
+  "h": "fa062855",
+  "d": "2026-12-25"
+ },
+ "/ta/pregnancy-scan-erode/": {
+  "h": "001262c3",
+  "d": "2026-12-25"
  },
  "/ta/pregnancy-scans/": {
   "h": "07f348eb",
   "d": "2026-11-19"
  },
  "/ta/services/": {
-  "h": "265c0248",
-  "d": "2026-12-22"
+  "h": "db1e1a1a",
+  "d": "2026-12-25"
  },
  "/ta/sugar-in-pregnancy/": {
   "h": "03e7f888",
@@ -162,6 +178,10 @@
  "/ta/white-discharge/": {
   "h": "2b18fbe4",
   "d": "2026-12-24"
+ },
+ "/ta/womens-health-checkup-erode/": {
+  "h": "49a33849",
+  "d": "2026-12-25"
  },
  "/videos/": {
   "h": "c4f1988f",
@@ -207,32 +227,36 @@
   "h": "f20bb65c",
   "d": "2026-12-20"
  },
+ "/womens-health-checkup-erode/": {
+  "h": "d2f7807d",
+  "d": "2026-12-25"
+ },
  "/womens-hospital-tamil-nadu/": {
-  "h": "678bc382",
-  "d": "2026-12-24"
+  "h": "942531d2",
+  "d": "2026-12-25"
  },
  "/womens-hospital-tamil-nadu/coimbatore/": {
-  "h": "8900297e",
-  "d": "2026-12-24"
+  "h": "2d0ab6e2",
+  "d": "2026-12-25"
  },
  "/womens-hospital-tamil-nadu/gobichettipalayam/": {
-  "h": "2395d7c3",
-  "d": "2026-12-24"
+  "h": "e3e03100",
+  "d": "2026-12-25"
  },
  "/womens-hospital-tamil-nadu/karur/": {
-  "h": "d232f022",
-  "d": "2026-12-24"
+  "h": "dac1e171",
+  "d": "2026-12-25"
  },
  "/womens-hospital-tamil-nadu/namakkal/": {
-  "h": "c42bd9bd",
-  "d": "2026-12-24"
+  "h": "478b093d",
+  "d": "2026-12-25"
  },
  "/womens-hospital-tamil-nadu/salem/": {
-  "h": "639591a3",
-  "d": "2026-12-24"
+  "h": "e4317ad3",
+  "d": "2026-12-25"
  },
  "/womens-hospital-tamil-nadu/tiruppur/": {
-  "h": "aaedba47",
-  "d": "2026-12-24"
+  "h": "e70bd3d8",
+  "d": "2026-12-25"
  }
 }

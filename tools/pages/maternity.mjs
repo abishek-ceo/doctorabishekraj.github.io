@@ -36,6 +36,9 @@ const maternity = makeServicePage({
 <h3>Tests and scans</h3>
 <p>Your doctor will advise the blood tests, urine tests and ultrasound scans you need at each stage, for example:</p>
 <ul class="checks"><li>blood group and Rh factor, haemoglobin and iron levels</li><li>blood sugar, to screen for gestational diabetes (usually between 24 and 28 weeks, earlier if you are at risk)</li><li>thyroid and infection screening, as advised</li><li>ultrasound scans to confirm the due date, check your baby’s development and monitor growth</li></ul>
+<p><a href="/pregnancy-scan-erode/">See which pregnancy scans we do, and when</a>.</p>
+<h3>Antenatal classes and diet advice</h3>
+<p>We offer antenatal classes and diet counselling during pregnancy. Ask us about days and timings.</p>
 <h3>Everyday care</h3>
 <p>Take folic acid, iron and calcium as prescribed, eat balanced home-cooked meals with enough protein, fruit, vegetables and water, walk daily unless told otherwise, and take the vaccines recommended in pregnancy. Avoid tobacco, alcohol and any medicine not prescribed for you.</p>
 <p>Read our guides to <a href="/women-health-guides/sugar-in-pregnancy/">sugar in pregnancy</a> and <a href="/women-health-guides/anaemia-in-pregnancy/">low haemoglobin in pregnancy</a>. Not sure of your due date? Use our free <a href="/pregnancy-due-date-calculator/">pregnancy due date calculator</a>.</p>
@@ -62,6 +65,10 @@ const maternity = makeServicePage({
 <li><b>Newborn care.</b> Feeding, sleep, cord care, jaundice and the vaccination schedule.</li>
 <li><b>Family planning.</b> Safe ways to space your next pregnancy, discussed at your postnatal checkup, usually around six weeks after delivery.</li></ul>
 <p><a class="link-arrow" href="/postnatal-care-erode/">More about postnatal care ${icon('arrow')}</a></p>` },
+    { id: 'newborn', title: 'Care for your newborn', nav: 'Newborn care', html: `
+<p>A children’s doctor (paediatrician) attends deliveries at Abishek Hospital and is on call for your baby.</p>` },
+    { id: 'insurance', title: 'Insurance and cashless', nav: 'Insurance', html: `
+<p>Ask us before admission whether your insurance plan is accepted for cashless treatment, and which papers to bring. Call or WhatsApp ${P}.</p>` },
     { id: 'why', title: 'Why families in Erode choose Abishek Hospital', nav: 'Why us', wide: true, html: `
 <div class="grid cards">
 <div class="card flat"><span class="ico">${icon('award')}</span><h3>Experience you can rely on</h3><p>Dr. Jayanthi Prabakaran, Academic Topper from Coimbatore Medical College, has over 40,000 safe deliveries to her name.</p></div>
