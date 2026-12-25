@@ -98,6 +98,8 @@ for (const [dir, to] of online.enabled ? [] : [[online.slug, '/contact/'], [`ta/
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Page moved | ${esc(site.name)}</title>
 <meta http-equiv="refresh" content="0; url=${to}">

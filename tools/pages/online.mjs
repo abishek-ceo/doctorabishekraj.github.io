@@ -1,6 +1,6 @@
 // Online (audio / video) consultation: English page and its Tamil twin, each with one short request form.
 // Fee, minutes and the registration number all come from `online` in site.mjs. The website shows NO online hours or days: the team gives each patient
-// a slot based on the doctor's availability (in practice an evening slot, 6:30 to 8:30 pm, which the owner asked us NOT to print on the website).
+// a slot based on the doctor's availability.
 // The page is for patients who cannot come to the hospital (far away or abroad), so it deliberately has no Call / "Book appointment" buttons, no phone number
 // and no Call / WhatsApp / Directions bar (page.focus in lib.mjs). The form opens WhatsApp with the request written out; the team confirms a slot and the
 // payment details there, and the doctor calls the patient at that time.
