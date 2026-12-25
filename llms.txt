@@ -20,11 +20,14 @@
 - [Normal & Painless Delivery](https://abishekhospital.com/normal-painless-delivery-erode/): Supported normal delivery with the option of epidural (painless) labour. Over 2,500 epidural deliveries.
 - [Caesarean (C-Section) Delivery](https://abishekhospital.com/caesarean-delivery-erode/): When a caesarean is advised, what to expect during the operation and how to recover.
 - [High-Risk Pregnancy Care](https://abishekhospital.com/high-risk-pregnancy-erode/): Specialised, closely monitored care for complex pregnancies, with 24/7 monitoring.
+- [Pregnancy Scans](https://abishekhospital.com/pregnancy-scan-erode/): Dating, NT, anomaly, growth and Doppler, 4D and fetal echo scans, and what each one checks.
 - [Postnatal Care](https://abishekhospital.com/postnatal-care-erode/): Recovery after normal or caesarean delivery, breastfeeding support, your mood and your postnatal checkup.
 - [Gynaecology & Women’s Health](https://abishekhospital.com/gynecologist-erode/): Lady doctor consultations for periods, fibroids, cysts, discharge, pelvic pain, menopause and family planning.
 - [Fibroids & Ovarian Cysts](https://abishekhospital.com/fibroids-ovarian-cyst-treatment-erode/): Heavy periods, pelvic pain or pressure: tests and treatment options, including keyhole surgery when needed.
 - [PCOS / PCOD Treatment](https://abishekhospital.com/pcos-treatment-erode/): Diagnosis and management of PCOS, thyroid and other hormonal conditions.
 - [Fertility & IUI Treatment](https://abishekhospital.com/infertility-treatment-erode/): Fertility evaluation and IUI treatment, with over 500 conceptions through IUI.
+- [Family Planning](https://abishekhospital.com/family-planning-erode/): Private advice, Copper-T and other devices, open or keyhole family planning operation, and reversal surgery.
+- [Women’s Health Check-up](https://abishekhospital.com/womens-health-checkup-erode/): Check-up package, Pap smear, HPV vaccine, colposcopy, breast check and mammogram.
 - [Laparoscopic (Keyhole) Surgery](https://abishekhospital.com/laparoscopic-surgery-erode/): Minimally invasive gynaecological surgery. Over 7,000 laparoscopic surgeries performed.
 
 ## Main pages
@@ -78,6 +81,9 @@
 - [சிறந்த சிசேரியன் பிரசவம் ஈரோடு | அபிஷேக்](https://abishekhospital.com/ta/caesarean-delivery-erode/)
 - [சிறந்த கர்ப்பப்பைக் கட்டி & நீர்க்கட்டி சிகிச்சை ஈரோடு | அபிஷேக்](https://abishekhospital.com/ta/fibroids-ovarian-cyst-treatment-erode/)
 - [சிறந்த பிரசவத்திற்குப் பிந்தைய பராமரிப்பு ஈரோடு | அபிஷேக்](https://abishekhospital.com/ta/postnatal-care-erode/)
+- [சிறந்த கர்ப்பகால ஸ்கேன் ஈரோடு | அபிஷேக்](https://abishekhospital.com/ta/pregnancy-scan-erode/)
+- [சிறந்த குடும்பக் கட்டுப்பாடு சிகிச்சை ஈரோடு | அபிஷேக்](https://abishekhospital.com/ta/family-planning-erode/)
+- [சிறந்த பெண்கள் உடல் பரிசோதனை ஈரோடு | அபிஷேக்](https://abishekhospital.com/ta/womens-health-checkup-erode/)
 
 ## Optional
 - [Full text version of this summary, with all FAQs](https://abishekhospital.com/llms-full.txt)

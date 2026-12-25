@@ -178,6 +178,7 @@ const postnatal = makeServicePage({
     { id: 'mind', title: 'Your emotional health', nav: 'Emotional health', html: `
 <p>Feeling tearful, anxious or overwhelmed in the first two weeks, sometimes called the “baby blues”, is common and usually passes. If low mood or worry lasts longer than two weeks or feels severe, or if you cannot sleep even when your baby sleeps, please tell your doctor or a family member. If you have thoughts of harming yourself or your baby, ask for help straight away. Postnatal depression is common, can be treated and is not your fault. Rest, support from your family and talking about how you feel all help.</p>` },
     { id: 'baby', title: 'Looking after your newborn', nav: 'Your newborn', html: `
+<p>A children’s doctor (paediatrician) attends deliveries and is on call for your baby.</p>
 <p>We guide you on feeding, sleep, cord care and jaundice, and on your baby’s vaccination schedule. Wash your hands before feeding and handling your baby, and keep the cord stump clean and dry.</p>
 <div class="callout warn"><h3>Take your baby to a doctor promptly if your baby:</h3><ul><li>feeds poorly or refuses feeds</li><li>is very sleepy or hard to wake</li><li>has a fever, or feels unusually cold</li><li>has yellow skin that is spreading or getting deeper</li><li>has trouble breathing</li></ul></div>` },
     { id: 'checkup', title: 'Your postnatal checkup', nav: 'Checkup', html: `
