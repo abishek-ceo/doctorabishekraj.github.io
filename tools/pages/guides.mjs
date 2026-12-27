@@ -1,5 +1,6 @@
 // Women's health guides: plain-language answers to the questions women most often search for (English, plus Tamil versions of the top three).
-// General education only: no diagnosis, no drug doses, and never a claim that a named doctor wrote or reviewed a page.
+// General education only: no diagnosis, no drug doses, and never a claim that a named doctor wrote or reviewed a page,
+// unless the owner asks for a byline on that article (`byline`).
 import { site } from '../site.mjs';
 import { icon, crumbs, faqBlock, ctaBand, btnWA, btnCall, servicePage, shareRow, videoSection, slugUrl, doctorUrl } from '../lib.mjs';
 import { placements } from '../videos.mjs';
@@ -260,13 +261,48 @@ const en = [
     related: ['maternity-hospital-erode', 'high-risk-pregnancy-erode', 'normal-painless-delivery-erode', 'postnatal-care-erode'],
     waText: 'Hello Abishek Hospital, I would like to book a haemoglobin check.',
   },
+  {
+    slug: 'healthy-pregnancy-care',
+    title: 'Healthy Pregnancy Care by Trimester | Abishek Hospital',
+    description: 'Pregnancy check-ups, tests, scans, food, activity, vaccines and warning signs, trimester by trimester. An article by Dr. Pavithraa Abishek.',
+    byline: 'By Dr. Pavithraa Abishek · 27 December 2026',
+    h1: 'A Healthy Pregnancy: <em>Care, Trimester by Trimester</em>',
+    tamil: 'ஆரோக்கியமான கர்ப்ப காலப் பராமரிப்பு',
+    lead: 'Good pregnancy care is mostly simple things done on time: early registration, regular check-ups, the right tests, sensible food and activity, and knowing which signs cannot wait. This article brings together what national and international guidance advises.',
+    icon: 'baby', service: 'pregnancy care from the first visit to delivery',
+    facts: [
+      { icon: 'calendar', title: 'Register early', text: 'Ideally before 12 weeks' },
+      { icon: 'stethoscope', title: 'Check-ups', text: 'At least 4 in India’s guideline; WHO advises 8 contacts' },
+      { icon: 'siren', title: 'Do not wait', text: 'Bleeding, leaking water, fits, severe headache or fewer baby movements' },
+    ],
+    sections: [
+      { id: 'start', title: 'Before pregnancy and in the first weeks', nav: 'Getting started', html: `<p>If you are planning a baby, see a doctor before you conceive. It is the best time to check for anaemia, sugar, thyroid and blood pressure problems, review any regular medicines and begin folic acid.</p><p>Once your test is positive, book your first visit early. Your doctor will ask about your last period, earlier pregnancies and illnesses, estimate your due date and look for anything that needs closer care. Do not stop or start any medicine on your own.</p>` },
+      { id: 'visits', title: 'How often should you have a check-up?', nav: 'Check-ups', html: `<p>India’s guideline sets a minimum of four antenatal visits:</p>${list(['the first within 12 weeks', 'the second between 14 and 26 weeks', 'the third between 28 and 34 weeks', 'the fourth between 36 weeks and delivery'])}<p>The World Health Organization advises at least eight contacts: one by 12 weeks, then at about 20, 26, 30, 34, 36, 38 and 40 weeks. Treat four as the floor, not the goal. Under the Pradhan Mantri Surakshit Matritva Abhiyan, government facilities also offer antenatal check-ups on the 9th of every month for women in the second and third trimesters.</p><p>At each visit expect your blood pressure and weight to be checked, and later the growth of the womb and the baby’s heartbeat.</p>` },
+      { id: 'first', title: 'First trimester: up to 13 weeks', nav: 'First trimester', html: list(['Blood tests: haemoglobin, blood group and Rh type, sugar, HIV, syphilis and hepatitis B, with thyroid and others as your doctor advises', 'A urine test', 'An early scan to confirm the pregnancy is inside the womb, check the heartbeat and date it', 'A scan at about 11 to 14 weeks, with screening tests if advised', 'Folic acid every day as prescribed', 'For nausea, small frequent meals and sips of fluid. See a doctor if you cannot keep water down']) },
+      { id: 'second', title: 'Second trimester: 14 to 27 weeks', nav: 'Second trimester', html: list(['The anomaly scan at about 18 to 20 weeks, which looks at how the baby’s organs have formed', 'Iron and calcium as prescribed, to protect you from anaemia and support the baby’s bones', 'A deworming tablet if your doctor gives one', 'A sugar test again at 24 to 28 weeks, even if the first was normal', 'The first movements, usually felt between 16 and 24 weeks']) + `<p>Read more about <a href="${guidesUrl}sugar-in-pregnancy/">sugar in pregnancy</a> and <a href="${guidesUrl}anaemia-in-pregnancy/">anaemia in pregnancy</a>.</p><p>In India it is against the law to find out or reveal the sex of the baby. Scans are done for the health of mother and baby only.</p>` },
+      { id: 'third', title: 'Third trimester: 28 weeks to delivery', nav: 'Third trimester', html: list(['Closer check-ups for blood pressure, urine protein, haemoglobin and the baby’s growth and position', 'Get to know your baby’s usual pattern of movements. A fall or a clear change needs a check the same day', 'From 28 weeks, go to sleep on your side', 'Decide where you will deliver, how you will reach there, who will come with you and who can give blood if needed', 'Keep your reports, identity documents and a bag ready by 36 weeks', 'Talk about labour, pain relief, breastfeeding and family planning']) },
+      { id: 'daily', title: 'Food, activity and rest', nav: 'Food and activity', html: list(['<b>Food:</b> dal and pulses, greens, vegetables, fruit, milk or curd, grains and millets, nuts, and eggs, fish or meat if you eat them, well cooked. You do not need to eat for two.', '<b>Activity:</b> if your doctor has not advised rest, aim for about 150 minutes of moderate activity a week, such as brisk walking for 30 minutes on five days. If you were not active before, start gently.', '<b>Tea and coffee:</b> keep caffeine under about 200 mg a day, roughly two small cups.', '<b>Avoid:</b> tobacco, pan, gutkha and alcohol completely, raw or undercooked food and unpasteurised milk.', '<b>Rest and mind:</b> sleep well, and tell your doctor if you feel low or anxious for more than two weeks.']) + `<p>See our <a href="${guidesUrl}food-and-care-in-early-pregnancy/">guide to food and care in early pregnancy</a>.</p>` },
+      { id: 'vaccines', title: 'Vaccines in pregnancy', nav: 'Vaccines', html: `<p>The national programme gives the Td vaccine, against tetanus and diphtheria, during pregnancy. The number of doses depends on your earlier vaccination. Ask your doctor about the influenza and whooping cough (Tdap) vaccines too. Some vaccines are not given in pregnancy, so always say that you are pregnant.</p>` },
+      { id: 'danger', title: 'Warning signs: get help straight away', nav: 'Warning signs', html: urgent('Call ' + P + ' or go to the nearest hospital for:', ['bleeding from the vagina, or water leaking', 'a severe headache that does not go away, blurred vision, or sudden swelling of the face or hands', 'fits, fainting or severe dizziness', 'difficulty breathing, chest pain or a racing heart', 'severe tummy pain, or regular tightening before 37 weeks', 'fever', 'vomiting so much that you cannot keep fluids down', 'the baby moving less than usual, or not at all', 'a painful, red or swollen leg', 'thoughts of harming yourself'], `<p>Emergency care is available ${site.hours.emergency}. In a life-threatening emergency dial 108 or 112 for an ambulance.</p>`) },
+      { id: 'sources', title: 'Guidance used for this article', nav: 'Sources', html: list(['World Health Organization: <a href="https://www.who.int/news/item/07-11-2016-new-guidelines-on-antenatal-care-for-a-positive-pregnancy-experience">antenatal care for a positive pregnancy experience</a>', 'National Health Mission, India: <a href="https://nhm.gov.in/images/pdf/programmes/maternal-health/guidelines/sba_guidelines_for_skilled_attendance_at_birth.pdf">guidelines for antenatal care and skilled attendance at birth</a>', 'National Health Mission, India: <a href="https://nhm.gov.in/New_Updates_2018/NHM_Components/RMNCH_MH_Guidelines/Gestational-Diabetes-Mellitus.pdf">gestational diabetes guidelines</a>', 'US Centers for Disease Control and Prevention: <a href="https://www.cdc.gov/hearher/maternal-warning-signs/index.html">urgent maternal warning signs</a>', 'American College of Obstetricians and Gynecologists: <a href="https://www.acog.org/womens-health/experts-and-stories/ask-acog/how-much-coffee-can-i-drink-while-pregnant">caffeine in pregnancy</a>']) },
+      { id: 'care', title: 'Care at Abishek Hospital', nav: 'Our care', html: care('pregnancy care from the first visit to delivery') },
+    ],
+    faqs: [
+      ['How many scans will I need?', 'Most pregnancies have an early scan, one at about 11 to 14 weeks and an anomaly scan at about 18 to 20 weeks, with growth scans later if needed. Your doctor decides what suits your pregnancy.'],
+      ['Can I keep working and travelling?', 'Most women with a healthy pregnancy can. Take breaks, move your legs on long journeys and carry your records. Ask your doctor first if you have bleeding, high blood pressure, twins or a low-lying placenta.'],
+      ['Is it safe to have sex during pregnancy?', 'Usually yes in a healthy pregnancy. Avoid it if your doctor has advised you to, for example with bleeding, leaking water, a low-lying placenta or a risk of early labour.'],
+      ['I feel well. Do I still need check-ups?', 'Yes. High blood pressure, sugar and anaemia often cause no symptoms early on, and are found only by checking.'],
+    ],
+    related: ['maternity-hospital-erode', 'high-risk-pregnancy-erode', 'normal-painless-delivery-erode', 'gynecologist-erode'],
+    waText: 'Hello Abishek Hospital, I would like to book a pregnancy check-up.',
+  },
 ];
 
 const guideCrumbs = (g) => [['Home', '/'], ['Women’s health guides', guidesUrl], [g.short || g.h1.replace(/<[^>]+>/g, '')]];
 function enPage(g) {
   const path = `${guidesUrl}${g.slug}/`;
   const c = guideCrumbs({ ...g, short: g.title.split(' | ')[0] });
-  const data = { icon: g.icon, crumbs: c, eyebrow: 'Women’s health guide', h1: g.h1, tamil: g.tamil, lead: g.lead, waText: g.waText, facts: g.facts, sections: g.sections, faqs: g.faqs, related: g.related, videos: placements['guide/' + g.slug], share: { url: site.url + path, text: g.title.split(' | ')[0] } };
+  const data = { icon: g.icon, crumbs: c, eyebrow: g.byline || 'Women’s health guide', h1: g.h1, tamil: g.tamil, lead: g.lead, waText: g.waText, facts: g.facts, sections: g.sections, faqs: g.faqs, related: g.related, videos: placements['guide/' + g.slug], share: { url: site.url + path, text: g.title.split(' | ')[0] } };
   const page = { path, title: g.title, description: g.description, schemaType: 'MedicalWebPage', crumbs: c, faqs: g.faqs, render: () => servicePage(data) };
   if (g.ta) page.alternates = [['en-IN', path], ['ta-IN', `/ta/${g.ta}/`]];
   return page;
