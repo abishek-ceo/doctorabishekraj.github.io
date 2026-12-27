@@ -296,6 +296,34 @@ const en = [
     related: ['maternity-hospital-erode', 'high-risk-pregnancy-erode', 'normal-painless-delivery-erode', 'gynecologist-erode'],
     waText: 'Hello Abishek Hospital, I would like to book a pregnancy check-up.',
   },
+  {
+    slug: 'pcos-new-name-pmos',
+    title: 'PCOS Is Now PMOS: What It Means | Abishek Hospital',
+    description: 'PCOS has a new name, PMOS. Why it changed, signs, diagnosis, health risks and treatment. An article by Dr. Pavithraa Abishek.',
+    byline: 'By Dr. Pavithraa Abishek · 27 December 2026',
+    h1: 'PCOS Has a New Name: <em>PMOS. What It Means for You</em>',
+    tamil: 'பிசிஓஎஸ் இப்போது பிஎம்ஓஎஸ்',
+    lead: 'If you have been told you have PCOS, you may now see it called PMOS: polyendocrine metabolic ovarian syndrome. The new name was announced in May 2026 after a global consensus process. It affects about one in eight women.',
+    icon: 'info', service: 'PCOS, irregular periods and hormonal care',
+    facts: [
+      { icon: 'info', title: 'New name', text: 'PMOS, announced in May 2026' },
+      { icon: 'stethoscope', title: 'Same condition', text: 'No need to be tested again because of the name' },
+      { icon: 'calendar', title: 'See a doctor', text: 'No period for three months and not pregnant' },
+    ],
+    sections: [
+      { id: 'why', title: 'Why change the name?', nav: 'Why it changed', html: `<p>“Polycystic ovary syndrome” suggested that the problem was cysts on the ovaries. The small round spots seen on a scan are not true cysts. They are follicles, tiny sacs holding eggs, that have not matured.</p><p>The condition also involves much more than the ovaries. “Polyendocrine” means several hormones are involved, and “metabolic” points to the way the body handles sugar and fat. If you already have a diagnosis, you still have the same condition. You do not need to be tested again just because of the name.</p>` },
+      { id: 'signs', title: 'What are the signs?', nav: 'Signs', html: list(['Periods that are irregular, far apart or missing', 'Acne, extra hair on the face or body, or thinning hair on the scalp', 'Weight gain or difficulty losing weight', 'Dark, velvety patches on the neck or underarms', 'Difficulty getting pregnant']) + `<p>Women differ widely. You can have it without being overweight.</p>` },
+      { id: 'diagnosis', title: 'How is it diagnosed?', nav: 'Diagnosis', html: `<p>In adults, doctors usually look for two of these three:</p>${list(['irregular or absent ovulation, often seen as irregular periods', 'signs of higher male-type hormones, on examination or blood test', 'many follicles on an ultrasound scan, or a raised AMH blood level'])}<p>Other causes, such as thyroid disease or raised prolactin, must be ruled out first. If you have both of the first two, a scan is not needed to make the diagnosis.</p><p>Teenagers are assessed differently. Irregular periods and acne are common in the early years, so both of the first two features are needed, and a scan or AMH test is not used.</p>` },
+      { id: 'risks', title: 'Why it matters beyond periods', nav: 'Health risks', html: `<p>PMOS raises the chance of diabetes, high cholesterol and high blood pressure. It is linked with anxiety, low mood and disturbed sleep. When periods stay away for months, the lining of the womb can thicken, which over years raises the risk of cancer of the womb. These risks can be checked and reduced.</p><p>Ask your doctor about a glucose test, cholesterol, blood pressure and how you are sleeping and feeling.</p>` },
+      { id: 'help', title: 'What helps?', nav: 'What helps', html: `<p><b>Daily habits come first.</b> Regular activity, balanced meals with more vegetables, pulses and whole grains, fewer sugary foods and enough sleep all help. There is no single “PCOS diet”. If you are overweight, even a modest loss can make periods more regular.</p><p><b>Treatment depends on your goal.</b></p>${list(['For irregular periods, acne or unwanted hair, hormone tablets are often used if they are safe for you.', 'For sugar and metabolic problems, your doctor may suggest metformin.', 'If you want to become pregnant, medicines can help you ovulate. Letrozole is usually the first choice.'])}<p>Do not take any of these without a prescription.</p>` },
+      { id: 'see-doctor', title: 'See a doctor if', nav: 'When to see a doctor', html: urgent('See a doctor if:', ['you have no period for three months and are not pregnant', 'your cycles are regularly shorter than 21 days or longer than 35', 'bleeding is very heavy or lasts more than seven days', 'you have been trying for a baby for a year, or six months if you are 35 or older', 'low mood is affecting your daily life']) },
+      { id: 'takeaway', title: 'The takeaway', nav: 'Takeaway', html: `<p>PMOS is common and manageable. It is not your fault, and it does not mean you cannot have children. Early diagnosis and regular check-ups make a real difference.</p>` },
+      { id: 'sources', title: 'Guidance used for this article', nav: 'Sources', html: list(['<a href="https://www.thelancet.com/journals/lancet/article/PIIS0140-6736%2826%2900717-8/fulltext">The Lancet: the new name and consensus process (2026)</a>', '<a href="https://www.endocrine.org/news-and-advocacy/news-room/2026/pcos-name-change">Endocrine Society: PCOS name change (2026)</a>', 'International evidence-based guideline for polycystic ovary syndrome (2023)']) },
+      { id: 'care', title: 'Care at Abishek Hospital', nav: 'Our care', html: care('PCOS, irregular periods and hormonal care') },
+    ],
+    related: ['pcos-treatment-erode', 'gynecologist-erode', 'infertility-treatment-erode', 'maternity-hospital-erode'],
+    waText: 'Hello Abishek Hospital, I would like to book a consultation for PCOS.',
+  },
 ];
 
 const guideCrumbs = (g) => [['Home', '/'], ['Women’s health guides', guidesUrl], [g.short || g.h1.replace(/<[^>]+>/g, '')]];
