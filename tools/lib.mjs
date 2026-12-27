@@ -146,10 +146,13 @@ function graph(page) {
     { '@type': 'WebSite', '@id': `${U}/#website`, url: `${U}/`, name: site.name, alternateName: [`${site.name} Erode`, site.url.replace('https://', '')], inLanguage: 'en-IN', publisher: { '@id': `${U}/#hospital` } },
     hospitalNode(),
   ];
+  // An article with its own cover names that picture only, so sites that import the page show it instead of the hospital banner.
+  if (page.cover) delete nodes[1].image;
   if (page.withDoctor) nodes.push(doctorNode());
   const wp = { '@type': page.schemaType || 'WebPage', '@id': `${url}#webpage`, url, name: page.title, description: page.description, inLanguage: page.lang === 'ta' ? 'ta-IN' : 'en-IN', isPartOf: { '@id': `${U}/#website` }, about: { '@id': `${U}/#hospital` }, dateModified: '@@LASTMOD@@' };   // replaced by build.mjs with the date this page's content last really changed
   if (page.specialty) wp.specialty = `https://schema.org/${page.specialty}`;
   if (page.withDoctor && page.path !== '/') wp.mainEntity = { '@id': `${U}/#doctor` };
+  if (page.cover) wp.image = `${U}${page.cover}`;
   nodes.push(wp);
   if (page.crumbs && page.crumbs.length > 1) {
     nodes.push({ '@type': 'BreadcrumbList', itemListElement: page.crumbs.map(([name, href], i) => ({ '@type': 'ListItem', position: i + 1, name, item: href ? `${U}${href}` : url })) });

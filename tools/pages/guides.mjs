@@ -333,7 +333,7 @@ function enPage(g) {
   const c = guideCrumbs({ ...g, short: g.title.split(' | ')[0] });
   const data = { icon: g.icon, crumbs: c, eyebrow: g.byline || 'Women’s health guide', h1: g.h1, tamil: g.tamil, lead: g.lead, waText: g.waText, facts: g.facts, sections: g.sections, faqs: g.faqs, related: g.related, videos: placements['guide/' + g.slug], share: { url: site.url + path, text: g.title.split(' | ')[0] } };
   const page = { path, title: g.title, description: g.description, schemaType: 'MedicalWebPage', crumbs: c, faqs: g.faqs, render: () => servicePage(data) };
-  if (g.image) Object.assign(page, { ogImage: g.image, ogAlt: g.imageAlt });
+  if (g.image) Object.assign(page, { ogImage: g.image, ogAlt: g.imageAlt, cover: g.image });
   if (g.ta) page.alternates = [['en-IN', path], ['ta-IN', `/ta/${g.ta}/`]];
   return page;
 }
