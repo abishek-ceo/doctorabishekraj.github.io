@@ -303,6 +303,7 @@ const en = [
     byline: 'By Dr. Pavithraa Abishek · 27 December 2026',
     h1: 'PCOS Has a New Name: <em>PMOS. What It Means for You</em>',
     tamil: 'பிசிஓஎஸ் இப்போது பிஎம்ஓஎஸ்',
+    image: '/assets/img/pmos-cover.png', imageAlt: 'PCOS is now PMOS: what the new name means for you, by Dr. Pavithraa Abishek',
     lead: 'If you have been told you have PCOS, you may now see it called PMOS: polyendocrine metabolic ovarian syndrome. The new name was announced in May 2026 after a global consensus process. It affects about one in eight women.',
     icon: 'info', service: 'PCOS, irregular periods and hormonal care',
     facts: [
@@ -311,7 +312,7 @@ const en = [
       { icon: 'calendar', title: 'See a doctor', text: 'No period for three months and not pregnant' },
     ],
     sections: [
-      { id: 'why', title: 'Why change the name?', nav: 'Why it changed', html: `<p>“Polycystic ovary syndrome” suggested that the problem was cysts on the ovaries. The small round spots seen on a scan are not true cysts. They are follicles, tiny sacs holding eggs, that have not matured.</p><p>The condition also involves much more than the ovaries. “Polyendocrine” means several hormones are involved, and “metabolic” points to the way the body handles sugar and fat. If you already have a diagnosis, you still have the same condition. You do not need to be tested again just because of the name.</p>` },
+      { id: 'why', title: 'Why change the name?', nav: 'Why it changed', html: `<p><img src="/assets/img/pmos-cover.png" width="1200" height="630" alt="PCOS is now PMOS: what the new name means for you, by Dr. Pavithraa Abishek"></p><p>“Polycystic ovary syndrome” suggested that the problem was cysts on the ovaries. The small round spots seen on a scan are not true cysts. They are follicles, tiny sacs holding eggs, that have not matured.</p><p>The condition also involves much more than the ovaries. “Polyendocrine” means several hormones are involved, and “metabolic” points to the way the body handles sugar and fat. If you already have a diagnosis, you still have the same condition. You do not need to be tested again just because of the name.</p>` },
       { id: 'signs', title: 'What are the signs?', nav: 'Signs', html: list(['Periods that are irregular, far apart or missing', 'Acne, extra hair on the face or body, or thinning hair on the scalp', 'Weight gain or difficulty losing weight', 'Dark, velvety patches on the neck or underarms', 'Difficulty getting pregnant']) + `<p>Women differ widely. You can have it without being overweight.</p>` },
       { id: 'diagnosis', title: 'How is it diagnosed?', nav: 'Diagnosis', html: `<p>In adults, doctors usually look for two of these three:</p>${list(['irregular or absent ovulation, often seen as irregular periods', 'signs of higher male-type hormones, on examination or blood test', 'many follicles on an ultrasound scan, or a raised AMH blood level'])}<p>Other causes, such as thyroid disease or raised prolactin, must be ruled out first. If you have both of the first two, a scan is not needed to make the diagnosis.</p><p>Teenagers are assessed differently. Irregular periods and acne are common in the early years, so both of the first two features are needed, and a scan or AMH test is not used.</p>` },
       { id: 'risks', title: 'Why it matters beyond periods', nav: 'Health risks', html: `<p>PMOS raises the chance of diabetes, high cholesterol and high blood pressure. It is linked with anxiety, low mood and disturbed sleep. When periods stay away for months, the lining of the womb can thicken, which over years raises the risk of cancer of the womb. These risks can be checked and reduced.</p><p>Ask your doctor about a glucose test, cholesterol, blood pressure and how you are sleeping and feeling.</p>` },
@@ -332,6 +333,7 @@ function enPage(g) {
   const c = guideCrumbs({ ...g, short: g.title.split(' | ')[0] });
   const data = { icon: g.icon, crumbs: c, eyebrow: g.byline || 'Women’s health guide', h1: g.h1, tamil: g.tamil, lead: g.lead, waText: g.waText, facts: g.facts, sections: g.sections, faqs: g.faqs, related: g.related, videos: placements['guide/' + g.slug], share: { url: site.url + path, text: g.title.split(' | ')[0] } };
   const page = { path, title: g.title, description: g.description, schemaType: 'MedicalWebPage', crumbs: c, faqs: g.faqs, render: () => servicePage(data) };
+  if (g.image) Object.assign(page, { ogImage: g.image, ogAlt: g.imageAlt });
   if (g.ta) page.alternates = [['en-IN', path], ['ta-IN', `/ta/${g.ta}/`]];
   return page;
 }
