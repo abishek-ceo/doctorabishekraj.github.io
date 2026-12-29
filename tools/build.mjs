@@ -7,14 +7,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { site, services, districts, stats, social, reviews, online, indexNowKey } from './site.mjs';
+import { site, services, districts, stats, social, reviews, online, indexNowKey, say } from './site.mjs';
 import { renderPage, setSprite, usedIcons, stripTags, esc } from './lib.mjs';
 import maternityPages from './pages/maternity.mjs';
 import gynaePages from './pages/gynae.mjs';
 import moreCarePages from './pages/more-care.mjs';
 import addedCarePages from './pages/added-care.mjs';
 import { home, doctor, videos, contact, faq, allFaqs } from './pages/core.mjs';
-import { gallery, privacy, notFound } from './pages/misc.mjs';
+import { gallery, privacy, notFound, abroad } from './pages/misc.mjs';
 import { dueDate, visitReminder } from './pages/tools.mjs';
 import { hub, regionPages, tamilPage } from './pages/regions.mjs';
 import { guidesHub, guidePages, taGuidePages } from './pages/guides.mjs';
@@ -50,7 +50,7 @@ const pages = [
   home, ...maternityPages, ...gynaePages, ...moreCarePages, ...addedCarePages, servicesHub, taServicesHub, hub, ...regionPages, tamilPage, guidesHub, ...guidePages, ...taGuidePages, ...taServicePages, ...(online.enabled ? [onlinePage, taOnlinePage] : []), doctor, videos, contact, faq,
   ...(ordered.length ? [gallery] : []),
   dueDate, visitReminder,
-  privacy, ...(online.enabled ? [termsPage] : []), notFound,
+  abroad, privacy, ...(online.enabled ? [termsPage] : []), notFound,
 ];
 
 const ctx = {
@@ -172,7 +172,7 @@ const facts = [
   `Address: ${addr}`,
   `Doctor: ${D}, ${site.doctor.role}, Academic Topper from ${site.doctor.college}${site.doctor.reg ? `. ${site.doctor.reg.body} registration number ${site.doctor.reg.no} (as supplied by the doctor)` : ''}. Over 40,000 safe deliveries.`,
   `Outpatient clinic hours: ${site.hours.opd}. Emergency care: ${site.hours.emergency}.`,
-  `Phone and WhatsApp: ${site.phone.intl}. Email: ${site.email}`,
+  `${say('Phone and WhatsApp', 'Phone')}: ${site.phone.intl}. Email: ${site.email}`,
   `Languages: Tamil and English. Tamil pages: ${abs('/ta/')}`,
   ...(online.enabled ? [`Online consultation (audio or video call with the gynaecologist): Rs ${online.fee} for up to ${online.minutes} minutes; the time slot is confirmed on WhatsApp based on the doctor's availability. ${abs('/' + online.slug + '/')}`] : []),
   `Reviews: ${reviews.rating} rating from ${reviews.count} Google reviews (as shown on the hospital's Google Business Profile, November 2026). See them at ${reviews.view}`,

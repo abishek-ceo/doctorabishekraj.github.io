@@ -1,7 +1,7 @@
 // Pages for women who live outside Erode: a Tamil Nadu hub, one page per nearby town, and a Tamil-language page.
 // Honest by design: we have ONE hospital (Erode Fort). These pages tell a woman from another town how far we are, how to get here
 // and how to plan a visit. They must not claim a branch or a clinic anywhere else.
-import { site, services, districts, areas, online, onlineSlotTa, reviews } from '../site.mjs';
+import { site, services, districts, areas, online, onlineSlotTa, reviews, say } from '../site.mjs';
 import { mapCard } from './core.mjs';
 import { icon, crumbs, faqBlock, ctaBand, btnWA, btnCall, btnReview, servicePage, hubUrl, regionUrl, slugUrl, doctorUrl, tel } from '../lib.mjs';
 
@@ -16,7 +16,7 @@ const warn = `<div class="callout warn"><h3>Pregnant and far from home? Know whe
 const visitPlan = (tips) => `<p>A few things make a longer journey easier:</p>
 <ul class="checks">
 ${tips.map((t) => `<li>${t}</li>`).join('\n')}
-<li><b>Book first.</b> Message us on WhatsApp or call ${P} so your visit is confirmed. Clinic hours are ${site.hours.opd}.</li>
+<li><b>Book first.</b> ${say('Message us on WhatsApp or call', 'Call')} ${P} so your visit is confirmed. Clinic hours are ${site.hours.opd}.</li>
 <li><b>Bring your papers.</b> Earlier scan and lab reports, prescriptions, a list of your medicines and your antenatal card if you are pregnant.</li>
 <li><b>Ask about your schedule.</b> If you are pregnant, ask the doctor at your first visit how often to come, and when it is wise to stay closer to the hospital near your due date.</li>
 </ul>${warn}`;
@@ -28,13 +28,13 @@ const town = {
     day: ['Take an early train or bus so you reach Erode Fort before the morning clinic is busy.', 'Erode Junction to Erode Fort is a short auto or taxi ride; the hospital is near the bus stand.', 'Check the last train or bus back to Salem before you set out, and keep a little time in hand.'],
     route: `Salem Junction and Erode Junction are on the same railway line, about 60 km apart, with trains through the day. By road, the Salem–Erode highway (through Sankari) is the usual route.`,
     tips: ['<b>Travel by train if you can.</b> It is steadier than the road, and Erode Fort is a short auto or taxi ride from Erode Junction.'],
-    faq: ['Can I come from Salem for a pregnancy check-up and go back the same day?', `Yes, many women plan a return trip in a day. Message us first so your time is fixed, and allow for the journey each way (about 1 to 1½ hours by road). Your doctor will tell you how often to visit.`],
+    faq: ['Can I come from Salem for a pregnancy check-up and go back the same day?', `Yes, many women plan a return trip in a day. ${say('Message', 'Call')} us first so your time is fixed, and allow for the journey each way (about 1 to 1½ hours by road). Your doctor will tell you how often to visit.`],
   },
   tiruppur: {
     why: 'Tiruppur sits on the Coimbatore–Erode railway line, which makes Erode an easy trip for families who work long or shift hours. Many visits fit between shifts if you plan the day.',
     day: ['Pick a train or bus that reaches Erode comfortably before your appointment.', 'The hospital is near the Erode bus stand at Erode Fort, so you can walk or take an auto from the stand.', 'If your work is in shifts, tell us when you are free and we will help you choose a time.'],
     route: `Tiruppur is on the Coimbatore–Erode railway line, so trains run between Tiruppur and Erode Junction. Buses and cars also take about an hour or a little more.`,
-    tips: ['<b>If you work in shifts,</b> message us on WhatsApp and we will help you find a time that fits your day.'],
+    tips: [say('<b>If you work in shifts,</b> message us on WhatsApp and we will help you find a time that fits your day.', '<b>If you work in shifts,</b> call us and we will help you find a time that fits your day.')],
     faq: ['Is there a way to reach Erode from Tiruppur without driving?', 'Yes. Trains and buses link Tiruppur and Erode. Check the timetable on the day you travel, as timings change.'],
   },
   namakkal: {
@@ -129,7 +129,7 @@ const hubFaqs = [
   ['Which hospital can women across Tamil Nadu visit for pregnancy and gynaecology care outside the big cities?', `${site.name} at Erode Fort is a women’s health and maternity hospital led by ${site.doctor.name}, an Academic Topper from ${site.doctor.college} with over 40,000 safe deliveries. When you choose any hospital, look at the doctor’s qualifications and experience, whether emergency and delivery care is available at all hours, and whether costs are explained clearly. You are welcome to visit and meet us before you decide.`],
   ['Does Abishek Hospital have branches in Chennai, Coimbatore or other cities?', 'No. We have one hospital, at Erode Fort. Women travel to us from nearby towns such as Salem, Tiruppur, Namakkal, Karur, Coimbatore and Gobichettipalayam, and we are glad to help you plan the journey.'],
   ['Is painless (epidural) delivery available?', `Yes. We support normal delivery and offer epidural (painless) labour, with over 2,500 epidural deliveries. <a href="${slugUrl('normal-painless-delivery-erode')}">Read about normal and painless delivery</a>.`],
-  ['I live far away. Can I book before I travel?', `Yes, and we suggest it. Message us on WhatsApp or call ${P} so your time is confirmed. Clinic hours are ${site.hours.opd}.`],
+  ['I live far away. Can I book before I travel?', `Yes, and we suggest it. ${say('Message us on WhatsApp or call', 'Call')} ${P} so your time is confirmed. Clinic hours are ${site.hours.opd}.`],
   ['Do you treat PCOS, irregular periods and fertility problems?', `Yes. See <a href="${slugUrl('pcos-treatment-erode')}">PCOS treatment</a>, <a href="${slugUrl('gynecologist-erode')}">gynaecology and lady doctor care</a> and <a href="${slugUrl('infertility-treatment-erode')}">fertility and IUI treatment</a>.`],
   ['Is the hospital open at night?', `Emergency care is available ${site.hours.emergency}. Call ${P} at any hour. In a life-threatening emergency dial 108 or 112 for an ambulance.`],
   ['How do I get to the hospital from Erode railway station or the bus stand?', `The hospital is at ${addr}, close to the bus stand. From Erode Junction it is a short auto or taxi ride. Use <a href="${site.maps.directions}" target="_blank" rel="noopener">Get directions</a> for the route from where you are.`],
@@ -163,7 +163,7 @@ const hubData = {
 <h3>By bus or car</h3>
 <p>The hospital is at ${site.address.line1}, ${site.address.area}, close to the bus stand. Buses connect Erode with the surrounding towns. Use the map link below for the route from where you are.</p>
 <p><a class="btn btn-outline" href="${site.maps.directions}" target="_blank" rel="noopener">${icon('navigation')} Get directions</a></p>` },
-    { id: 'care', title: 'Women’s health care we offer', nav: 'Our care', html: `${svcLinks}<p>Looking for something specific? Choose a service above, or message us and we will point you to the right doctor visit.</p>` },
+    { id: 'care', title: 'Women’s health care we offer', nav: 'Our care', html: `${svcLinks}<p>Looking for something specific? Choose a service above, or ${say('message', 'call')} us and we will point you to the right doctor visit.</p>` },
     { id: 'plan', title: 'Planning a visit from another town', nav: 'Plan your visit', html: visitPlan([]) },
   ],
   faqs: hubFaqs,
@@ -195,7 +195,7 @@ const taServices = [
 ];
 const taFaqs = [
   ['அபிஷேக் மருத்துவமனை எங்கே உள்ளது?', `எண்.18, பேருந்து நிலையம் அருகில், பாரதி தெரு, ஈரோடு கோட்டை, ஈரோடு – ${site.address.pin}. <a href="${site.maps.directions}" target="_blank" rel="noopener">வழி காட்டும் வரைபடம்</a>.`],
-  ['முன்பதிவு செய்ய வேண்டுமா?', `வாட்ஸ்அப் மூலம் அல்லது ${P} என்ற எண்ணில் அழைத்து முன்பதிவு செய்யலாம். புறநோயாளிகள் நேரத்தில் நேரடியாகவும் வரலாம்.`],
+  ['முன்பதிவு செய்ய வேண்டுமா?', `${say('வாட்ஸ்அப் மூலம் அல்லது ', '')}${P} என்ற எண்ணில் அழைத்து முன்பதிவு செய்யலாம். புறநோயாளிகள் நேரத்தில் நேரடியாகவும் வரலாம்.`],
   ['வலியில்லா பிரசவம் (எபிடியூரல்) வசதி உள்ளதா?', 'ஆம். சுகப்பிரசவத்துடன் எபிடியூரல் முறையில் வலியில்லா பிரசவ வசதி உள்ளது. 2,500-க்கும் மேற்பட்ட எபிடியூரல் பிரசவங்கள் நடத்தப்பட்டுள்ளன.'],
   ['மாதவிடாய் ஒழுங்கற்று இருந்தால் எந்த மருத்துவரைப் பார்க்க வேண்டும்?', `மகளிர் நல மருத்துவரைப் (மகப்பேறு மருத்துவர்) பார்க்க வேண்டும். ஒழுங்கற்ற, அதிகமான, வலியுடன் கூடிய அல்லது நின்றுபோன மாதவிடாய்க்குப் பரிசோதனை அவசியம். <a href="${slugUrl('pcos-treatment-erode')}">பிசிஓஎஸ் சிகிச்சை பற்றி (ஆங்கிலத்தில்)</a>.`],
   ['இரவில் அவசர சிகிச்சை கிடைக்குமா?', `ஆம். 24 மணி நேரமும், வாரத்தின் ஏழு நாட்களும் அவசர சிகிச்சை உண்டு. ${P} என்ற எண்ணில் அழைக்கவும். உயிருக்கு ஆபத்தான நிலையில் 108 அல்லது 112-ஐ அழைக்கவும்.`],
@@ -216,7 +216,7 @@ export const tamilPage = {
 <span class="eyebrow">${icon('languages')} <span lang="ta">தமிழில்</span></span>
 <h1 lang="ta">ஈரோடு <em>சிறந்த மகளிர் &amp; மகப்பேறு</em> மருத்துவமனை</h1>
 <p class="lead" lang="ta">ஈரோடு கோட்டையில் உள்ள அபிஷேக் மருத்துவமனை, டாக்டர் ஜெயந்தி பிரபாகரன் தலைமையில் இயங்கும் மகளிர் நலம் மற்றும் மகப்பேறு மருத்துவமனை. கர்ப்பகால பராமரிப்பு, சுகப்பிரசவம், வலியில்லா பிரசவம், பிசிஓஎஸ், குழந்தையின்மை சிகிச்சை மற்றும் லேப்ராஸ்கோபி அறுவை சிகிச்சை இங்கு கிடைக்கின்றன. 24 மணி நேர அவசர சிகிச்சை உண்டு.</p>
-<div class="btn-row">${online.enabled ? `<a class="btn btn-primary" href="/ta/${online.slug}/" lang="ta">${icon('video')} ஆன்லைன் ஆலோசனை</a>${btnWA(taWa, 'வாட்ஸ்அப்பில் முன்பதிவு')}` : btnWA(taWa, 'வாட்ஸ்அப்பில் முன்பதிவு', 'btn btn-primary')}${btnCall(`அழைக்க ${P}`, 'btn btn-outline')}</div>
+<div class="btn-row">${online.enabled ? `<a class="btn btn-primary" href="/ta/${online.slug}/" lang="ta">${icon('video')} ஆன்லைன் ஆலோசனை</a>${btnWA(taWa, 'வாட்ஸ்அப்பில் முன்பதிவு')}` : btnWA(taWa, 'வாட்ஸ்அப்பில் முன்பதிவு', 'btn btn-primary')}${btnCall(`அழைக்க ${P}`, say('btn btn-outline', 'btn btn-primary'))}</div>
 </div></section>
 
 ${online.enabled ? `<section class="section section-soft"><div class="wrap split two">
@@ -272,5 +272,5 @@ ${online.enabled ? `<section class="section section-soft"><div class="wrap split
 <section class="section section-soft"><div class="wrap">
 <div class="sec-head"><h2 lang="ta">அடிக்கடி கேட்கப்படும் கேள்விகள்</h2></div>
 ${faqBlock(taFaqs)}</div></section>
-${ctaBand('முன்பதிவுக்கு எங்களைத் தொடர்பு கொள்ளுங்கள்', `வாட்ஸ்அப் செய்யுங்கள் அல்லது ${P} என்ற எண்ணில் அழைக்கவும். அவசர சிகிச்சை 24 மணி நேரமும் உண்டு.`, taWa)}`,
+${ctaBand('முன்பதிவுக்கு எங்களைத் தொடர்பு கொள்ளுங்கள்', `${say('வாட்ஸ்அப் செய்யுங்கள் அல்லது ', '')}${P} என்ற எண்ணில் அழைக்கவும். அவசர சிகிச்சை 24 மணி நேரமும் உண்டு.`, taWa)}`,
 };

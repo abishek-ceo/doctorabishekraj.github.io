@@ -93,7 +93,8 @@
         : left === 1 ? 'Your due date is tomorrow.'
         : left === 0 ? 'Your due date is today. If labour has not started, please call us.'
         : 'Your due date was ' + plural(-left, 'day') + ' ago. Please contact your doctor.';
-      $('[data-wa-btn]', dueRes).href = 'https://wa.me/' + WA + '?text=' + enc('Hello Abishek Hospital, I would like to book an antenatal visit. My estimated due date is ' + longDate(edd) + '.');
+      var waBook = $('[data-wa-btn]', dueRes);   // absent while WhatsApp is switched off (WHATSAPP_ENABLED in tools/site.mjs)
+      if (waBook) waBook.href = 'https://wa.me/' + WA + '?text=' + enc('Hello Abishek Hospital, I would like to book an antenatal visit. My estimated due date is ' + longDate(edd) + '.');
       dueEvent = {
         allDay: true, start: ymd(edd).replace(/-/g, ''), end: ymd(addDays(edd, 1)).replace(/-/g, ''),
         title: 'Estimated due date', place: PLACE,

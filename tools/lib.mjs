@@ -1,5 +1,5 @@
 // Shared layout, components and structured data for the static page builder.
-import { site, social, services, areas, districts, tamil, featuredVideo, reviews, verification, online } from './site.mjs';
+import { site, social, services, areas, districts, tamil, featuredVideo, reviews, verification, online, say, WHATSAPP_ENABLED } from './site.mjs';
 import { createHash } from 'node:crypto';
 import { videoById, placements } from './videos.mjs';
 
@@ -49,8 +49,8 @@ export const doctorUrl = slugUrl(site.doctor.slug);
 export const hubUrl = '/womens-hospital-tamil-nadu/';
 export const regionUrl = (slug) => `${hubUrl}${slug}/`;
 
-export const btnWA = (text = 'Hello Abishek Hospital, I would like to book an appointment.', label = 'Book on WhatsApp', cls = 'btn btn-wa') =>
-  `<a class="${cls}" href="${wa(text)}" target="_blank" rel="noopener">${icon('whatsapp')} ${label}</a>`;
+export const btnWA = (text = 'Hello Abishek Hospital, I would like to book an appointment.', label = 'Book on WhatsApp', cls = 'btn btn-wa') => (!WHATSAPP_ENABLED ? '' :
+  `<a class="${cls}" href="${wa(text)}" target="_blank" rel="noopener">${icon('whatsapp')} ${label}</a>`);
 /* "Share on WhatsApp": a plain link (no script, nothing loads from WhatsApp until it is tapped) that pre-fills the guide's address */
 export const shareRow = (url, text, lead, label) =>
   `<div class="section share-section"><div class="wrap"><div class="share-row"><p>${lead}</p><a class="btn btn-outline btn-sm" href="https://wa.me/?text=${encodeURIComponent(`${text} ${url}`)}" target="_blank" rel="noopener">${icon('whatsapp')} ${label}</a></div></div></div>`;
@@ -69,7 +69,7 @@ export const ratingLine = (cls = '') =>
 export const socialList = (cls = '') =>
   `<ul class="social${cls ? ' ' + cls : ''}">` +
   social.map((s) => `<li><a href="${s.url}" target="_blank" rel="noopener" aria-label="${s.label} – ${s.handle}">${icon(s.id)}</a></li>`).join('') +
-  `<li><a href="${wa('Hello Abishek Hospital')}" target="_blank" rel="noopener" aria-label="WhatsApp – ${site.phone.display}">${icon('whatsapp')}</a></li></ul>`;
+  say(`<li><a href="${wa('Hello Abishek Hospital')}" target="_blank" rel="noopener" aria-label="WhatsApp – ${site.phone.display}">${icon('whatsapp')}</a></li>`, '') + `</ul>`;
 
 export const crumbs = (items) =>
   `<nav aria-label="Breadcrumb"><ol class="crumbs">` +
@@ -85,7 +85,7 @@ export const serviceCards = (list, withBlurb = true) =>
     `<a class="card" href="${s.href || slugUrl(s.slug)}"><span class="ico">${icon(s.icon)}</span><h3>${s.short}</h3>` +
     (withBlurb ? `<p>${s.blurb}</p>` : '') + `<span class="link-arrow">Learn more ${icon('arrow')}</span></a>`).join('') + `</div>`;
 
-export const ctaBand = (title = 'Book a consultation with Dr. Jayanthi Prabakaran', text = 'Message us on WhatsApp, call, or walk in during clinic hours. Emergency care is available 24/7.', waText) =>
+export const ctaBand = (title = 'Book a consultation with Dr. Jayanthi Prabakaran', text = say('Message us on WhatsApp, call, or walk in during clinic hours. Emergency care is available 24/7.', 'Call us, or walk in during clinic hours. Emergency care is available 24/7.'), waText) =>
   `<section class="cta"><div class="wrap"><div class="box"><div><h2>${title}</h2><p>${text}</p></div>` +
   `<div class="btn-row">${btnWA(waText, 'WhatsApp us', 'btn btn-wa')}${btnCall(undefined, 'btn btn-light')}</div></div></div></section>`;
 
@@ -255,7 +255,7 @@ function header(page, ctx) {
   return `<a class="skip" href="#main">Skip to content</a>
 <header class="header"><div class="wrap">${brandHtml(true)}
 <nav class="nav" aria-label="Main"><ul>${items}</ul></nav>
-<div class="header-cta">${page.focus ? `<a class="btn btn-wa btn-sm" href="${page.focus.href}">${icon('video')} ${page.focus.label}</a>` : `<a class="btn btn-outline btn-sm" href="${tel}" aria-label="Call ${site.phone.display}">${icon('phone')}<span class="call-text">${site.phone.display}</span></a>${btnWA(undefined, 'Book appointment', 'btn btn-wa btn-sm')}`}</div>
+<div class="header-cta">${page.focus ? `<a class="btn btn-wa btn-sm" href="${page.focus.href}">${icon('video')} ${page.focus.label}</a>` : say(`<a class="btn btn-outline btn-sm" href="${tel}" aria-label="Call ${site.phone.display}">${icon('phone')}<span class="call-text">${site.phone.display}</span></a>${btnWA(undefined, 'Book appointment', 'btn btn-wa btn-sm')}`, `<a class="btn btn-primary btn-sm" href="${tel}" aria-label="Call ${site.phone.display}">${icon('phone')}<span>${site.phone.display}</span></a>`)}</div>
 <a class="lang-btn" href="${sw.href}" ${sw.attrs}>${sw.label}</a>
 <button class="menu-btn open-menu" type="button" data-open-menu aria-expanded="false" aria-controls="drawer" aria-label="Open menu">${icon('menu')}</button>
 </div></header>
@@ -330,7 +330,7 @@ export function servicePage(s) {
 <h1>${s.h1}</h1>
 <span class="tamil-line" lang="ta">${s.tamil}</span>
 <p class="lead">${s.lead}</p>
-${s.heroHtml !== undefined ? s.heroHtml : `<div class="btn-row">${btnWA(s.waText)}${btnCall(undefined, 'btn btn-outline')}</div>`}
+${s.heroHtml !== undefined ? s.heroHtml : `<div class="btn-row">${btnWA(s.waText)}${btnCall(undefined, say('btn btn-outline', 'btn btn-primary'))}</div>`}
 ${s.toc === false ? '' : `<ul class="toc" aria-label="On this page">${toc}</ul>`}</div>
 ${s.aside !== undefined ? s.aside : `<aside class="facts" aria-label="At a glance"><h2>At a glance</h2><ul>${s.facts.map((f) => `<li>${icon(f.icon)}<span><b>${f.title}</b> <small>${f.text}</small></span></li>`).join('')}</ul></aside>`}
 </div></section>
