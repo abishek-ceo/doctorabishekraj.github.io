@@ -99,6 +99,10 @@
   "h": "a1664616",
   "d": "2026-12-29"
  },
+ "/ta/discharge-during-pregnancy/": {
+  "h": "554f58d6",
+  "d": "2026-12-29"
+ },
  "/ta/early-pregnancy-symptoms/": {
   "h": "63195d26",
   "d": "2026-12-29"
@@ -179,8 +183,16 @@
   "h": "223e7250",
   "d": "2026-12-29"
  },
+ "/ta/spotting-between-periods/": {
+  "h": "d20505f3",
+  "d": "2026-12-29"
+ },
  "/ta/sugar-in-pregnancy/": {
   "h": "53bb6568",
+  "d": "2026-12-29"
+ },
+ "/ta/trying-for-second-baby/": {
+  "h": "20422d66",
   "d": "2026-12-29"
  },
  "/ta/white-discharge/": {
@@ -204,7 +216,7 @@
   "d": "2026-12-29"
  },
  "/women-health-guides/": {
-  "h": "fda0f9a0",
+  "h": "54621ae4",
   "d": "2026-12-29"
  },
  "/women-health-guides/anaemia-in-pregnancy/": {
@@ -213,6 +225,10 @@
  },
  "/women-health-guides/care-after-delivery/": {
   "h": "cbe6b648",
+  "d": "2026-12-29"
+ },
+ "/women-health-guides/discharge-during-pregnancy/": {
+  "h": "91f4711e",
   "d": "2026-12-29"
  },
  "/women-health-guides/early-pregnancy-symptoms/": {
@@ -247,8 +263,16 @@
   "h": "952a8319",
   "d": "2026-12-29"
  },
+ "/women-health-guides/spotting-between-periods/": {
+  "h": "923d7fc6",
+  "d": "2026-12-29"
+ },
  "/women-health-guides/sugar-in-pregnancy/": {
   "h": "64f0cc2a",
+  "d": "2026-12-29"
+ },
+ "/women-health-guides/trying-for-second-baby/": {
+  "h": "230ec1b9",
   "d": "2026-12-29"
  },
  "/women-health-guides/white-discharge/": {
