@@ -1237,7 +1237,7 @@ export default ({ site, P, care, list, urgent, taList }) => {
     waText: 'Hello Abishek Hospital, I would like advice about family planning.',
   },
   {
-    publish: '2027-09-28', slug: 'hysterectomy-questions', ta: 'hysterectomy-questions', icon: 'scissors', service: 'heavy bleeding, fibroids and keyhole surgery',
+    publish: '2026-12-29', slug: 'hysterectomy-questions', ta: 'hysterectomy-questions', icon: 'scissors', service: 'heavy bleeding, fibroids and keyhole surgery',
     title: 'Womb Removal: Questions to Ask First | Abishek Hospital',
     description: 'When a hysterectomy is advised, what else can be tried, the types of operation, the ovaries, recovery and questions to ask.',
     h1: 'Removing the Womb: <em>Know Your Choices</em>', tamil: 'கருப்பை அகற்றும் அறுவை சிகிச்சை',
@@ -2507,7 +2507,7 @@ export default ({ site, P, care, list, urgent, taList }) => {
     ],
   },
   {
-    publish: '2027-09-28', slug: 'hysterectomy-questions', en: 'hysterectomy-questions',
+    publish: '2026-12-29', slug: 'hysterectomy-questions', en: 'hysterectomy-questions',
     title: 'கருப்பை அகற்றும் முன் கேட்க வேண்டியவை | அபிஷேக்',
     description: 'கருப்பை அகற்றும் அறுவை எப்போது பரிந்துரைக்கப்படுகிறது, முதலில் என்ன முயற்சிக்கலாம், அறுவை வகைகள், சினைப்பைகள், தேறுதல், கேள்விகள்.',
     crumb: 'கருப்பை அகற்றும் அறுவை',
