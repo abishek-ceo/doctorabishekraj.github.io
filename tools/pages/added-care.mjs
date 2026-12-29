@@ -4,7 +4,7 @@
 // The scan page must keep the PC-PNDT line: sex determination is never done or disclosed.
 // Tamil twins live in ta-services.mjs (the Tamil text needs a native-speaker proofread).
 import { makeServicePage } from '../lib.mjs';
-import { site } from '../site.mjs';
+import { site, say } from '../site.mjs';
 
 const P = site.phone.display;
 const emergency = '<p>Emergency care is available 24 hours a day. In a life-threatening emergency, dial 108 or 112 for an ambulance.</p>';
@@ -58,7 +58,7 @@ ${general}` },
     ['Is a scan safe in pregnancy?', 'Ultrasound uses sound waves and no X-ray radiation. It is considered safe when it is done for a medical reason, as your doctor advises.'],
     ['How many scans will I need?', 'It differs from one pregnancy to another. Your doctor plans them for you, and may advise more if anything needs watching.'],
     ['Can you tell me if it is a boy or a girl?', 'No. It is illegal in India to find out or tell the sex of a baby before birth, and we never do it.'],
-    ['How do I book a scan?', `Message us on WhatsApp or call ${P}. Clinic hours are ${site.hours.opd}.`],
+    ['How do I book a scan?', `${say('Message us on WhatsApp or call', 'Call')} ${P}. Clinic hours are ${site.hours.opd}.`],
   ],
   related: ['maternity-hospital-erode', 'high-risk-pregnancy-erode', 'normal-painless-delivery-erode', 'caesarean-delivery-erode'],
 });
@@ -114,7 +114,7 @@ const screening = makeServicePage({
   facts: baseFacts('Screening and check-ups', 'shield'),
   sections: [
     { id: 'package', title: 'Health check-up package', nav: 'Package', html: `
-<p>We offer a check-up package for women. Call or WhatsApp ${P} to ask what it includes, what it costs and whether you should come fasting.</p>` },
+<p>We offer a check-up package for women. ${say('Call or WhatsApp', 'Call')} ${P} to ask what it includes, what it costs and whether you should come fasting.</p>` },
     { id: 'cervix', title: 'Pap smear, HPV vaccine and colposcopy', nav: 'Cervix', html: `
 <ul class="checks">
 <li><b>Pap smear.</b> A small brush takes cells from the mouth of the womb (cervix) to look for changes. It takes a few minutes. Screening is usually advised from about age 30, or earlier if your doctor advises.</li>
@@ -134,7 +134,7 @@ ${general}` },
     ['I feel well. Do I still need a check?', 'Yes. High blood pressure, high sugar and early changes in the cervix often cause no symptoms.'],
     ['Is a Pap smear painful?', 'It is quick. Most women feel some pressure or mild discomfort rather than pain.'],
     ['Does an abnormal result mean I have cancer?', 'Usually not. It means some cells need a closer look or a repeat test.'],
-    ['How do I book?', `Message us on WhatsApp or call ${P}. Clinic hours are ${site.hours.opd}.`],
+    ['How do I book?', `${say('Message us on WhatsApp or call', 'Call')} ${P}. Clinic hours are ${site.hours.opd}.`],
   ],
   related: ['gynecologist-erode', 'family-planning-erode', 'fibroids-ovarian-cyst-treatment-erode', 'maternity-hospital-erode'],
 });

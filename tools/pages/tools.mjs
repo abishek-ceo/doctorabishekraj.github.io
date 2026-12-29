@@ -1,7 +1,7 @@
 // Patient tools: a pregnancy due-date calculator (indexed) and an "add my next visit to my calendar" page (not indexed).
 // Both run entirely in the visitor's browser (assets/js/tools.js): nothing typed in is sent to us or stored.
-import { site } from '../site.mjs';
-import { icon, esc, crumbs, faqBlock, ctaBand, wa, slugUrl, doctorUrl } from '../lib.mjs';
+import { site, say } from '../site.mjs';
+import { icon, esc, crumbs, faqBlock, ctaBand, wa, slugUrl, doctorUrl, btnCall } from '../lib.mjs';
 
 const P = site.phone.display;
 const place = `${site.name}, ${site.address.line1}, ${site.address.area}, ${site.address.city} ${site.address.pin}`;
@@ -47,13 +47,13 @@ export const dueDate = {
 <progress data-progress max="280" value="0" aria-label="How far your pregnancy has progressed"></progress>
 <p class="result-line" data-togo></p>
 <div class="btn-row">
-<a class="btn btn-wa" data-wa-btn href="${wa(bookMsg)}" target="_blank" rel="noopener">${icon('whatsapp')} Book a visit on WhatsApp</a>
+${say(`<a class="btn btn-wa" data-wa-btn href="${wa(bookMsg)}" target="_blank" rel="noopener">${icon('whatsapp')} Book a visit on WhatsApp</a>`, btnCall('Call to book a visit', 'btn btn-primary'))}
 <a class="btn btn-outline" data-gcal href="#" target="_blank" rel="noopener">${icon('calendar')} Google Calendar</a>
 <button class="btn btn-outline" type="button" data-ics>${icon('calendar')} Other calendars (.ics)</button>
 </div>
 <p class="note">This is an estimate. Only a few babies are born exactly on the due date, and your doctor may adjust it after your first scan.</p>
 </div>
-<noscript><div class="callout"><p>This calculator needs JavaScript. Please <a href="${wa(bookMsg)}">WhatsApp us</a> or call ${P}, and we will work out your due date.</p></div></noscript>
+<noscript><div class="callout"><p>This calculator needs JavaScript. Please ${say(`<a href="${wa(bookMsg)}">WhatsApp us</a> or call`, 'call')} ${P}, and we will work out your due date.</p></div></noscript>
 </div></div></div>
 
 <section class="section section-soft"><div class="wrap"><div class="prose">
@@ -110,5 +110,5 @@ export const visitReminder = {
 </div>
 <noscript><div class="callout"><p>This page needs JavaScript. To save your visit date, please note it down or call ${P}.</p></div></noscript>
 </div></div></div>
-${ctaBand('Need to change your visit?', 'Message us on WhatsApp or call, and we will find a new time for you.')}`,
+${ctaBand('Need to change your visit?', say('Message us on WhatsApp or call, and we will find a new time for you.', 'Call us, and we will find a new time for you.'))}`,
 };

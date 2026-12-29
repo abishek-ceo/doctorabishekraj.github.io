@@ -1,5 +1,5 @@
 // Home, doctor, videos, contact and FAQ pages.
-import { site, social, stats, services, areas, districts, tamil, reviews, online } from '../site.mjs';
+import { site, social, stats, services, areas, districts, tamil, reviews, online, say, WHATSAPP_ENABLED } from '../site.mjs';
 import { icon, esc, ratingLine, btnWA, btnCall, btnDir, btnReview, socialList, faqBlock, serviceCards, ctaBand, crumbs, wa, tel, doctorUrl, slugUrl, videoCard, videoTile, videoSection, statusLine, hubUrl, regionUrl } from '../lib.mjs';
 import { videoList, videoGroups, placements } from '../videos.mjs';
 
@@ -44,7 +44,7 @@ export const mapCard = (lang) => {
 
 const infoList = () => `<ul class="info-list">
 <li><span class="ico">${icon('pin')}</span><div><b>Address</b> <span>${site.address.line1},<br>${site.address.area}, ${site.address.city} – ${site.address.pin}, ${site.address.state}</span><br><a href="${site.maps.directions}" target="_blank" rel="noopener">Get directions on Google Maps</a></div></li>
-<li><span class="ico">${icon('phone')}</span><div><b>Phone &amp; WhatsApp</b> <a href="${tel}">${site.phone.intl}</a></div></li>
+<li><span class="ico">${icon('phone')}</span><div><b>${say('Phone &amp; WhatsApp', 'Phone')}</b> <a href="${tel}">${site.phone.intl}</a></div></li>
 <li><span class="ico">${icon('mail')}</span><div><b>Email</b> <a href="mailto:${site.email}">${site.email}</a></div></li>
 <li><span class="ico">${icon('clock')}</span><div><b>Clinic hours</b> <span>${site.hours.opd}</span><br><span><b style="display:inline">Emergency care:</b> ${site.hours.emergency}</span></div></li>
 </ul>`;
@@ -53,7 +53,7 @@ const socialCards = (fb = social[2]) => `<div class="soc-cards">
 <a class="soc-card" href="${YT}" target="_blank" rel="noopener"><span class="ico ico-yt">${icon('youtube')}</span><span><b>YouTube</b><small>${social[0].handle}<br>New health videos in Tamil, daily</small></span></a>
 <a class="soc-card" href="${IG}" target="_blank" rel="noopener"><span class="ico ico-ig">${icon('instagram')}</span><span><b>Instagram</b><small>@${social[1].handle}<br>Reels, tips and updates</small></span></a>
 <a class="soc-card" href="${fb.url}" target="_blank" rel="noopener"><span class="ico ico-fb">${icon('facebook')}</span><span><b>Facebook</b><small>${fb.handle}<br>Health education and news</small></span></a>
-<a class="soc-card" href="${wa('Hello Abishek Hospital')}" target="_blank" rel="noopener"><span class="ico ico-wa">${icon('whatsapp')}</span><span><b>WhatsApp</b><small>${site.phone.intl}<br>Book or ask a question</small></span></a>
+${say(`<a class="soc-card" href="${wa('Hello Abishek Hospital')}" target="_blank" rel="noopener"><span class="ico ico-wa">${icon('whatsapp')}</span><span><b>WhatsApp</b><small>${site.phone.intl}<br>Book or ask a question</small></span></a>`, '')}
 </div>`;
 
 const statsBand = () => `<div class="stats">${stats.map((s) => `<div class="stat"><b>${s.n}</b><span>${s.label}</span></div>`).join('')}</div>`;
@@ -62,7 +62,7 @@ const statsBand = () => `<div class="stats">${stats.map((s) => `<div class="stat
 const homeFaqs = [
   ['Where is Abishek Hospital in Erode?', `We are at ${site.address.line1}, ${site.address.area}, ${site.address.city} – ${site.address.pin}. <a href="/contact/">See the map and directions</a>.`],
   ['What are your clinic timings?', `${site.hours.opd}. Emergency care is available ${site.hours.emergency}.`],
-  ['Do I need an appointment?', `You can book on WhatsApp or by phone at ${P}, or walk in during clinic hours.`],
+  ['Do I need an appointment?', `You can book ${say('on WhatsApp or ', '')}by phone at ${P}, or walk in during clinic hours.`],
   ...(!online.enabled ? [] : [['Can I consult the doctor online?', `Yes. ${D} sees women by audio or video call. The fee is ₹${online.fee} for up to ${online.minutes} minutes, and we give you a slot based on the doctor’s availability. <a href="${slugUrl(online.slug)}">See how online consultation works</a>.`]]),
   ['Who is the doctor?', `${D}, Consultant Obstetrician & Gynaecologist, is an Academic Topper from Coimbatore Medical College, with over 40,000 safe deliveries. <a href="${doctorUrl}">Know more about Dr. Jayanthi Prabakaran</a>.`],
   ['Which services do you offer?', 'Pregnancy and delivery care, normal and painless (epidural) delivery, caesarean delivery, high-risk pregnancy care, postnatal care, gynaecology and lady doctor consultations, fibroid and ovarian cyst treatment, PCOS and PCOD treatment, fertility and IUI treatment, laparoscopic (keyhole) surgery, menopause care and family planning.'],
@@ -95,7 +95,7 @@ ${statusLine('rise')}
 <h1 class="rise d1">Gynecologist &amp; Maternity Hospital in <em>Erode</em></h1>
 <span class="tamil-line rise d1" lang="ta">${tamil.hero}</span>
 <p class="lead rise d2">Trusted care for every woman, at every stage. Led by ${D}, Academic Topper from Coimbatore Medical College, with over 40,000 safe deliveries, and honest, upfront pricing.</p>
-<div class="btn-row rise d3">${online.enabled ? `<a class="btn btn-primary" href="${slugUrl(online.slug)}">${icon('video')} Online consultation</a>${btnWA()}${btnCall(undefined, 'btn btn-outline')}` : `${btnWA(undefined, undefined, 'btn btn-primary')}${btnCall(undefined, 'btn btn-outline')}`}</div>
+<div class="btn-row rise d3">${online.enabled ? `<a class="btn btn-primary" href="${slugUrl(online.slug)}">${icon('video')} Online consultation</a>${btnWA()}${btnCall(undefined, say('btn btn-outline', 'btn btn-primary'))}` : `${btnWA(undefined, undefined, 'btn btn-primary')}${btnCall(undefined, say('btn btn-outline', 'btn btn-primary'))}`}</div>
 ${ratingLine('rise d3')}
 <div class="trust rise d3">${[[stats[0].n, 'Safe deliveries'], [stats[1].n, 'Painless deliveries'], [stats[3].n, 'Keyhole surgeries']].map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>
 </div>
@@ -105,9 +105,10 @@ ${ratingLine('rise d3')}
 </div></div></section>
 
 <div class="wrap"><div class="quick">
-<a href="${wa('Hello Abishek Hospital, I would like to book an appointment.')}" target="_blank" rel="noopener"><span class="ico wa">${icon('whatsapp')}</span><span>Book on WhatsApp<small>Quick reply</small></span></a>
+${say(`<a href="${wa('Hello Abishek Hospital, I would like to book an appointment.')}" target="_blank" rel="noopener"><span class="ico wa">${icon('whatsapp')}</span><span>Book on WhatsApp<small>Quick reply</small></span></a>`, '')}
 <a href="${tel}"><span class="ico">${icon('phone')}</span><span>Call ${P}<small>${site.hours.opd.split(',')[0]}</small></span></a>
-<a href="${site.maps.directions}" target="_blank" rel="noopener"><span class="ico">${icon('navigation')}</span><span>Get directions<small>Erode Fort, near bus stand</small></span></a>
+${say('', `<a href="/services/"><span class="ico">${icon('hospital')}</span><span>Our services<small>Pregnancy and women’s care</small></span></a>
+`)}<a href="${site.maps.directions}" target="_blank" rel="noopener"><span class="ico">${icon('navigation')}</span><span>Get directions<small>Erode Fort, near bus stand</small></span></a>
 <a href="${tel}"><span class="ico">${icon('siren')}</span><span>Emergency 24/7<small>Call any time</small></span></a>
 </div></div>
 
@@ -121,7 +122,7 @@ ${ratingLine('rise d3')}
 <div><dt>Clinic hours</dt> <dd>${site.hours.opd}. Emergency care ${site.hours.emergency}.</dd></div>
 ${online.enabled ? `<div><dt>Online consultation</dt> <dd>Audio or video call with the doctor, ₹${online.fee} for up to ${online.minutes} minutes, slot confirmed on WhatsApp. <a href="${slugUrl(online.slug)}">How it works</a>.</dd></div>
 ` : ''}<div><dt>Languages</dt> <dd>Tamil and English. <a href="/ta/" lang="ta">தமிழில் படிக்க</a>.</dd></div>
-<div><dt>Contact</dt> <dd><a href="${tel}">${site.phone.intl}</a> (phone and WhatsApp) · <a href="mailto:${site.email}">${site.email}</a></dd></div>
+<div><dt>Contact</dt> <dd><a href="${tel}">${site.phone.intl}</a> (phone${say(' and WhatsApp', '')}) · <a href="mailto:${site.email}">${site.email}</a></dd></div>
 <div><dt>Google reviews</dt> <dd>${reviews.rating} · ${reviews.count} reviews on Google.</dd></div>
 </dl>
 </div></section>
@@ -155,7 +156,7 @@ ${serviceCards(homeCards)}
 <li><b>Open day and night.</b> Emergency care is available 24/7.</li>
 <li><b>Modern, clean and hygienic.</b> Modern equipment and a safe, hygienic environment.</li>
 <li><b>Personalised care.</b> Every woman is heard, and every plan is explained in plain language.</li></ul>
-<div class="btn-row">${btnWA(undefined, 'Book on WhatsApp')}<a class="btn btn-outline" href="/contact/">Contact &amp; directions</a></div></div>
+<div class="btn-row">${say(btnWA(undefined, 'Book on WhatsApp'), btnCall(undefined, 'btn btn-primary'))}<a class="btn btn-outline" href="/contact/">Contact &amp; directions</a></div></div>
 <div class="card" style="padding:clamp(22px,3vw,34px)">${videoCard()}<span class="eyebrow" style="margin-top:1.3rem">${icon('video')} Free health education</span>
 <h3>Watch. Learn. Stay well.</h3>
 <p>${D} shares women’s health videos in Tamil every day, completely free: pregnancy tips, gynaecology, PCOS, fertility, periods and menopause.</p>
@@ -174,7 +175,7 @@ ${statsBand()}
 <span class="role">${site.doctor.role}</span>
 <p>An Academic Topper from ${site.doctor.college}, ${D} has over 40,000 safe deliveries, 7,000+ laparoscopic surgeries and 500+ conceptions through IUI to her name. She is also a high-risk pregnancy specialist, with experience in epidural (painless) delivery.</p>
 <blockquote class="quote">“Expert care should be accessible to all, not just a few.”<small>${D}</small></blockquote>
-<div class="btn-row"><a class="btn btn-primary" href="${doctorUrl}">About Dr. Jayanthi ${icon('arrow')}</a>${btnWA(undefined, 'Book appointment')}</div></div>
+<div class="btn-row"><a class="btn btn-primary" href="${doctorUrl}">About Dr. Jayanthi ${icon('arrow')}</a>${say(btnWA(undefined, 'Book appointment'), btnCall('Call to book', 'btn btn-outline'))}</div></div>
 </div></section>
 <section class="section section-soft" id="reviews"><div class="wrap split two">
 <div><span class="eyebrow">${icon('star')} Patient reviews</span>
@@ -240,7 +241,7 @@ ${galleryGrid(ctx, (ctx.photos.filter((p) => p.width / p.height > 1.2).length >=
 
 <section class="section"><div class="wrap">
 <div class="sec-head"><span class="eyebrow">${icon('message')} Stay connected</span><h2>Follow us for daily <em>health tips</em></h2>
-<p class="lead">Learn from ${D} wherever you are, and message us any time.</p></div>
+<p class="lead">Learn from ${D} wherever you are, and ${say('message', 'call')} us any time.</p></div>
 ${socialCards()}
 <div class="callout" style="margin-top:1.6rem;max-width:820px"><p><b>Been treated at Abishek Hospital?</b> Your honest review on Google helps other families in Erode choose the right care. <a href="${reviews.write}" target="_blank" rel="noopener">Write a Google review</a>.</p></div>
 </div></section>
@@ -249,7 +250,7 @@ ${socialCards()}
 <div class="sec-head"><span class="eyebrow">${icon('calendar')} Simple to start</span><h2>How to book your <em>visit</em></h2></div>
 <div class="split two" style="align-items:start">
 <ol class="steps">
-<li><b>Message or call us</b><span>WhatsApp or call ${P}, or simply walk in during clinic hours.</span></li>
+<li><b>${say('Message or call us', 'Call us')}</b><span>${say('WhatsApp or call', 'Call')} ${P}, or simply walk in during clinic hours.</span></li>
 <li><b>Visit us at Erode Fort</b><span>${site.address.line1}, ${site.address.area}.</span></li>
 <li><b>Meet the doctor and get a clear plan</b><span>Your concerns are heard, tests are explained, and costs are discussed upfront.</span></li>
 </ol>
@@ -264,7 +265,7 @@ ${socialCards()}
 
 <section class="section"><div class="wrap split faq-split">
 <div><span class="eyebrow">${icon('help')} Quick answers</span><h2>Frequently asked <em>questions</em></h2>
-<p class="lead">Quick answers about visiting us. Need something else? Message us on WhatsApp.</p>
+<p class="lead">Quick answers about visiting us. Need something else? ${say('Message us on WhatsApp.', 'Call us.')}</p>
 <p><a class="link-arrow" href="/faq/">More questions and answers ${icon('arrow')}</a></p></div>
 ${faqBlock(homeFaqs)}</div></section>
 
@@ -275,14 +276,14 @@ ${faqBlock(homeFaqs)}</div></section>
 <section class="section"><div class="wrap split two" style="align-items:start"><div class="prose">
 <h2>Gynecologist and maternity hospital in Erode</h2>
 <p>${site.name} is a women’s health and maternity hospital at Erode Fort, close to the bus stand. Under ${D}, we provide <a href="${slugUrl('maternity-hospital-erode')}">pregnancy care and delivery</a>, <a href="${slugUrl('normal-painless-delivery-erode')}">normal and painless delivery</a>, <a href="${slugUrl('high-risk-pregnancy-erode')}">high-risk pregnancy care</a>, <a href="${slugUrl('gynecologist-erode')}">gynaecology and lady doctor consultations</a>, <a href="${slugUrl('pcos-treatment-erode')}">PCOS and PCOD treatment</a>, <a href="${slugUrl('infertility-treatment-erode')}">infertility and IUI treatment</a> and <a href="${slugUrl('laparoscopic-surgery-erode')}">laparoscopic surgery</a> to women and families in ${areas.join(', ')} and nearby towns.</p></div>
-<div class="card flat"><span class="eyebrow">தமிழில்</span><p lang="ta">அபிஷேக் மருத்துவமனை, ஈரோடு கோட்டையில் மகப்பேறு மற்றும் மகளிர் நல சிகிச்சைகளை வழங்கும் மருத்துவமனை. டாக்டர் ஜெயந்தி பிரபாகரன் தலைமையில் கர்ப்பகால பராமரிப்பு, சுகப்பிரசவம், வலியில்லா பிரசவம் (எபிடியூரல்), அதிக ஆபத்துள்ள கர்ப்பம், பி.சி.ஓ.எஸ் சிகிச்சை, குழந்தையின்மை சிகிச்சை (ஐ.யூ.ஐ), லேப்ராஸ்கோபி அறுவை சிகிச்சை ஆகியவை கிடைக்கின்றன. 24 மணி நேர அவசர சிகிச்சை உண்டு. முன்பதிவுக்கு ${P} என்ற எண்ணில் அழைக்கவும் அல்லது வாட்ஸ்அப் செய்யவும்.</p></div>
+<div class="card flat"><span class="eyebrow">தமிழில்</span><p lang="ta">அபிஷேக் மருத்துவமனை, ஈரோடு கோட்டையில் மகப்பேறு மற்றும் மகளிர் நல சிகிச்சைகளை வழங்கும் மருத்துவமனை. டாக்டர் ஜெயந்தி பிரபாகரன் தலைமையில் கர்ப்பகால பராமரிப்பு, சுகப்பிரசவம், வலியில்லா பிரசவம் (எபிடியூரல்), அதிக ஆபத்துள்ள கர்ப்பம், பி.சி.ஓ.எஸ் சிகிச்சை, குழந்தையின்மை சிகிச்சை (ஐ.யூ.ஐ), லேப்ராஸ்கோபி அறுவை சிகிச்சை ஆகியவை கிடைக்கின்றன. 24 மணி நேர அவசர சிகிச்சை உண்டு. முன்பதிவுக்கு ${P} என்ற எண்ணில் அழைக்கவும்${say(' அல்லது வாட்ஸ்அப் செய்யவும்', '')}.</p></div>
 </div></section>
 ${ctaBand()}`,
 };
 
 /* ---------- DOCTOR ---------- */
 const doctorFaqs = [
-  ['How can I book an appointment with Dr. Jayanthi Prabakaran?', `Message us on WhatsApp or call ${P}, or walk in during clinic hours (${site.hours.opd}).`],
+  ['How can I book an appointment with Dr. Jayanthi Prabakaran?', `${say('Message us on WhatsApp or call', 'Call')} ${P}, or walk in during clinic hours (${site.hours.opd}).`],
   ['Where does Dr. Jayanthi Prabakaran consult?', `At ${site.name}, ${site.address.line1}, ${site.address.area}, ${site.address.city} – ${site.address.pin}. <a href="/contact/">Get directions</a>.`],
   ['Does Dr. Jayanthi Prabakaran share health videos?', `Yes. Women’s health videos in Tamil are shared every day on the <a href="${YT}" target="_blank" rel="noopener">${social[0].handle}</a> YouTube channel, free for everyone.`],
   ['Who is the best obstetrician in Erode?', `${D} is a Consultant Obstetrician & Gynaecologist at Abishek Hospital, Erode Fort. She is an Academic Topper from Coimbatore Medical College and has over 40,000 safe deliveries to her name. The hospital is rated ${reviews.rating} on Google from ${reviews.count} reviews. <a href="/maternity-hospital-erode/">See our pregnancy and delivery care</a>.`],
@@ -305,7 +306,7 @@ export const doctor = {
 <p><b>MBBS, Obstetrics &amp; Gynaecology</b></p>
 <p class="lead">${site.doctor.role} at ${site.name}, Erode Fort. Academic Topper from ${site.doctor.college}, with over 40,000 safe deliveries.</p>
 ${site.doctor.reg ? `<p class="note" style="margin:-.4rem 0 1rem">${site.doctor.reg.body} (${site.doctor.reg.short}) registration no. <b>${site.doctor.reg.no}</b></p>` : ''}
-<div class="btn-row">${btnWA('Hello Abishek Hospital, I would like to book an appointment with Dr. Jayanthi Prabakaran.')}${btnCall(undefined, 'btn btn-outline')}</div></div>
+<div class="btn-row">${btnWA('Hello Abishek Hospital, I would like to book an appointment with Dr. Jayanthi Prabakaran.')}${btnCall(undefined, say('btn btn-outline', 'btn btn-primary'))}</div></div>
 <div class="doc-photo"><div class="portrait-frame"><img src="/assets/img/doctor-480.webp" srcset="/assets/img/doctor-240.webp 240w, /assets/img/doctor-480.webp 480w, /assets/img/doctor-698.webp 698w" sizes="(min-width:960px) 340px, 80vw" width="480" height="481" fetchpriority="high" alt="${D}, gynecologist and obstetrician in Erode"></div></div>
 </div></section>
 
@@ -353,7 +354,7 @@ ${ctaBand()}`,
 const videoFaqs = [
   ['Are the health videos free?', 'Yes. All videos on our YouTube channel are free to watch, and a new video is shared every day.'],
   ['Which language are the videos in?', 'The videos are in Tamil, so every woman and family can understand them easily.'],
-  ['Can a video replace a visit to the doctor?', `No. The videos are for general education. If you have symptoms or a medical concern, please book a consultation. Call or WhatsApp ${P}.`],
+  ['Can a video replace a visit to the doctor?', `No. The videos are for general education. If you have symptoms or a medical concern, please book a consultation. ${say('Call or WhatsApp', 'Call')} ${P}.`],
 ];
 /* Every video on the channel, grouped by topic (data in tools/videos.mjs). Tiles load nothing from YouTube until tapped. */
 const videoLibrary = () => {
@@ -362,7 +363,7 @@ const videoLibrary = () => {
 <div class="sec-head"><span class="eyebrow">${icon('play')} All videos</span><h2>Watch by <em>topic</em></h2><p class="lead">${videoList.length} videos from our YouTube channel. Tap one to play it right here.</p></div>
 <ul class="chips vnav" aria-label="Video topics">${groups.map(([key, label, list]) => `<li><a href="#v-${key}">${label} (${list.length})</a></li>`).join('')}</ul>
 ${groups.map(([key, label, list]) => `<h3 class="vgroup" id="v-${key}">${label}</h3><div class="vgrid">${list.map((v) => videoTile(v)).join('')}</div>`).join('\n')}
-<p class="vnote">Videos are general health education, not a replacement for a consultation. To see Dr. Jayanthi Prabakaran, call or WhatsApp ${P}.</p>
+<p class="vnote">Videos are general health education, not a replacement for a consultation. To see Dr. Jayanthi Prabakaran, ${say('call or WhatsApp', 'call')} ${P}.</p>
 </div></section>`;
 };
 export const videos = {
@@ -424,7 +425,7 @@ ${online.enabled ? `<li><b>You live far away, or abroad.</b> Start with an <a hr
 <section class="section section-soft"><div class="wrap">
 <div class="sec-head"><span class="eyebrow">${icon('message')} Watch and follow</span><h2>Find us on <em>social media</em></h2></div>
 ${socialCards()}
-<div class="callout" style="margin-top:1.6rem;max-width:820px"><p><b>Have a topic you would like covered?</b> <a href="${wa('Hello Abishek Hospital, I have a health topic suggestion for your videos: ')}" target="_blank" rel="noopener">Send us a message on WhatsApp</a>.</p></div></div></section>
+<div class="callout" style="margin-top:1.6rem;max-width:820px"><p><b>Have a topic you would like covered?</b> ${say(`<a href="${wa('Hello Abishek Hospital, I have a health topic suggestion for your videos: ')}" target="_blank" rel="noopener">Send us a message on WhatsApp</a>`, `Call us on <a href="${tel}">${P}</a> and tell us`)}.</p></div></div></section>
 
 <section class="section"><div class="wrap">
 <div class="sec-head"><span class="eyebrow">${icon('help')} Quick answers</span><h2>Video <em>FAQs</em></h2></div>
@@ -441,7 +442,7 @@ const contactFaqs = [
 export const contact = {
   path: '/contact/',
   title: 'Contact & Directions | Abishek Hospital, Erode Fort',
-  description: `Visit Abishek Hospital at ${site.address.line1}, Erode Fort. ${site.hours.opd}; emergency 24/7. Call or WhatsApp ${P}.`,
+  description: `Visit Abishek Hospital at ${site.address.line1}, Erode Fort. ${site.hours.opd}; emergency 24/7. ${say('Call or WhatsApp', 'Call')} ${P}.`,
   schemaType: 'ContactPage',
   geo: true,
   crumbs: [['Home', '/'], ['Contact & directions']],
@@ -452,18 +453,19 @@ ${crumbs([['Home', '/'], ['Contact & directions']])}
 <span class="eyebrow">${icon('pin')} Find us</span>
 <h1>Visit <em>Abishek Hospital</em></h1>
 <span class="tamil-line" lang="ta">அபிஷேக் மருத்துவமனை, ஈரோடு கோட்டை</span>
-<p class="lead">Book your appointment by WhatsApp or phone, or walk in during clinic hours. Emergency care is available 24 hours a day.</p>
+<p class="lead">Book your appointment by ${say('WhatsApp or ', '')}phone, or walk in during clinic hours. Emergency care is available 24 hours a day.</p>
 ${statusLine()}
-<div class="btn-row">${btnWA()}${btnCall(undefined, 'btn btn-outline')}${btnDir()}</div>
+<div class="btn-row">${btnWA()}${btnCall(undefined, say('btn btn-outline', 'btn btn-primary'))}${btnDir()}</div>
 </div></section>
 
 <div class="section"><div class="wrap"><div class="contact-grid">
 <div>${infoList()}<div style="margin-top:1.4rem"><b>Follow us</b><div style="margin-top:10px">${socialList()}</div></div>
-<div style="margin-top:1.4rem"><b>Been treated here?</b>${ratingLine()}<p style="margin:.5rem 0 .8rem;max-width:34rem">Your honest review on Google helps other families in Erode choose the right care.</p>${btnReview()}</div></div>
+<div style="margin-top:1.4rem"><b>Been treated here?</b>${ratingLine()}<p style="margin:.5rem 0 .8rem;max-width:34rem">Your honest review on Google helps other families in Erode choose the right care.</p>${btnReview()}</div>
+<p style="margin-top:1.4rem"><b>Visiting from abroad?</b> <a href="/visiting-from-abroad/">How to plan your visit</a></p></div>
 <div>${mapCard()}${lookForPhoto(ctx)}</div>
 </div></div></div>
 
-<section class="section section-soft"><div class="wrap"><div class="contact-grid" style="align-items:start">
+${WHATSAPP_ENABLED ? `<section class="section section-soft"><div class="wrap"><div class="contact-grid" style="align-items:start">
 <div><span class="eyebrow">${icon('send')} Book an appointment</span><h2>Tell us how we can <em>help</em></h2>
 <p class="lead">Fill in your details and we will open WhatsApp with your message ready to send. Prefer to talk? Call ${P}.</p>
 <p>Serving women and families in ${areas.join(', ')} and nearby towns.</p>
@@ -480,7 +482,13 @@ ${online.enabled ? `<p>Prefer not to travel? <a href="${slugUrl(online.slug)}">B
 <p class="note">For emergencies, call ${P} (24/7). Please do not include medical reports or sensitive details in this message.</p>
 </form>
 <noscript><div class="callout"><p>Please book by <a href="${wa('Hello Abishek Hospital, I would like to book an appointment.')}">WhatsApp</a>, call <a href="${tel}">${P}</a> or email <a href="mailto:${site.email}">${site.email}</a>.</p></div></noscript>
-</div></div></div></section>
+</div></div></div></section>` : `<section class="section section-soft"><div class="wrap"><div class="prose">
+<span class="eyebrow">${icon('phone')} Book an appointment</span><h2>Tell us how we can <em>help</em></h2>
+<p class="lead">Call ${P} to book, or walk in during clinic hours (${site.hours.opd}). Emergency care is available 24 hours a day.</p>
+<p>Serving women and families in ${areas.join(', ')} and nearby towns.</p>
+<p>Already have a visit? <a href="/visit-reminder/">Add it to your phone's calendar</a> with a reminder.</p>
+<div class="btn-row">${btnCall()}</div>
+</div></div></section>`}
 
 <section class="section"><div class="wrap">
 <div class="sec-head"><span class="eyebrow">${icon('help')} Quick answers</span><h2>Visiting <em>us</em></h2></div>
@@ -492,7 +500,7 @@ const group = (title, id, faqs) => `<section class="section${id === 'pregnancy' 
 const faqAbout = [
   ['Where is Abishek Hospital in Erode?', `${site.name} is at ${site.address.line1}, ${site.address.area}, ${site.address.city} – ${site.address.pin}, ${site.address.state}. <a href="/contact/">See the map and directions</a>.`],
   ['What are your clinic hours?', `${site.hours.opd}. Emergency care is available ${site.hours.emergency}.`],
-  ['Do I need an appointment?', `You can book on WhatsApp or by phone at ${P}, or walk in during clinic hours.`],
+  ['Do I need an appointment?', `You can book ${say('on WhatsApp or ', '')}by phone at ${P}, or walk in during clinic hours.`],
   ['Is emergency care available 24/7?', `Yes. Call ${P} at any hour or come straight to the hospital. In a life-threatening emergency, dial 108 or 112 for an ambulance.`],
   ['How do I choose a gynecologist in Erode?', `Look for a registered obstetrician and gynaecologist with the qualifications and experience for the care you need, a hospital with emergency and delivery facilities available at all hours, clear and upfront pricing, and a doctor you feel comfortable talking to. ${D} is an Academic Topper from ${site.doctor.college} with over 40,000 safe deliveries, and ${site.name} offers emergency care 24/7. You are welcome to visit and meet us before you decide.`],
   ...(!online.enabled ? [] : [['Do you offer online consultations?', `Yes. Talk to ${D} by audio or video call for ₹${online.fee} per consultation of up to ${online.minutes} minutes. We give you a slot based on the doctor’s availability, confirmed on WhatsApp. <a href="${slugUrl(online.slug)}">How online consultation works</a>.`]]),
@@ -519,7 +527,7 @@ const faqSurgery = [
   ['Can fibroids and ovarian cysts be treated by keyhole surgery?', 'Often yes, depending on their size, number and position. Your doctor will advise you after an ultrasound.'],
 ];
 const faqTowns = [
-  ['I live in another town. Can I still visit Abishek Hospital?', `Yes. Women come to us from Salem, Tiruppur, Namakkal, Karur, Coimbatore, Gobichettipalayam and other towns. Message us on WhatsApp or call ${P} to book, and see <a href="${hubUrl}">how to reach us from your town</a>.`],
+  ['I live in another town. Can I still visit Abishek Hospital?', `Yes. Women come to us from Salem, Tiruppur, Namakkal, Karur, Coimbatore, Gobichettipalayam and other towns. ${say('Message us on WhatsApp or call', 'Call')} ${P} to book, and see <a href="${hubUrl}">how to reach us from your town</a>.`],
   ['Do you have a branch in my city?', 'No. We have one hospital, at Erode Fort. We do not have branches in other cities.'],
   ['Is there a Tamil page?', 'Yes. <a href="/ta/" lang="ta">தமிழில் படிக்க</a>.'],
 ];
@@ -535,8 +543,8 @@ export const faq = {
 <section class="page-hero"><div class="wrap">${crumbs([['Home', '/'], ['FAQs']])}
 <span class="eyebrow">${icon('help')} Your questions, answered</span>
 <h1>Frequently Asked <em>Questions</em></h1>
-<p class="lead">Quick answers about visiting Abishek Hospital in Erode and the care we offer. Cannot find what you need? Message us on WhatsApp or call ${P}.</p>
-<div class="btn-row">${btnWA('Hello Abishek Hospital, I have a question.', 'Ask on WhatsApp')}${btnCall(undefined, 'btn btn-outline')}</div></div></section>
+<p class="lead">Quick answers about visiting Abishek Hospital in Erode and the care we offer. Cannot find what you need? ${say('Message us on WhatsApp or call', 'Call')} ${P}.</p>
+<div class="btn-row">${btnWA('Hello Abishek Hospital, I have a question.', 'Ask on WhatsApp')}${btnCall(undefined, say('btn btn-outline', 'btn btn-primary'))}</div></div></section>
 ${group('About the hospital', 'hospital', faqAbout)}
 ${group('Pregnancy and delivery', 'pregnancy', faqPregnancy)}
 ${group('Gynaecology, PCOS and menopause', 'gynaecology', faqGynae)}

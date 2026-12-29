@@ -1,14 +1,14 @@
 // Women's health guides: plain-language answers to the questions women most often search for (English, plus Tamil versions of the top three).
 // General education only: no diagnosis, no drug doses, and never a claim that a named doctor wrote or reviewed a page,
 // unless the owner asks for a byline on that article (`byline`).
-import { site } from '../site.mjs';
+import { site, say } from '../site.mjs';
 import { icon, crumbs, faqBlock, ctaBand, btnWA, btnCall, servicePage, shareRow, videoSection, slugUrl, doctorUrl } from '../lib.mjs';
 import { placements } from '../videos.mjs';
 import scheduled from './scheduled.mjs';
 
 const P = site.phone.display;
 export const guidesUrl = '/women-health-guides/';
-const care = (what) => `<p>${site.doctor.name}, ${site.doctor.role} at ${site.name}, Erode Fort, sees women for ${what}. Message us on WhatsApp or call ${P} to book. Clinic hours are ${site.hours.opd}, and emergency care is available ${site.hours.emergency}. <a href="${doctorUrl}">About the doctor</a>.</p>
+const care = (what) => `<p>${site.doctor.name}, ${site.doctor.role} at ${site.name}, Erode Fort, sees women for ${what}. ${say('Message us on WhatsApp or call', 'Call')} ${P} to book. Clinic hours are ${site.hours.opd}, and emergency care is available ${site.hours.emergency}. <a href="${doctorUrl}">About the doctor</a>.</p>
 <p class="note">This guide is general information to help you decide when to seek care. It is not a diagnosis and does not replace advice from your own doctor.</p>`;
 const list = (items) => `<ul class="checks">${items.map((i) => `<li>${i}</li>`).join('')}</ul>`;
 const urgent = (title, items, tail = '') => `<div class="callout warn"><h3>${title}</h3>${list(items)}${tail}</div>`;
@@ -343,7 +343,7 @@ export const guidePages = en.map(enPage);
 
 /* ---------------- Tamil guides (the most searched topics; `alone: true` = a Tamil-only guide with no English twin, so no hreflang pair) ---------------- */
 export const taWa = 'வணக்கம் அபிஷேக் மருத்துவமனை, நான் முன்பதிவு செய்ய விரும்புகிறேன்.';
-export const taCare = `<p lang="ta">ஈரோடு கோட்டை அபிஷேக் மருத்துவமனையில் டாக்டர் ஜெயந்தி பிரபாகரனைச் சந்திக்க வாட்ஸ்அப் செய்யுங்கள் அல்லது ${P} என்ற எண்ணில் அழைக்கவும். புறநோயாளிகள் நேரம்: திங்கள் – சனி, காலை 9:00 – மாலை 6:30. அவசர சிகிச்சை 24 மணி நேரமும் உண்டு.</p>
+export const taCare = `<p lang="ta">ஈரோடு கோட்டை அபிஷேக் மருத்துவமனையில் டாக்டர் ஜெயந்தி பிரபாகரனைச் சந்திக்க ${say('வாட்ஸ்அப் செய்யுங்கள் அல்லது ', '')}${P} என்ற எண்ணில் அழைக்கவும். புறநோயாளிகள் நேரம்: திங்கள் – சனி, காலை 9:00 – மாலை 6:30. அவசர சிகிச்சை 24 மணி நேரமும் உண்டு.</p>
 <p class="note" lang="ta">இந்தப் பக்கம் பொதுவான தகவலுக்காக மட்டுமே. இது நோய் கண்டறிதல் அல்ல; உங்கள் மருத்துவரின் ஆலோசனைக்கு மாற்றும் அல்ல.</p>`;
 const ta = [
   {
@@ -567,7 +567,7 @@ export function taPage(g) {
 <span class="eyebrow">${icon('languages')} <span lang="ta">தமிழில்</span></span>
 <h1 lang="ta">${g.h1}</h1>
 <p class="lead" lang="ta">${g.lead}</p>
-${g.heroHtml !== undefined ? g.heroHtml : `<div class="btn-row">${btnWA(wtext, 'வாட்ஸ்அப்பில் முன்பதிவு')}${btnCall(`அழைக்க ${P}`, 'btn btn-outline')}</div>`}
+${g.heroHtml !== undefined ? g.heroHtml : `<div class="btn-row">${btnWA(wtext, 'வாட்ஸ்அப்பில் முன்பதிவு')}${btnCall(`அழைக்க ${P}`, say('btn btn-outline', 'btn btn-primary'))}</div>`}
 ${g.aside !== undefined ? `</div>${g.aside}` : ''}
 </div></section>
 ${g.sections.map(([t, html], i) => `<section class="section${i % 2 ? ' section-soft' : ''}"><div class="wrap"><h2 lang="ta">${t}</h2><div class="prose">${html}</div></div></section>`).join('\n')}
@@ -575,7 +575,7 @@ ${videoSection(placements[g.enPath ? g.en : 'guide/' + g.en], { ta: true, soft: 
 <section class="section section-soft"><div class="wrap"><div class="sec-head"><h2 lang="ta">அடிக்கடி கேட்கப்படும் கேள்விகள்</h2></div>${faqBlock(g.faqs)}</div></section>
 ${shareRow(site.url + path, g.title.split(' | ')[0], '<span lang="ta">பயனுள்ளதாக இருந்ததா? குடும்பத்தினருடனும் நண்பர்களுடனும் பகிருங்கள்.</span>', '<span lang="ta">வாட்ஸ்அப்பில் பகிர</span>')}
 <section class="section"><div class="wrap"><div class="prose"><h2 lang="ta">அபிஷேக் மருத்துவமனையில்</h2>${g.care !== undefined ? g.care : taCare}<p><a class="link-arrow" href="${enPath}">${g.enLabel || 'Read this guide in English'} ${icon('arrow')}</a></p></div></div></section>
-${g.endCta !== undefined ? g.endCta : ctaBand('முன்பதிவுக்கு எங்களைத் தொடர்பு கொள்ளுங்கள்', `வாட்ஸ்அப் செய்யுங்கள் அல்லது ${P} என்ற எண்ணில் அழைக்கவும். அவசர சிகிச்சை 24 மணி நேரமும் உண்டு.`, wtext)}`,
+${g.endCta !== undefined ? g.endCta : ctaBand('முன்பதிவுக்கு எங்களைத் தொடர்பு கொள்ளுங்கள்', `${say('வாட்ஸ்அப் செய்யுங்கள் அல்லது ', '')}${P} என்ற எண்ணில் அழைக்கவும். அவசர சிகிச்சை 24 மணி நேரமும் உண்டு.`, wtext)}`,
   };
 }
 export const taGuidePages = ta.map(taPage);
@@ -599,7 +599,7 @@ const hubData = {
   ],
   faqs: [
     ['Who writes these guides?', `They are general patient information prepared for ${site.name}. They do not replace a consultation with your own doctor.`],
-    ['Can I get my question answered by a doctor?', `Yes. Message us on WhatsApp or call ${P} to book a consultation with ${site.doctor.name}.`],
+    ['Can I get my question answered by a doctor?', `Yes. ${say('Message us on WhatsApp or call', 'Call')} ${P} to book a consultation with ${site.doctor.name}.`],
   ],
   related: ['maternity-hospital-erode', 'gynecologist-erode', 'pcos-treatment-erode', 'infertility-treatment-erode'],
 };

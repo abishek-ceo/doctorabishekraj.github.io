@@ -3,7 +3,7 @@
 // Only numbers the site already states elsewhere are used (40,000+ safe deliveries, 7,000+ laparoscopic surgeries). Costs: "explained upfront, no hidden fees".
 // Tamil twins live in ta-services.mjs (the Tamil text needs a native-speaker proofread); makeServicePage links the two with hreflang.
 import { makeServicePage } from '../lib.mjs';
-import { site } from '../site.mjs';
+import { site, say } from '../site.mjs';
 
 const P = site.phone.display;
 const emergency = '<p>Emergency care is available 24 hours a day. In a life-threatening emergency, dial 108 or 112 for an ambulance.</p>';
@@ -68,7 +68,7 @@ ${emergency}</div>` },
 <p>Many women have a healthy pregnancy and delivery after a caesarean. Your doctor will advise how long to wait before your next pregnancy so that the scar on your womb heals well, and will plan your next delivery with you. Some women can safely try for a normal delivery (VBAC), and others are advised a repeat caesarean. It depends on why the earlier caesarean was done, your scar and how the next pregnancy goes. <a href="/normal-painless-delivery-erode/#vbac">Read about normal delivery after a caesarean</a>.</p>
 <p>If your next pregnancy has extra risks, see our <a href="/high-risk-pregnancy-erode/">high-risk pregnancy care</a>.</p>` },
     { id: 'cost', title: 'Costs', nav: 'Costs', html: `
-<p>The cost of a caesarean depends on the room you choose, the type of anaesthesia, the length of your stay and any extra care you or your baby need. We explain the expected costs clearly before treatment, with no hidden fees. Call or WhatsApp ${P} to discuss your situation.</p>
+<p>The cost of a caesarean depends on the room you choose, the type of anaesthesia, the length of your stay and any extra care you or your baby need. We explain the expected costs clearly before treatment, with no hidden fees. ${say('Call or WhatsApp', 'Call')} ${P} to discuss your situation.</p>
 <p>This page is general information and does not replace advice from your own doctor after an examination.</p>` },
   ],
   faqs: [

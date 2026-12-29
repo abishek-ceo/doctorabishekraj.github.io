@@ -1,7 +1,7 @@
 // "Our Services": one page that lists every service in one place, with a short summary of each and a link to its own page (English, plus a Tamil twin at /ta/services/).
 // The summaries are the same blurbs used on the home page and in llms.txt (tools/site.mjs), and the Tamil cards reuse the existing Tamil service page names and
 // descriptions, so no new medical or business claims are made here. The few new Tamil lines (title, lead, headings) need the native-speaker proofread.
-import { site, services } from '../site.mjs';
+import { site, services, say } from '../site.mjs';
 import { icon, serviceCards, servicePage, btnWA, btnCall, btnDir, doctorUrl } from '../lib.mjs';
 import { taPage } from './guides.mjs';
 import { taServiceData } from './ta-services.mjs';
@@ -28,15 +28,15 @@ const data = {
     { id: 'gynaecology', title: 'Gynaecology, fertility and surgery', nav: 'Gynaecology & surgery', wide: true, html: serviceCards(gynae) },
     { id: 'visit', title: 'Visit or contact us', nav: 'Visit us', html:
       `<p>${site.name}, ${site.address.line1}, ${site.address.area}, ${site.address.city} – ${site.address.pin}, ${site.address.state}.</p>` +
-      `<ul class="checks"><li>Clinic hours: ${site.hours.opd}</li><li>Emergency care: ${site.hours.emergency}</li><li>Phone and WhatsApp: ${site.phone.intl}</li></ul>` +
-      `<div class="btn-row">${btnWA('Hello Abishek Hospital, I would like to book an appointment.')}${btnCall(`Call ${P}`, 'btn btn-outline')}${btnDir()}</div>` +
+      `<ul class="checks"><li>Clinic hours: ${site.hours.opd}</li><li>Emergency care: ${site.hours.emergency}</li><li>${say('Phone and WhatsApp', 'Phone')}: ${site.phone.intl}</li></ul>` +
+      `<div class="btn-row">${btnWA('Hello Abishek Hospital, I would like to book an appointment.')}${btnCall(`Call ${P}`, say('btn btn-outline', 'btn btn-primary'))}${btnDir()}</div>` +
       `<p>New here? Read our <a href="/women-health-guides/">women’s health guides</a>, try the <a href="/pregnancy-due-date-calculator/">due date calculator</a> or see the <a href="/faq/">FAQs</a>. Coming from another town? See <a href="/womens-hospital-tamil-nadu/">women from across Tamil Nadu</a>.</p>` },
   ],
   faqs: [
     ['What services does Abishek Hospital offer?', `We offer pregnancy and delivery care (antenatal checkups, normal and painless/epidural delivery, caesarean delivery, high-risk pregnancy care, pregnancy scans and postnatal care) and gynaecology care (periods, fibroids and ovarian cysts, PCOS/PCOD, fertility evaluation and IUI treatment, family planning, women’s health check-ups, and laparoscopic keyhole surgery). Each service above has its own page with more detail.`],
     ['Which doctor will I see?', `${site.doctor.name}, ${site.doctor.role}, leads ${site.name}. <a href="${doctorUrl}">Read about the doctor</a>.`],
     ['Is emergency care available at night?', `Yes. Emergency care is available ${site.hours.emergency}. Call ${P}.`],
-    ['How do I book an appointment?', `Message us on WhatsApp or call ${P}. Clinic hours are ${site.hours.opd}.`],
+    ['How do I book an appointment?', `${say('Message us on WhatsApp or call', 'Call')} ${P}. Clinic hours are ${site.hours.opd}.`],
   ],
   related: [],
 };

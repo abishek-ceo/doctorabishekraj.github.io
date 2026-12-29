@@ -83,6 +83,11 @@ export const stats = [
 //   true  = everything comes back (set `online.payUrl` first, then switch this to true and rebuild).
 export const ONLINE_ENABLED = false;
 
+// WHATSAPP SWITCH. On 29 Dec 2026 the owner asked for phone calls only until WhatsApp automation is set up. Set to true and rebuild to bring back
+// the WhatsApp buttons, links, booking form and wording. say() keeps both wordings side by side. "Share on WhatsApp" buttons do not depend on this.
+export const WHATSAPP_ENABLED = false;
+export const say = (withWhatsApp, callOnly) => (WHATSAPP_ENABLED ? withWhatsApp : callOnly);
+
 // Service pages (also drive the menu, cards, footer and sitemap). The online consultation is listed first: it is the primary service on the website.
 const allServices = [
   { slug: 'online-consultation', short: 'Online Consultation', icon: 'video', hint: 'Audio or video call from home', online: true,
