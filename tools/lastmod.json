@@ -107,6 +107,10 @@
   "h": "63195d26",
   "d": "2026-12-29"
  },
+ "/ta/ectopic-pregnancy/": {
+  "h": "c4ecfc06",
+  "d": "2026-12-31"
+ },
  "/ta/family-planning-erode/": {
   "h": "1271f9c6",
   "d": "2026-12-29"
@@ -216,8 +220,8 @@
   "d": "2026-12-29"
  },
  "/women-health-guides/": {
-  "h": "54621ae4",
-  "d": "2026-12-29"
+  "h": "ff434381",
+  "d": "2026-12-31"
  },
  "/women-health-guides/anaemia-in-pregnancy/": {
   "h": "e9278f68",
@@ -234,6 +238,10 @@
  "/women-health-guides/early-pregnancy-symptoms/": {
   "h": "cfccdbbd",
   "d": "2026-12-29"
+ },
+ "/women-health-guides/ectopic-pregnancy/": {
+  "h": "8754e31c",
+  "d": "2026-12-31"
  },
  "/women-health-guides/food-and-care-in-early-pregnancy/": {
   "h": "d3376cb1",
