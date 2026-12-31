@@ -1004,7 +1004,7 @@ export default ({ site, P, care, list, urgent, taList }) => {
     waText: 'Hello Abishek Hospital, I am pregnant and would like to ask about some discomforts.',
   },
   {
-    publish: '2027-07-06', slug: 'ectopic-pregnancy', ta: 'ectopic-pregnancy', icon: 'siren', service: 'early pregnancy problems and keyhole surgery',
+    publish: '2026-12-31', slug: 'ectopic-pregnancy', ta: 'ectopic-pregnancy', icon: 'siren', service: 'early pregnancy problems and keyhole surgery',
     title: 'Ectopic (Tubal) Pregnancy: Signs | Abishek Hospital',
     description: 'A pregnancy growing outside the womb is an emergency. The early signs, who is at more risk, how it is found and treated.',
     h1: 'Ectopic Pregnancy: <em>Know the Early Signs</em>', tamil: 'கருக்குழாய்க் கர்ப்பம்',
@@ -2419,7 +2419,7 @@ export default ({ site, P, care, list, urgent, taList }) => {
     ],
   },
   {
-    publish: '2027-07-06', slug: 'ectopic-pregnancy', en: 'ectopic-pregnancy',
+    publish: '2026-12-31', slug: 'ectopic-pregnancy', en: 'ectopic-pregnancy',
     title: 'கருக்குழாய்க் கர்ப்பம்: அறிகுறிகள் | அபிஷேக்',
     description: 'கருப்பைக்கு வெளியே வளரும் கர்ப்பம் ஓர் அவசர நிலை. ஆரம்ப அறிகுறிகள், யாருக்கு அபாயம் அதிகம், கண்டறிதலும் சிகிச்சையும்.',
     crumb: 'கருக்குழாய்க் கர்ப்பம்',
