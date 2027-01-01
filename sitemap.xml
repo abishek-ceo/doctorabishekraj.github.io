@@ -132,7 +132,7 @@
   </url>
   <url>
     <loc>https://abishekhospital.com/women-health-guides/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://abishekhospital.com/women-health-guides/irregular-periods/</loc>
@@ -213,6 +213,18 @@
     <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en-IN" href="https://abishekhospital.com/women-health-guides/scanty-periods/"/>
     <xhtml:link rel="alternate" hreflang="ta-IN" href="https://abishekhospital.com/ta/scanty-periods/"/>
+  </url>
+  <url>
+    <loc>https://abishekhospital.com/women-health-guides/overdue-pregnancy/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://abishekhospital.com/women-health-guides/overdue-pregnancy/"/>
+    <xhtml:link rel="alternate" hreflang="ta-IN" href="https://abishekhospital.com/ta/overdue-pregnancy/"/>
+  </url>
+  <url>
+    <loc>https://abishekhospital.com/women-health-guides/missed-period/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://abishekhospital.com/women-health-guides/missed-period/"/>
+    <xhtml:link rel="alternate" hreflang="ta-IN" href="https://abishekhospital.com/ta/missed-period/"/>
   </url>
   <url>
     <loc>https://abishekhospital.com/women-health-guides/ectopic-pregnancy/</loc>
@@ -305,6 +317,18 @@
     <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en-IN" href="https://abishekhospital.com/women-health-guides/scanty-periods/"/>
     <xhtml:link rel="alternate" hreflang="ta-IN" href="https://abishekhospital.com/ta/scanty-periods/"/>
+  </url>
+  <url>
+    <loc>https://abishekhospital.com/ta/overdue-pregnancy/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://abishekhospital.com/women-health-guides/overdue-pregnancy/"/>
+    <xhtml:link rel="alternate" hreflang="ta-IN" href="https://abishekhospital.com/ta/overdue-pregnancy/"/>
+  </url>
+  <url>
+    <loc>https://abishekhospital.com/ta/missed-period/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://abishekhospital.com/women-health-guides/missed-period/"/>
+    <xhtml:link rel="alternate" hreflang="ta-IN" href="https://abishekhospital.com/ta/missed-period/"/>
   </url>
   <url>
     <loc>https://abishekhospital.com/ta/ectopic-pregnancy/</loc>

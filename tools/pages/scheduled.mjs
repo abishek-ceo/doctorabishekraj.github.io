@@ -169,7 +169,7 @@ export default ({ site, P, care, list, urgent, taList }) => {
     waText: 'Hello Abishek Hospital, I would like to discuss my scan report.',
   },
   {
-    publish: '2027-01-08', slug: 'missed-period', ta: 'missed-period', icon: 'calendar', service: 'missed and irregular periods',
+    publish: '2027-01-01', slug: 'missed-period', ta: 'missed-period', icon: 'calendar', service: 'missed and irregular periods',
     title: 'Missed or Late Period: Causes and What to Do | Abishek Hospital',
     description: 'Late period? When to take a pregnancy test, other common reasons such as PCOS, thyroid and stress, and when to see a gynecologist in Erode.',
     h1: 'Missed or Late Period: <em>What Should I Do?</em>', tamil: 'மாதவிடாய் தள்ளிப்போனால்',
@@ -1808,7 +1808,7 @@ export default ({ site, P, care, list, urgent, taList }) => {
     ],
   },
   {
-    publish: '2027-01-08', slug: 'missed-period', en: 'missed-period',
+    publish: '2027-01-01', slug: 'missed-period', en: 'missed-period',
     title: 'மாதவிடாய் தள்ளிப்போனால் என்ன செய்வது | அபிஷேக்',
     description: 'மாதவிடாய் தள்ளிப்போயிருக்கிறதா? கர்ப்பப் பரிசோதனை எப்போது, மற்ற காரணங்கள் என்ன, எப்போது மருத்துவரைப் பார்க்க வேண்டும்.',
     crumb: 'மாதவிடாய் தள்ளிப்போனால்',
