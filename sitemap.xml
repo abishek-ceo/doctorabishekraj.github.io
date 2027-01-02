@@ -132,7 +132,7 @@
   </url>
   <url>
     <loc>https://abishekhospital.com/women-health-guides/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://abishekhospital.com/women-health-guides/irregular-periods/</loc>
@@ -225,6 +225,12 @@
     <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="en-IN" href="https://abishekhospital.com/women-health-guides/missed-period/"/>
     <xhtml:link rel="alternate" hreflang="ta-IN" href="https://abishekhospital.com/ta/missed-period/"/>
+  </url>
+  <url>
+    <loc>https://abishekhospital.com/women-health-guides/period-pain/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://abishekhospital.com/women-health-guides/period-pain/"/>
+    <xhtml:link rel="alternate" hreflang="ta-IN" href="https://abishekhospital.com/ta/period-pain/"/>
   </url>
   <url>
     <loc>https://abishekhospital.com/women-health-guides/ectopic-pregnancy/</loc>
@@ -329,6 +335,12 @@
     <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="en-IN" href="https://abishekhospital.com/women-health-guides/missed-period/"/>
     <xhtml:link rel="alternate" hreflang="ta-IN" href="https://abishekhospital.com/ta/missed-period/"/>
+  </url>
+  <url>
+    <loc>https://abishekhospital.com/ta/period-pain/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://abishekhospital.com/women-health-guides/period-pain/"/>
+    <xhtml:link rel="alternate" hreflang="ta-IN" href="https://abishekhospital.com/ta/period-pain/"/>
   </url>
   <url>
     <loc>https://abishekhospital.com/ta/ectopic-pregnancy/</loc>

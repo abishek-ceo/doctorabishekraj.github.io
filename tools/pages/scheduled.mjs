@@ -300,7 +300,7 @@ export default ({ site, P, care, list, urgent, taList }) => {
     waText: 'Hello Abishek Hospital, I would like to start my pregnancy check-ups.',
   },
   {
-    publish: '2027-01-26', slug: 'period-pain', ta: 'period-pain', icon: 'thermometer', service: 'painful periods and other menstrual problems',
+    publish: '2027-01-02', slug: 'period-pain', ta: 'period-pain', icon: 'thermometer', service: 'painful periods and other menstrual problems',
     title: 'Period Pain: Relief and When to Worry | Abishek Hospital',
     description: 'What causes period pain, safe ways to ease it, and the signs that mean you should see a gynecologist. A plain guide from Abishek Hospital, Erode.',
     h1: 'Period Pain: <em>What Is Normal and What Is Not</em>', tamil: 'மாதவிடாய் வலி',
@@ -1904,7 +1904,7 @@ export default ({ site, P, care, list, urgent, taList }) => {
     ],
   },
   {
-    publish: '2027-01-26', slug: 'period-pain', en: 'period-pain',
+    publish: '2027-01-02', slug: 'period-pain', en: 'period-pain',
     title: 'மாதவிடாய் வலி: காரணங்களும் நிவாரணமும் | அபிஷேக்',
     description: 'மாதவிடாய் வலி ஏன் வருகிறது, பாதுகாப்பாகக் குறைப்பது எப்படி, எப்போது மருத்துவரைப் பார்க்க வேண்டும். ஈரோடு அபிஷேக் மருத்துவமனை.',
     crumb: 'மாதவிடாய் வலி',
